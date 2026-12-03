@@ -15,11 +15,10 @@ public final class GCPOIDCConfiguration {
     /**
      * @return The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format=&#39;value(projectNumber)&#39;`.
      * 
-     * @deprecated
-     * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+     * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
      * 
      */
-    @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
+    @Deprecated
     private @Nullable String projectId;
     /**
      * @return The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format=&#39;value(projectNumber)&#39;`.
@@ -56,11 +55,10 @@ public final class GCPOIDCConfiguration {
     /**
      * @return The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format=&#39;value(projectNumber)&#39;`.
      * 
-     * @deprecated
-     * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+     * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
      * 
      */
-    @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
+    @Deprecated
     public Optional<String> projectId() {
         return Optional.ofNullable(this.projectId);
     }
