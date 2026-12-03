@@ -154,7 +154,7 @@ func returnedPacks(t *testing.T, resp p.InvokeResponse) []property.Map {
 	require.True(t, ok, "policyPacks should be present")
 	require.True(t, packs.IsArray(), "policyPacks should be an array")
 	out := make([]property.Map, 0, packs.AsArray().Len())
-	for _, v := range packs.AsArray().All {
+	for _, v := range packs.AsArray().All() {
 		require.True(t, v.IsMap(), "each policy pack should be an object")
 		out = append(out, v.AsMap())
 	}

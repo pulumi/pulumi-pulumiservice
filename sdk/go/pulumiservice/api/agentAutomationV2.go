@@ -104,6 +104,12 @@ func (AgentAutomationV2State) ElementType() reflect.Type {
 	return reflect.TypeOf((*agentAutomationV2State)(nil)).Elem()
 }
 
+// AgentAutomationV2Exists checks whether an existing AgentAutomationV2 resource with the given ID exists.
+func AgentAutomationV2Exists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AgentAutomationV2State, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:AgentAutomationV2", id, state, "", opts...)
+}
+
 type agentAutomationV2Args struct {
 	// The automation identifier
 	AutomationID *string `pulumi:"automationID"`

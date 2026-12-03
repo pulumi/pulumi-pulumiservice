@@ -95,6 +95,12 @@ func (ScheduledDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledDeploymentState)(nil)).Elem()
 }
 
+// ScheduledDeploymentExists checks whether an existing ScheduledDeployment resource with the given ID exists.
+func ScheduledDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/deployments:ScheduledDeployment", id, state, "", opts...)
+}
+
 type scheduledDeploymentArgs struct {
 	// The organization name
 	OrgName string `pulumi:"orgName"`

@@ -100,6 +100,12 @@ func (TeamStackPermissionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamStackPermissionState)(nil)).Elem()
 }
 
+// TeamStackPermissionExists checks whether an existing TeamStackPermission resource with the given ID exists.
+func TeamStackPermissionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamStackPermissionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TeamStackPermission", id, state, "", opts...)
+}
+
 type teamStackPermissionArgs struct {
 	// The organization or the personal account name of the stack.
 	Organization string `pulumi:"organization"`

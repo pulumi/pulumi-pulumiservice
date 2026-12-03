@@ -90,6 +90,12 @@ func (StackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackState)(nil)).Elem()
 }
 
+// StackExists checks whether an existing Stack resource with the given ID exists.
+func StackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:Stack", id, state, "", opts...)
+}
+
 type stackArgs struct {
 	// Optional. Flag indicating whether to delete the stack even if it still contains resources. Defaults to `false`.
 	ForceDestroy *bool `pulumi:"forceDestroy"`

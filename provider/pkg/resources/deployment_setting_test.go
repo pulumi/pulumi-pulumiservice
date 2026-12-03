@@ -766,8 +766,8 @@ func TestDeploymentSettingsCreateSendsEnvironmentVariableSecrecy(t *testing.T) {
 	}, client.created[0].Operation.EnvironmentVariables)
 
 	vars := resp.Properties.Get(gcOperationContext).AsMap().Get(gcEnvironmentVariables).AsMap()
-	assert.False(t, vars.Get(gcPublicVar).Secret(), "PLAIN should stay public in the state")
-	assert.True(t, vars.Get(gcSecretVar).Secret(), "SECRET should stay secret in the state")
+	assert.False(t, vars.Get(gcPublicVar).IsSecret(), "PLAIN should stay public in the state")
+	assert.True(t, vars.Get(gcSecretVar).IsSecret(), "SECRET should stay secret in the state")
 }
 
 func TestDeploymentSettingsCreateSecretOperationContextMakesAllVariablesSecret(t *testing.T) {

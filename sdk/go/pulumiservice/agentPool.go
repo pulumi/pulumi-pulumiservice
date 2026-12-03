@@ -94,6 +94,12 @@ func (AgentPoolState) ElementType() reflect.Type {
 	return reflect.TypeOf((*agentPoolState)(nil)).Elem()
 }
 
+// AgentPoolExists checks whether an existing AgentPool resource with the given ID exists.
+func AgentPoolExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AgentPoolState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:AgentPool", id, state, "", opts...)
+}
+
 type agentPoolArgs struct {
 	// Description of the agent pool.
 	Description *string `pulumi:"description"`

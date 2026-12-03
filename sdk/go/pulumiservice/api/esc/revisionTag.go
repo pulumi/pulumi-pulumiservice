@@ -81,6 +81,12 @@ func (RevisionTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*revisionTagState)(nil)).Elem()
 }
 
+// RevisionTagExists checks whether an existing RevisionTag resource with the given ID exists.
+func RevisionTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *RevisionTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:RevisionTag", id, state, "", opts...)
+}
+
 type revisionTagArgs struct {
 	// The environment name
 	EnvName string `pulumi:"envName"`

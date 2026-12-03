@@ -82,6 +82,12 @@ func (GateState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gateState)(nil)).Elem()
 }
 
+// GateExists checks whether an existing Gate resource with the given ID exists.
+func GateExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GateState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:Gate", id, state, "", opts...)
+}
+
 type gateArgs struct {
 	// Whether the change gate is enabled
 	Enabled bool `pulumi:"enabled"`

@@ -101,6 +101,12 @@ func (EnvironmentVersionTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentVersionTagState)(nil)).Elem()
 }
 
+// EnvironmentVersionTagExists checks whether an existing EnvironmentVersionTag resource with the given ID exists.
+func EnvironmentVersionTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentVersionTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:EnvironmentVersionTag", id, state, "", opts...)
+}
+
 type environmentVersionTagArgs struct {
 	// Environment name.
 	Environment string `pulumi:"environment"`

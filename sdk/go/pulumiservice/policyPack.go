@@ -97,6 +97,12 @@ func (PolicyPackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyPackState)(nil)).Elem()
 }
 
+// PolicyPackExists checks whether an existing PolicyPack resource with the given ID exists.
+func PolicyPackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyPackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:PolicyPack", id, state, "", opts...)
+}
+
 type policyPackArgs struct {
 	// Optional display name. Changing it requires a new versionTag (policy pack versions are immutable in Pulumi Cloud).
 	DisplayName *string `pulumi:"displayName"`

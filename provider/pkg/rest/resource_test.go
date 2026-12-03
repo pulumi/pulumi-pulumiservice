@@ -581,7 +581,7 @@ func TestReadRefreshProjectsRemoteDriftIntoInputs(t *testing.T) {
 
 	if v, ok := resp.Inputs.GetOk(valueKey); !ok || v.AsString() != "remote" {
 		t.Errorf("inputs.value: got %#v, want remote drift projected", v)
-	} else if !v.Secret() {
+	} else if !v.IsSecret() {
 		t.Errorf("inputs.value lost its secret marking")
 	}
 	if v, ok := resp.Inputs.GetOk(passwordKey); !ok || v.AsString() != "hunter2" {
@@ -2039,7 +2039,7 @@ func TestProjectValueArrayElements(t *testing.T) {
 	}
 }
 
-// TestProjectValuePreservesNestedSecrets: Value.Secret() is not recursive,
+// TestProjectValuePreservesNestedSecrets: Value.IsSecret() is not recursive,
 // so rebuilding a map during projection must re-apply each leaf's prior
 // secret marking or a user's pulumi.secret() value silently goes plaintext.
 func TestProjectValuePreservesNestedSecrets(t *testing.T) {
@@ -2056,7 +2056,7 @@ func TestProjectValuePreservesNestedSecrets(t *testing.T) {
 
 	got := projectValue(prior, state)
 	leaf := got.AsMap().Get(envVarsKey).AsMap().Get(passwordKey)
-	if !leaf.Secret() {
+	if !leaf.IsSecret() {
 		t.Errorf("nested secret marking dropped: %v", got)
 	}
 }

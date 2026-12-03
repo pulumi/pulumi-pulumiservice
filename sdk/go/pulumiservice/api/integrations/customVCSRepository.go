@@ -65,6 +65,12 @@ func (CustomVCSRepositoryState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customVCSRepositoryState)(nil)).Elem()
 }
 
+// CustomVCSRepositoryExists checks whether an existing CustomVCSRepository resource with the given ID exists.
+func CustomVCSRepositoryExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomVCSRepositoryState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:CustomVCSRepository", id, state, "", opts...)
+}
+
 type customVCSRepositoryArgs struct {
 	// Human-readable display name for the repository. If not provided, the name is used for display purposes.
 	DisplayName *string `pulumi:"displayName"`

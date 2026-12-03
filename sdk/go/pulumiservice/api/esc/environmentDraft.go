@@ -76,6 +76,12 @@ func (EnvironmentDraftState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentDraftState)(nil)).Elem()
 }
 
+// EnvironmentDraftExists checks whether an existing EnvironmentDraft resource with the given ID exists.
+func EnvironmentDraftExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentDraftState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:EnvironmentDraft", id, state, "", opts...)
+}
+
 type environmentDraftArgs struct {
 	// The change request ID
 	ChangeRequestId *string `pulumi:"changeRequestId"`

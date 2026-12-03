@@ -77,6 +77,12 @@ func (PolicyGroupStackAttachmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyGroupStackAttachmentState)(nil)).Elem()
 }
 
+// PolicyGroupStackAttachmentExists checks whether an existing PolicyGroupStackAttachment resource with the given ID exists.
+func PolicyGroupStackAttachmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyGroupStackAttachmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:PolicyGroupStackAttachment", id, state, "", opts...)
+}
+
 type policyGroupStackAttachmentArgs struct {
 	// The name
 	Name string `pulumi:"name"`

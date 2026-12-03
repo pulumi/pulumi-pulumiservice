@@ -71,6 +71,12 @@ func (PersonalTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*personalTokenState)(nil)).Elem()
 }
 
+// PersonalTokenExists checks whether an existing PersonalToken resource with the given ID exists.
+func PersonalTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PersonalTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/tokens:PersonalToken", id, state, "", opts...)
+}
+
 type personalTokenArgs struct {
 	// The description
 	Description string `pulumi:"description"`

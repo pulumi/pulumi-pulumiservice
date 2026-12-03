@@ -84,6 +84,12 @@ func (EnvironmentTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentTagState)(nil)).Elem()
 }
 
+// EnvironmentTagExists checks whether an existing EnvironmentTag resource with the given ID exists.
+func EnvironmentTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:EnvironmentTag", id, state, "", opts...)
+}
+
 type environmentTagArgs struct {
 	// The environment name
 	EnvName string `pulumi:"envName"`

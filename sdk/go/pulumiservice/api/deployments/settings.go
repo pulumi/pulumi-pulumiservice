@@ -101,6 +101,12 @@ func (SettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*settingsState)(nil)).Elem()
 }
 
+// SettingsExists checks whether an existing Settings resource with the given ID exists.
+func SettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/deployments:Settings", id, state, "", opts...)
+}
+
 type settingsArgs struct {
 	// The identifier of the agent pool to use for deployments.
 	AgentPoolID *string `pulumi:"agentPoolID"`

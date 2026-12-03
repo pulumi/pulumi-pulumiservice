@@ -105,6 +105,12 @@ func (TeamEnvironmentPermissionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamEnvironmentPermissionState)(nil)).Elem()
 }
 
+// TeamEnvironmentPermissionExists checks whether an existing TeamEnvironmentPermission resource with the given ID exists.
+func TeamEnvironmentPermissionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamEnvironmentPermissionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TeamEnvironmentPermission", id, state, "", opts...)
+}
+
 type teamEnvironmentPermissionArgs struct {
 	// Environment name.
 	Environment string `pulumi:"environment"`

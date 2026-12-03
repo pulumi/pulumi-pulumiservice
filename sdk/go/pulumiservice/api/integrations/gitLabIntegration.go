@@ -87,6 +87,12 @@ func (GitLabIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gitLabIntegrationState)(nil)).Elem()
 }
 
+// GitLabIntegrationExists checks whether an existing GitLabIntegration resource with the given ID exists.
+func GitLabIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GitLabIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:GitLabIntegration", id, state, "", opts...)
+}
+
 type gitLabIntegrationArgs struct {
 	// Whether detailed property-level diffs are disabled for PR comments.
 	DisableDetailedDiff *bool `pulumi:"disableDetailedDiff"`

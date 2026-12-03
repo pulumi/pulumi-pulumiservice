@@ -86,6 +86,12 @@ func (OidcIssuerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*oidcIssuerState)(nil)).Elem()
 }
 
+// OidcIssuerExists checks whether an existing OidcIssuer resource with the given ID exists.
+func OidcIssuerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OidcIssuerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/auth:OidcIssuer", id, state, "", opts...)
+}
+
 type oidcIssuerArgs struct {
 	// The OIDC issuer identifier
 	IssuerId *string `pulumi:"issuerId"`
