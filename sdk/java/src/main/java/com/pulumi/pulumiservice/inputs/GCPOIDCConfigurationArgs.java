@@ -23,20 +23,22 @@ public final class GCPOIDCConfigurationArgs extends com.pulumi.resources.Resourc
     /**
      * The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format=&#39;value(projectNumber)&#39;`.
      * 
-     * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+     * @deprecated
+     * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
     @Import(name="projectId")
     private @Nullable Output<String> projectId;
 
     /**
      * @return The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format=&#39;value(projectNumber)&#39;`.
      * 
-     * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+     * @deprecated
+     * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
      * 
      */
-    @Deprecated
+    @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
     public Optional<Output<String>> projectId() {
         return Optional.ofNullable(this.projectId);
     }
@@ -166,10 +168,11 @@ public final class GCPOIDCConfigurationArgs extends com.pulumi.resources.Resourc
          * 
          * @return builder
          * 
-         * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+         * @deprecated
+         * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
          * 
          */
-        @Deprecated
+        @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
         public Builder projectId(@Nullable Output<String> projectId) {
             $.projectId = projectId;
             return this;
@@ -180,10 +183,11 @@ public final class GCPOIDCConfigurationArgs extends com.pulumi.resources.Resourc
          * 
          * @return builder
          * 
-         * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
+         * @deprecated
+         * Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
          * 
          */
-        @Deprecated
+        @Deprecated /* Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID. */
         public Builder projectId(String projectId) {
             return projectId(Output.of(projectId));
         }

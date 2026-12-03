@@ -360,7 +360,7 @@ func introspectPolicyPack(ctx context.Context, sourcePath string) ([]PolicyPackP
 		return nil, fmt.Errorf("init plugin host: %w", err)
 	}
 	defer func() { _ = host.Close() }()
-	pctx, err := plugin.NewContext(ctx, sink, sink, host, nil, "", nil, false, nil)
+	pctx, err := plugin.NewContext(ctx, sink, sink, host, nil, "", nil, false, nil, nil)
 	if err != nil {
 		return nil, fmt.Errorf("init plugin context: %w", err)
 	}

@@ -88,7 +88,7 @@ import javax.annotation.Nullable;
  * The Pulumi Cloud console doesn&#39;t show the service principal&#39;s login. List it with the [Pulumi Cloud REST API](https://www.pulumi.com/docs/reference/cloud-rest-api/):
  * 
  * ```sh
- * curl -s -H &#34;Authorization: token $PULUMI_ACCESS_TOKEN&#34; &#92;
+ * curl -s -H &#34;Authorization: token $PULUMI_ACCESS_TOKEN&#34; \
  *   https://api.pulumi.com/api/orgs/my-org/members?type=service-principal | jq &#39;.members[] | {name: .user.name, login: .user.githubLogin}&#39;
  * ```
  * 
