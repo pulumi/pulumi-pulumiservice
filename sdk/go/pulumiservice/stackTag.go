@@ -100,6 +100,12 @@ func (StackTagState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackTagState)(nil)).Elem()
 }
 
+// StackTagExists checks whether an existing StackTag resource with the given ID exists.
+func StackTagExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackTagState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:StackTag", id, state, "", opts...)
+}
+
 type stackTagArgs struct {
 	// Name of the tag. The 'key' part of the key=value pair
 	Name string `pulumi:"name"`

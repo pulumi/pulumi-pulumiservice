@@ -104,6 +104,12 @@ func (OrganizationMemberEntityAccessState) ElementType() reflect.Type {
 	return reflect.TypeOf((*organizationMemberEntityAccessState)(nil)).Elem()
 }
 
+// OrganizationMemberEntityAccessExists checks whether an existing OrganizationMemberEntityAccess resource with the given ID exists.
+func OrganizationMemberEntityAccessExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrganizationMemberEntityAccessState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:OrganizationMemberEntityAccess", id, state, "", opts...)
+}
+
 type organizationMemberEntityAccessArgs struct {
 	// The name of the entity: `{project}/{stack}` for a stack, `{project}/{environment}` for an environment, or the account name for an Insights account.
 	EntityName string `pulumi:"entityName"`

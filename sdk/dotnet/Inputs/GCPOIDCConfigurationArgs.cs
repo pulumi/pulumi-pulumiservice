@@ -19,6 +19,7 @@ namespace Pulumi.PulumiService.Inputs
         /// The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format='value(projectNumber)'`.
         /// </summary>
         [Input("projectId")]
+        [Obsolete(@"Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.")]
         public Input<string>? ProjectId { get; set; }
 
         /// <summary>

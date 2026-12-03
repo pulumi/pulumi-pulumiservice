@@ -100,6 +100,12 @@ func (ApprovalRuleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*approvalRuleState)(nil)).Elem()
 }
 
+// ApprovalRuleExists checks whether an existing ApprovalRule resource with the given ID exists.
+func ApprovalRuleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ApprovalRuleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:ApprovalRule", id, state, "", opts...)
+}
+
 type approvalRuleArgs struct {
 	// The approval rule configuration.
 	ApprovalRuleConfig ApprovalRuleConfig `pulumi:"approvalRuleConfig"`

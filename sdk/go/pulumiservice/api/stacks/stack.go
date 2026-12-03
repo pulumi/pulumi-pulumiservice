@@ -91,6 +91,12 @@ func (StackState) ElementType() reflect.Type {
 	return reflect.TypeOf((*stackState)(nil)).Elem()
 }
 
+// StackExists checks whether an existing Stack resource with the given ID exists.
+func StackExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *StackState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/stacks:Stack", id, state, "", opts...)
+}
+
 type stackArgs struct {
 	// The configuration for the new stack.
 	Config interface{} `pulumi:"config"`

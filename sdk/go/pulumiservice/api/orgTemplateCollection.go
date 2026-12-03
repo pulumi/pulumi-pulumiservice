@@ -80,6 +80,12 @@ func (OrgTemplateCollectionState) ElementType() reflect.Type {
 	return reflect.TypeOf((*orgTemplateCollectionState)(nil)).Elem()
 }
 
+// OrgTemplateCollectionExists checks whether an existing OrgTemplateCollection resource with the given ID exists.
+func OrgTemplateCollectionExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrgTemplateCollectionState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:OrgTemplateCollection", id, state, "", opts...)
+}
+
 type orgTemplateCollectionArgs struct {
 	// deprecated - use DestinationURL instead
 	Destination interface{} `pulumi:"destination"`

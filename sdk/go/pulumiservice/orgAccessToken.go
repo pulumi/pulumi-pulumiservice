@@ -152,6 +152,12 @@ func (OrgAccessTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*orgAccessTokenState)(nil)).Elem()
 }
 
+// OrgAccessTokenExists checks whether an existing OrgAccessToken resource with the given ID exists.
+func OrgAccessTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrgAccessTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:OrgAccessToken", id, state, "", opts...)
+}
+
 type orgAccessTokenArgs struct {
 	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both.
 	Admin *bool `pulumi:"admin"`

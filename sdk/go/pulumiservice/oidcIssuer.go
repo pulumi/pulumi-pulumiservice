@@ -99,6 +99,12 @@ func (OidcIssuerState) ElementType() reflect.Type {
 	return reflect.TypeOf((*oidcIssuerState)(nil)).Elem()
 }
 
+// OidcIssuerExists checks whether an existing OidcIssuer resource with the given ID exists.
+func OidcIssuerExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OidcIssuerState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:OidcIssuer", id, state, "", opts...)
+}
+
 type oidcIssuerArgs struct {
 	// The maximum duration of the Pulumi access token working after an exchange, specified in seconds.
 	MaxExpirationSeconds *int `pulumi:"maxExpirationSeconds"`

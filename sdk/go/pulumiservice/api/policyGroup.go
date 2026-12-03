@@ -83,6 +83,12 @@ func (PolicyGroupState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyGroupState)(nil)).Elem()
 }
 
+// PolicyGroupExists checks whether an existing PolicyGroup resource with the given ID exists.
+func PolicyGroupExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyGroupState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:PolicyGroup", id, state, "", opts...)
+}
+
 type policyGroupArgs struct {
 	// Preview: an account match rule to create the group with, a boolean expression over Insights account tags. Requires the tag-based policy groups feature; not allowed on preventative groups.
 	AccountMatchRule interface{} `pulumi:"accountMatchRule"`

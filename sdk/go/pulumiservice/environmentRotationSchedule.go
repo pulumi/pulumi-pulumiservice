@@ -104,6 +104,12 @@ func (EnvironmentRotationScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentRotationScheduleState)(nil)).Elem()
 }
 
+// EnvironmentRotationScheduleExists checks whether an existing EnvironmentRotationSchedule resource with the given ID exists.
+func EnvironmentRotationScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentRotationScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:EnvironmentRotationSchedule", id, state, "", opts...)
+}
+
 type environmentRotationScheduleArgs struct {
 	// Environment name.
 	Environment string `pulumi:"environment"`

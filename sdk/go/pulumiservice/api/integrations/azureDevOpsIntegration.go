@@ -79,6 +79,12 @@ func (AzureDevOpsIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*azureDevOpsIntegrationState)(nil)).Elem()
 }
 
+// AzureDevOpsIntegrationExists checks whether an existing AzureDevOpsIntegration resource with the given ID exists.
+func AzureDevOpsIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AzureDevOpsIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:AzureDevOpsIntegration", id, state, "", opts...)
+}
+
 type azureDevOpsIntegrationArgs struct {
 	// Whether detailed property-level diffs are disabled for PR comments
 	DisableDetailedDiff *bool `pulumi:"disableDetailedDiff"`

@@ -245,6 +245,12 @@ class Config(pulumi.CustomResource):
         __props__.__dict__["secrets_provider"] = None
         return Config(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'pulumiservice:api/stacks:Config', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="encryptedKey")
     def encrypted_key(self) -> pulumi.Output[Optional[_builtins.str]]:

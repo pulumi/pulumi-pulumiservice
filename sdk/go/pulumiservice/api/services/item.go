@@ -81,6 +81,12 @@ func (ItemState) ElementType() reflect.Type {
 	return reflect.TypeOf((*itemState)(nil)).Elem()
 }
 
+// ItemExists checks whether an existing Item resource with the given ID exists.
+func ItemExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ItemState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/services:Item", id, state, "", opts...)
+}
+
 type itemArgs struct {
 	// List of items
 	Items []interface{} `pulumi:"items"`

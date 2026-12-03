@@ -98,6 +98,12 @@ func (AccessTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*accessTokenState)(nil)).Elem()
 }
 
+// AccessTokenExists checks whether an existing AccessToken resource with the given ID exists.
+func AccessTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AccessTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:AccessToken", id, state, "", opts...)
+}
+
 type accessTokenArgs struct {
 	// Description of the access token.
 	Description string `pulumi:"description"`
