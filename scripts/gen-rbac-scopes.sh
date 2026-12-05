@@ -3,9 +3,7 @@
 # (RbacOrganizationScope, RbacStackScope, RbacEnvironmentScope,
 # RbacAccountScope in provider/pkg/functions/zz_generated_rbac_scopes.go) from
 # the Pulumi Cloud SDK's scopes, categorized by entity type in
-# provider/pkg/rbacscopes/scopes.yaml. Descriptions come from scopes.yaml, or
-# from the vendored OpenAPI spec (provider/pkg/cloud/spec.json) for scopes
-# scopes.yaml doesn't describe.
+# provider/pkg/rbacscopes/scopes.yaml.
 #
 # Run it after upgrading github.com/pulumi/pulumi-cloud-sdk/go or editing
 # scopes.yaml. It fails if the SDK has a scope scopes.yaml doesn't list.
@@ -30,5 +28,4 @@ done
 
 cd "${repo_root}/provider"
 go run ./tools/gen-rbac-scopes "${gen_flags[@]+"${gen_flags[@]}"}" \
-  -spec pkg/cloud/spec.json \
   -out pkg/functions/zz_generated_rbac_scopes.go

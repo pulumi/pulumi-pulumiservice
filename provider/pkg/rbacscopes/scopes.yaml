@@ -7,8 +7,7 @@
 # this file doesn't list, so an SDK upgrade that adds one must categorize it.
 #
 # scopes: each scope a role can grant, with the entity types it applies to
-# (global, stack, environment, insights-account) and its description. Omit
-# the description to use the one the public spec gives the scope.
+# (global, stack, environment, insights-account) and its description.
 #
 # excluded: scopes in the SDK that Pulumi Cloud doesn't offer in roles,
 # such as deprecated or internal ones. They get no enum value.
