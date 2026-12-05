@@ -565,11 +565,11 @@ func (in *authPolicyTokenTypePtr) ToAuthPolicyTokenTypePtrOutputWithContext(ctx 
 type BuiltInAccountPermissionSet string
 
 const (
-	// Account Admin: Admin access to insights accounts.
+	// The built-in Account Admin permission set.
 	BuiltInAccountPermissionSetAdmin = BuiltInAccountPermissionSet("insights-account-admin")
-	// Account Read: Read access to insights accounts.
+	// The built-in Account Read permission set.
 	BuiltInAccountPermissionSetRead = BuiltInAccountPermissionSet("insights-account-read")
-	// Account Write: Read/write access to insights accounts.
+	// The built-in Account Write permission set.
 	BuiltInAccountPermissionSetWrite = BuiltInAccountPermissionSet("insights-account-write")
 )
 
@@ -735,13 +735,13 @@ func (in *builtInAccountPermissionSetPtr) ToBuiltInAccountPermissionSetPtrOutput
 type BuiltInEnvironmentPermissionSet string
 
 const (
-	// Environment Admin: Admin access to environments.
+	// The built-in Environment Admin permission set.
 	BuiltInEnvironmentPermissionSetAdmin = BuiltInEnvironmentPermissionSet("environment-admin")
-	// Environment Open: Read/open access to environments.
+	// The built-in Environment Open permission set.
 	BuiltInEnvironmentPermissionSetOpen = BuiltInEnvironmentPermissionSet("environment-open")
-	// Environment Read: Read access to environments.
+	// The built-in Environment Read permission set.
 	BuiltInEnvironmentPermissionSetRead = BuiltInEnvironmentPermissionSet("environment-read")
-	// Environment Write: Read/open/write access to environments.
+	// The built-in Environment Write permission set.
 	BuiltInEnvironmentPermissionSetWrite = BuiltInEnvironmentPermissionSet("environment-write")
 )
 
@@ -908,11 +908,11 @@ func (in *builtInEnvironmentPermissionSetPtr) ToBuiltInEnvironmentPermissionSetP
 type BuiltInOrganizationPermissionSet string
 
 const (
-	// Organization Settings Billing: Billing access.
+	// The built-in Organization Settings Billing permission set.
 	BuiltInOrganizationPermissionSetBilling = BuiltInOrganizationPermissionSet("org-settings-billing")
-	// Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete.
+	// The built-in Organization Settings Read Only permission set.
 	BuiltInOrganizationPermissionSetReadOnly = BuiltInOrganizationPermissionSet("org-settings-read-only")
-	// Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings.
+	// The built-in Organization Settings Standard permission set.
 	BuiltInOrganizationPermissionSetStandard = BuiltInOrganizationPermissionSet("org-settings-standard")
 )
 
@@ -1078,11 +1078,11 @@ func (in *builtInOrganizationPermissionSetPtr) ToBuiltInOrganizationPermissionSe
 type BuiltInStackPermissionSet string
 
 const (
-	// Stack Admin: Admin access to stacks, including deployment settings.
+	// The built-in Stack Admin permission set.
 	BuiltInStackPermissionSetAdmin = BuiltInStackPermissionSet("stack-admin")
-	// Stack Read: Read access to stacks, including deployment settings.
+	// The built-in Stack Read permission set.
 	BuiltInStackPermissionSetRead = BuiltInStackPermissionSet("stack-read")
-	// Stack Write: Read/write access to stacks, including deployment settings.
+	// The built-in Stack Write permission set.
 	BuiltInStackPermissionSetWrite = BuiltInStackPermissionSet("stack-write")
 )
 

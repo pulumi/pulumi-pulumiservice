@@ -263,17 +263,17 @@
       "enum": [
         {
           "name": "Admin",
-          "description": "Account Admin: Admin access to insights accounts.",
+          "description": "The built-in Account Admin permission set.",
           "value": "insights-account-admin"
         },
         {
           "name": "Read",
-          "description": "Account Read: Read access to insights accounts.",
+          "description": "The built-in Account Read permission set.",
           "value": "insights-account-read"
         },
         {
           "name": "Write",
-          "description": "Account Write: Read/write access to insights accounts.",
+          "description": "The built-in Account Write permission set.",
           "value": "insights-account-write"
         }
       ]
@@ -283,22 +283,22 @@
       "enum": [
         {
           "name": "Admin",
-          "description": "Environment Admin: Admin access to environments.",
+          "description": "The built-in Environment Admin permission set.",
           "value": "environment-admin"
         },
         {
           "name": "Open",
-          "description": "Environment Open: Read/open access to environments.",
+          "description": "The built-in Environment Open permission set.",
           "value": "environment-open"
         },
         {
           "name": "Read",
-          "description": "Environment Read: Read access to environments.",
+          "description": "The built-in Environment Read permission set.",
           "value": "environment-read"
         },
         {
           "name": "Write",
-          "description": "Environment Write: Read/open/write access to environments.",
+          "description": "The built-in Environment Write permission set.",
           "value": "environment-write"
         }
       ]
@@ -308,17 +308,17 @@
       "enum": [
         {
           "name": "Billing",
-          "description": "Organization Settings Billing: Billing access.",
+          "description": "The built-in Organization Settings Billing permission set.",
           "value": "org-settings-billing"
         },
         {
           "name": "ReadOnly",
-          "description": "Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete.",
+          "description": "The built-in Organization Settings Read Only permission set.",
           "value": "org-settings-read-only"
         },
         {
           "name": "Standard",
-          "description": "Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings.",
+          "description": "The built-in Organization Settings Standard permission set.",
           "value": "org-settings-standard"
         }
       ]
@@ -328,17 +328,17 @@
       "enum": [
         {
           "name": "Admin",
-          "description": "Stack Admin: Admin access to stacks, including deployment settings.",
+          "description": "The built-in Stack Admin permission set.",
           "value": "stack-admin"
         },
         {
           "name": "Read",
-          "description": "Stack Read: Read access to stacks, including deployment settings.",
+          "description": "The built-in Stack Read permission set.",
           "value": "stack-read"
         },
         {
           "name": "Write",
-          "description": "Stack Write: Read/write access to stacks, including deployment settings.",
+          "description": "The built-in Stack Write permission set.",
           "value": "stack-write"
         }
       ]

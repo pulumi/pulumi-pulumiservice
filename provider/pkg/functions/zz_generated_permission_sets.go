@@ -12,9 +12,9 @@ const (
 )
 
 var builtInAccountPermissionSetValues = []infer.EnumValue[BuiltInAccountPermissionSet]{
-	{Name: "Admin", Value: BuiltInAccountPermissionSetAdmin, Description: "Account Admin: Admin access to insights accounts."},
-	{Name: "Read", Value: BuiltInAccountPermissionSetRead, Description: "Account Read: Read access to insights accounts."},
-	{Name: "Write", Value: BuiltInAccountPermissionSetWrite, Description: "Account Write: Read/write access to insights accounts."},
+	{Name: "Admin", Value: BuiltInAccountPermissionSetAdmin, Description: "The built-in Account Admin permission set."},
+	{Name: "Read", Value: BuiltInAccountPermissionSetRead, Description: "The built-in Account Read permission set."},
+	{Name: "Write", Value: BuiltInAccountPermissionSetWrite, Description: "The built-in Account Write permission set."},
 }
 
 const (
@@ -25,10 +25,10 @@ const (
 )
 
 var builtInEnvironmentPermissionSetValues = []infer.EnumValue[BuiltInEnvironmentPermissionSet]{
-	{Name: "Admin", Value: BuiltInEnvironmentPermissionSetAdmin, Description: "Environment Admin: Admin access to environments."},
-	{Name: "Open", Value: BuiltInEnvironmentPermissionSetOpen, Description: "Environment Open: Read/open access to environments."},
-	{Name: "Read", Value: BuiltInEnvironmentPermissionSetRead, Description: "Environment Read: Read access to environments."},
-	{Name: "Write", Value: BuiltInEnvironmentPermissionSetWrite, Description: "Environment Write: Read/open/write access to environments."},
+	{Name: "Admin", Value: BuiltInEnvironmentPermissionSetAdmin, Description: "The built-in Environment Admin permission set."},
+	{Name: "Open", Value: BuiltInEnvironmentPermissionSetOpen, Description: "The built-in Environment Open permission set."},
+	{Name: "Read", Value: BuiltInEnvironmentPermissionSetRead, Description: "The built-in Environment Read permission set."},
+	{Name: "Write", Value: BuiltInEnvironmentPermissionSetWrite, Description: "The built-in Environment Write permission set."},
 }
 
 const (
@@ -38,9 +38,9 @@ const (
 )
 
 var builtInOrganizationPermissionSetValues = []infer.EnumValue[BuiltInOrganizationPermissionSet]{
-	{Name: "Billing", Value: BuiltInOrganizationPermissionSetBilling, Description: "Organization Settings Billing: Billing access."},
-	{Name: "ReadOnly", Value: BuiltInOrganizationPermissionSetReadOnly, Description: "Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete."},
-	{Name: "Standard", Value: BuiltInOrganizationPermissionSetStandard, Description: "Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings."},
+	{Name: "Billing", Value: BuiltInOrganizationPermissionSetBilling, Description: "The built-in Organization Settings Billing permission set."},
+	{Name: "ReadOnly", Value: BuiltInOrganizationPermissionSetReadOnly, Description: "The built-in Organization Settings Read Only permission set."},
+	{Name: "Standard", Value: BuiltInOrganizationPermissionSetStandard, Description: "The built-in Organization Settings Standard permission set."},
 }
 
 const (
@@ -50,7 +50,7 @@ const (
 )
 
 var builtInStackPermissionSetValues = []infer.EnumValue[BuiltInStackPermissionSet]{
-	{Name: "Admin", Value: BuiltInStackPermissionSetAdmin, Description: "Stack Admin: Admin access to stacks, including deployment settings."},
-	{Name: "Read", Value: BuiltInStackPermissionSetRead, Description: "Stack Read: Read access to stacks, including deployment settings."},
-	{Name: "Write", Value: BuiltInStackPermissionSetWrite, Description: "Stack Write: Read/write access to stacks, including deployment settings."},
+	{Name: "Admin", Value: BuiltInStackPermissionSetAdmin, Description: "The built-in Stack Admin permission set."},
+	{Name: "Read", Value: BuiltInStackPermissionSetRead, Description: "The built-in Stack Read permission set."},
+	{Name: "Write", Value: BuiltInStackPermissionSetWrite, Description: "The built-in Stack Write permission set."},
 }
