@@ -81,6 +81,12 @@ func (AuditLogExportConfigurationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*auditLogExportConfigurationState)(nil)).Elem()
 }
 
+// AuditLogExportConfigurationExists checks whether an existing AuditLogExportConfiguration resource with the given ID exists.
+func AuditLogExportConfigurationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *AuditLogExportConfigurationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:AuditLogExportConfiguration", id, state, "", opts...)
+}
+
 type auditLogExportConfigurationArgs struct {
 	// Whether the audit log export is enabled.
 	NewEnabled bool `pulumi:"newEnabled"`

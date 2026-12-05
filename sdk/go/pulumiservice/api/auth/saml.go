@@ -76,6 +76,12 @@ func (SAMLState) ElementType() reflect.Type {
 	return reflect.TypeOf((*samlState)(nil)).Elem()
 }
 
+// SAMLExists checks whether an existing SAML resource with the given ID exists.
+func SAMLExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SAMLState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/auth:SAML", id, state, "", opts...)
+}
+
 type samlArgs struct {
 	// The new IDP SSO descriptor XML for the SAML configuration.
 	NewIdpSsoDescriptor *string `pulumi:"newIdpSsoDescriptor"`

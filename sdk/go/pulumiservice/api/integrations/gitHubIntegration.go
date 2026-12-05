@@ -97,6 +97,12 @@ func (GitHubIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*gitHubIntegrationState)(nil)).Elem()
 }
 
+// GitHubIntegrationExists checks whether an existing GitHubIntegration resource with the given ID exists.
+func GitHubIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *GitHubIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:GitHubIntegration", id, state, "", opts...)
+}
+
 type gitHubIntegrationArgs struct {
 	// Whether to disable code access for AI reviews
 	DisableCodeAccessForReviews *bool `pulumi:"disableCodeAccessForReviews"`

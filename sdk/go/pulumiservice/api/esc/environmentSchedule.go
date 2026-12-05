@@ -88,6 +88,12 @@ func (EnvironmentScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentScheduleState)(nil)).Elem()
 }
 
+// EnvironmentScheduleExists checks whether an existing EnvironmentSchedule resource with the given ID exists.
+func EnvironmentScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:EnvironmentSchedule", id, state, "", opts...)
+}
+
 type environmentScheduleArgs struct {
 	// The environment name
 	EnvName string `pulumi:"envName"`

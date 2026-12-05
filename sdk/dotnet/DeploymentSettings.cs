@@ -184,6 +184,7 @@ namespace Pulumi.PulumiService
         /// GitHub settings for the deployment.
         /// </summary>
         [Output("github")]
+        [Obsolete(@"Use the 'vcs' property instead, which supports both GitHub and Azure DevOps.")]
         public Output<Outputs.DeploymentSettingsGithub?> Github { get; private set; } = null!;
 
         /// <summary>
@@ -289,6 +290,7 @@ namespace Pulumi.PulumiService
         /// GitHub settings for the deployment.
         /// </summary>
         [Input("github")]
+        [Obsolete(@"Use the 'vcs' property instead, which supports both GitHub and Azure DevOps.")]
         public Input<Inputs.DeploymentSettingsGithubArgs>? Github { get; set; }
 
         /// <summary>

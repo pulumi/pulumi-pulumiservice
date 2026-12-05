@@ -71,6 +71,12 @@ func (PolicyGroupInsightsAccountAttachmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*policyGroupInsightsAccountAttachmentState)(nil)).Elem()
 }
 
+// PolicyGroupInsightsAccountAttachmentExists checks whether an existing PolicyGroupInsightsAccountAttachment resource with the given ID exists.
+func PolicyGroupInsightsAccountAttachmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *PolicyGroupInsightsAccountAttachmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:PolicyGroupInsightsAccountAttachment", id, state, "", opts...)
+}
+
 type policyGroupInsightsAccountAttachmentArgs struct {
 	Name string `pulumi:"name"`
 	// The organization name

@@ -110,6 +110,12 @@ func (TtlScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*ttlScheduleState)(nil)).Elem()
 }
 
+// TtlScheduleExists checks whether an existing TtlSchedule resource with the given ID exists.
+func TtlScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TtlScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TtlSchedule", id, state, "", opts...)
+}
+
 type ttlScheduleArgs struct {
 	// True if the stack and all associated history and settings should be deleted.
 	DeleteAfterDestroy *bool `pulumi:"deleteAfterDestroy"`

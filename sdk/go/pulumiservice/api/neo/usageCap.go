@@ -69,6 +69,12 @@ func (UsageCapState) ElementType() reflect.Type {
 	return reflect.TypeOf((*usageCapState)(nil)).Elem()
 }
 
+// UsageCapExists checks whether an existing UsageCap resource with the given ID exists.
+func UsageCapExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *UsageCapState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/neo:UsageCap", id, state, "", opts...)
+}
+
 type usageCapArgs struct {
 	// Monthly cap in US-dollar cents. Must be at least 1000 ($10, the self-serve floor) and at most 100_000_000 ($1M). Outside that range the call returns 400.
 	CapCents int `pulumi:"capCents"`

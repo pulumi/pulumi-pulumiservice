@@ -78,6 +78,12 @@ func (ScheduledScanSettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledScanSettingsState)(nil)).Elem()
 }
 
+// ScheduledScanSettingsExists checks whether an existing ScheduledScanSettings resource with the given ID exists.
+func ScheduledScanSettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledScanSettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/insights:ScheduledScanSettings", id, state, "", opts...)
+}
+
 type scheduledScanSettingsArgs struct {
 	// The Insights account name
 	AccountName string `pulumi:"accountName"`

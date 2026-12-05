@@ -113,6 +113,12 @@ func (WebhookState) ElementType() reflect.Type {
 	return reflect.TypeOf((*webhookState)(nil)).Elem()
 }
 
+// WebhookExists checks whether an existing Webhook resource with the given ID exists.
+func WebhookExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WebhookState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:Webhook", id, state, "", opts...)
+}
+
 type webhookArgs struct {
 	// Whether the webhook is active and will receive deliveries.
 	Active bool `pulumi:"active"`

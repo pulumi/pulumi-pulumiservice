@@ -145,6 +145,12 @@ func (ServicePrincipalState) ElementType() reflect.Type {
 	return reflect.TypeOf((*servicePrincipalState)(nil)).Elem()
 }
 
+// ServicePrincipalExists checks whether an existing ServicePrincipal resource with the given ID exists.
+func ServicePrincipalExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ServicePrincipalState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:ServicePrincipal", id, state, "", opts...)
+}
+
 type servicePrincipalArgs struct {
 	// The service principal's display name, unique (ignoring case) among the organization's service principals. Up to 255 characters: ASCII letters, digits, spaces, hyphens, underscores and periods, starting with a letter or digit. Changing it renames the service principal in place.
 	//

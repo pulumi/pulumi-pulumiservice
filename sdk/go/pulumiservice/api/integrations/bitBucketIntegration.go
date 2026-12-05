@@ -85,6 +85,12 @@ func (BitBucketIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*bitBucketIntegrationState)(nil)).Elem()
 }
 
+// BitBucketIntegrationExists checks whether an existing BitBucketIntegration resource with the given ID exists.
+func BitBucketIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *BitBucketIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:BitBucketIntegration", id, state, "", opts...)
+}
+
 type bitBucketIntegrationArgs struct {
 	// If true, disable detailed property-level diffs in PR comments.
 	DisableDetailedDiff *bool `pulumi:"disableDetailedDiff"`

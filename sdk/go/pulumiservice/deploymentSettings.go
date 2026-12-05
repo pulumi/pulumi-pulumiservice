@@ -256,6 +256,12 @@ func (DeploymentSettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*deploymentSettingsState)(nil)).Elem()
 }
 
+// DeploymentSettingsExists checks whether an existing DeploymentSettings resource with the given ID exists.
+func DeploymentSettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DeploymentSettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:DeploymentSettings", id, state, "", opts...)
+}
+
 type deploymentSettingsArgs struct {
 	// The agent pool identifier to use for the deployment.
 	AgentPoolId *string `pulumi:"agentPoolId"`
