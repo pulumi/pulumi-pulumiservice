@@ -109,6 +109,12 @@ func (DriftScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*driftScheduleState)(nil)).Elem()
 }
 
+// DriftScheduleExists checks whether an existing DriftSchedule resource with the given ID exists.
+func DriftScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DriftScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:DriftSchedule", id, state, "", opts...)
+}
+
 type driftScheduleArgs struct {
 	// Whether any drift detected should be remediated after a drift run.
 	AutoRemediate *bool `pulumi:"autoRemediate"`

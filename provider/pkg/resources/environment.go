@@ -379,7 +379,7 @@ func normalizeLegacyEnvironment(m property.Map) property.Map {
 	if y, ok := m.GetOk(gcYaml); ok && y.IsString() {
 		// FromText can't fail on text; it only hashes it.
 		if yamlAsset, err := asset.FromText(strings.TrimSpace(y.AsString())); err == nil {
-			m = m.Set(gcYaml, property.New(yamlAsset).WithSecret(y.Secret()))
+			m = m.Set(gcYaml, property.New(yamlAsset).WithSecret(y.IsSecret()))
 		}
 	}
 	if pr, ok := m.GetOk(gcProject); !ok || pr.IsNull() {
@@ -484,7 +484,7 @@ func keepIdentityCase(news, olds property.Map) property.Map {
 			continue
 		}
 		if n.AsString() != o.AsString() && strings.EqualFold(n.AsString(), o.AsString()) {
-			news = news.Set(k, o.WithSecret(n.Secret()))
+			news = news.Set(k, o.WithSecret(n.IsSecret()))
 		}
 	}
 	return news
@@ -499,7 +499,7 @@ func legacyYamlOutput(m property.Map) property.Map {
 }
 
 func makeYamlSecret(m property.Map) property.Map {
-	if y, ok := m.GetOk(gcYaml); ok && !y.Secret() {
+	if y, ok := m.GetOk(gcYaml); ok && !y.IsSecret() {
 		return m.Set(gcYaml, y.WithSecret(true))
 	}
 	return m

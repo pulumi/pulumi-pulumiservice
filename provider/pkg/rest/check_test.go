@@ -304,7 +304,7 @@ func TestPreserveEmitOnCreateKeys(t *testing.T) {
 	if !ok || !trigger.IsMap() {
 		t.Fatalf("trigger: got %v, want an object", trigger)
 	}
-	if !trigger.Secret() {
+	if !trigger.IsSecret() {
 		t.Errorf("trigger: secret marking was dropped")
 	}
 	if got, _ := trigger.AsMap().GetOk(webhookSecretKey); got.AsString() != "secret-from-create" {

@@ -68,6 +68,12 @@ func (DefaultOrganizationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*defaultOrganizationState)(nil)).Elem()
 }
 
+// DefaultOrganizationExists checks whether an existing DefaultOrganization resource with the given ID exists.
+func DefaultOrganizationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DefaultOrganizationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api:DefaultOrganization", id, state, "", opts...)
+}
+
 type defaultOrganizationArgs struct {
 	// The organization name
 	OrgName string `pulumi:"orgName"`

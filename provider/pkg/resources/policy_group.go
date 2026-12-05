@@ -286,12 +286,12 @@ func stripPolicyPackVersion(inputs property.Map) property.Map {
 	for i, item := range items {
 		if item.IsMap() {
 			item = property.New(item.AsMap().Delete(gcPolicyPackVersion)).
-				WithSecret(item.Secret()).WithDependencies(item.Dependencies())
+				WithSecret(item.IsSecret()).WithDependencies(item.Dependencies())
 		}
 		stripped[i] = item
 	}
 	return inputs.Set(gcPolicyPacks, property.New(property.NewArray(stripped)).
-		WithSecret(packs.Secret()).WithDependencies(packs.Dependencies()))
+		WithSecret(packs.IsSecret()).WithDependencies(packs.Dependencies()))
 }
 
 // Diff compares the inputs against the state without regard to the order of

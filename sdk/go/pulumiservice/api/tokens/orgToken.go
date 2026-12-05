@@ -86,6 +86,12 @@ func (OrgTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*orgTokenState)(nil)).Elem()
 }
 
+// OrgTokenExists checks whether an existing OrgToken resource with the given ID exists.
+func OrgTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrgTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/tokens:OrgToken", id, state, "", opts...)
+}
+
 type orgTokenArgs struct {
 	// Whether the entity has admin privileges
 	Admin bool `pulumi:"admin"`

@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 1.10.1
+
+### Bug Fixes
+
+- Fixed the Java SDK not being published to Maven Central since v1.4.0: its Gradle group was `com.pulumi.` instead of `com.pulumi`, which Maven Central rejects [#1416](https://github.com/pulumi/pulumi-pulumiservice/issues/1416)
+
+## 1.10.0
+
+### Improvements
+
+- Added the `ServicePrincipal` resource for managing service principals and their organization roles. A service principal can be granted entity access with `OrganizationMemberEntityAccess`, using its `login` as the username [#1475](https://github.com/pulumi/pulumi-pulumiservice/issues/1475)
+- Added `operationContext.servicePrincipal` and `operationContext.roleId` to `DeploymentSettings`, to run a stack's deployments as a service principal or with an organization role [#1475](https://github.com/pulumi/pulumi-pulumiservice/issues/1475)
+
+## 1.9.0
+
+### Bug Fixes
+
+- Fixed `DeploymentSettings` with a `github` or `vcs` block reporting changes on every refresh, because Pulumi Cloud returns GitHub settings in both blocks [#1201](https://github.com/pulumi/pulumi-pulumiservice/issues/1201)
+- Marked properties that carry credentials as secret: the S3-compatible configuration on `api.AuditLogExportConfiguration`, the source, executor and operation contexts on `api.deployments.Settings`, and the request and definition on `api.deployments.ScheduledDeployment`. [#1446](https://github.com/pulumi/pulumi-pulumiservice/issues/1446)
+- Stopped marking `hasSecret` on webhooks, `secretRotationRequest` on `api.esc.EnvironmentSchedule` and `groupAccessTokenExpiration` on `api.integrations.GitLabIntegration` as secret, so their values show in previews. [#1446](https://github.com/pulumi/pulumi-pulumiservice/issues/1446)
+
 ## 1.8.0
 
 ### Improvements

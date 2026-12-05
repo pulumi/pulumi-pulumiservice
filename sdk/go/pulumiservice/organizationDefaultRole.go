@@ -82,6 +82,12 @@ func (OrganizationDefaultRoleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*organizationDefaultRoleState)(nil)).Elem()
 }
 
+// OrganizationDefaultRoleExists checks whether an existing OrganizationDefaultRole resource with the given ID exists.
+func OrganizationDefaultRoleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrganizationDefaultRoleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:OrganizationDefaultRole", id, state, "", opts...)
+}
+
 type organizationDefaultRoleArgs struct {
 	// The Pulumi Cloud organization name.
 	OrganizationName string `pulumi:"organizationName"`

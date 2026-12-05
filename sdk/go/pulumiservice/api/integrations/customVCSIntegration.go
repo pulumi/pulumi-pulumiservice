@@ -93,6 +93,12 @@ func (CustomVCSIntegrationState) ElementType() reflect.Type {
 	return reflect.TypeOf((*customVCSIntegrationState)(nil)).Elem()
 }
 
+// CustomVCSIntegrationExists checks whether an existing CustomVCSIntegration resource with the given ID exists.
+func CustomVCSIntegrationExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *CustomVCSIntegrationState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/integrations:CustomVCSIntegration", id, state, "", opts...)
+}
+
 type customVCSIntegrationArgs struct {
 	// URL prefix for repositories covered by this integration (e.g. 'https://gitea.example.com/myorg'). Used to match repositories to integrations.
 	BaseUrl string `pulumi:"baseUrl"`

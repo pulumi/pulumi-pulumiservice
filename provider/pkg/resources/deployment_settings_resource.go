@@ -97,6 +97,7 @@ func (*DeploymentSettings) Check(
 		}
 	}
 	failures = append(failures, checkGCPProjectNumber(req.NewInputs)...)
+	failures = append(failures, checkRunIdentity(req.NewInputs)...)
 	return infer.CheckResponse[DeploymentSettingsInput]{Inputs: in, Failures: failures}, nil
 }
 
@@ -149,6 +150,47 @@ func checkGCPProjectNumber(news property.Map) []p.CheckFailure {
 		})
 	}
 	return failures
+}
+
+// checkRunIdentity rejects settings that select more than one identity for the
+// deployments to run as, or a service principal without a login or team. It
+// reads the raw inputs, so a value that is unknown during preview counts as set.
+func checkRunIdentity(news property.Map) []p.CheckFailure {
+	oc := news.Get(gcOperationContext)
+	if !oc.IsMap() {
+		return nil
+	}
+	const prefix = "operationContext."
+	var failures []p.CheckFailure
+	sp := oc.AsMap().Get(gcServicePrincipal)
+	if isSetString(oc.AsMap().Get(gcRoleID)) && (sp.IsMap() || sp.IsComputed()) {
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcRoleID,
+			Reason:   "set only one of roleId and servicePrincipal",
+		})
+	}
+	if !sp.IsMap() {
+		return failures
+	}
+	login, team := isSetString(sp.AsMap().Get(gcLogin)), isSetString(sp.AsMap().Get(gcTeamName))
+	switch {
+	case login && team:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcServicePrincipal + "." + gcTeamName,
+			Reason:   "set only one of login and teamName",
+		})
+	case !login && !team:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcServicePrincipal,
+			Reason:   "set login or teamName",
+		})
+	}
+	return failures
+}
+
+// isSetString reports whether v is a non-empty string, or a value not known yet.
+func isSetString(v property.Value) bool {
+	return v.IsComputed() || (v.IsString() && v.AsString() != "")
 }
 
 func isDigits(s string) bool {
@@ -327,12 +369,30 @@ func deploymentSettingsState(
 	input PulumiServiceDeploymentSettingsInput, response *pulumiapi.DeploymentSettings,
 ) (DeploymentSettingsState, error) {
 	out := PulumiServiceDeploymentSettingsInput{DeploymentSettings: *response, Stack: input.Stack}
+	dropMirroredGitHubBlock(&out.DeploymentSettings, &input.DeploymentSettings)
 	state, err := fromPropertyMap[DeploymentSettingsState](out.ToPropertyMap(&input.DeploymentSettings, nil, false))
 	if err != nil {
 		return state, err
 	}
 	gcpOIDC(state.OperationContext).setBothProjectKeys()
 	return state, nil
+}
+
+// dropMirroredGitHubBlock removes from settings the GitHub block that the
+// program didn't set. Pulumi Cloud copies GitHub settings between the github
+// and vcs blocks and returns both, so keeping the copy would show it as drift.
+func dropMirroredGitHubBlock(settings, configured *pulumiapi.DeploymentSettings) {
+	setGitHub, setVcs := configured.GitHub != nil, configured.Vcs != nil
+	if setGitHub && !setVcs && settings.Vcs != nil {
+		if provider, _ := settings.Vcs.GetDiscriminatorValue(); provider == vcsProviderGitHub {
+			settings.Vcs = nil
+		}
+	}
+	if setVcs && !setGitHub {
+		if provider, _ := configured.Vcs.GetDiscriminatorValue(); provider == vcsProviderGitHub {
+			settings.GitHub = nil
+		}
+	}
 }
 
 func gcpOIDC(oc *DeploymentSettingsOperationContext) *GCPOIDCConfiguration {
@@ -388,6 +448,9 @@ func (*DeploymentSettings) Read(
 	}
 
 	current := PulumiServiceDeploymentSettingsInput{Stack: stack, DeploymentSettings: *settings}
+	if plaintext != nil {
+		dropMirroredGitHubBlock(&current.DeploymentSettings, plaintext)
+	}
 	state, err := fromPropertyMap[DeploymentSettingsState](current.ToPropertyMap(plaintext, ciphertext, false))
 	if err != nil {
 		return response{}, err
@@ -395,6 +458,11 @@ func (*DeploymentSettings) Read(
 	inputs, err := fromPropertyMap[DeploymentSettingsInput](current.ToPropertyMap(plaintext, ciphertext, true))
 	if err != nil {
 		return response{}, err
+	}
+	if plaintext != nil && inputs.Vcs != nil && (plaintext.Vcs == nil || plaintext.Vcs.InstallationID() == "") {
+		// Pulumi Cloud fills in the installation ID when the program leaves it
+		// out. Keeping it in the inputs would make the next preview remove it.
+		inputs.Vcs.InstallationID = ""
 	}
 	gcpOIDC(state.OperationContext).setBothProjectKeys()
 	gcpOIDC(inputs.OperationContext).matchProjectKey(usedGCP)

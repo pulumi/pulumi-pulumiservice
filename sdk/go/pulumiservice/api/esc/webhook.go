@@ -77,7 +77,6 @@ func NewWebhook(ctx *pulumi.Context,
 		args.Secret = pulumi.ToSecret(args.Secret).(pulumi.StringPtrInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
-		"hasSecret",
 		"secret",
 		"secretCiphertext",
 	})
@@ -112,6 +111,12 @@ type WebhookState struct {
 
 func (WebhookState) ElementType() reflect.Type {
 	return reflect.TypeOf((*webhookState)(nil)).Elem()
+}
+
+// WebhookExists checks whether an existing Webhook resource with the given ID exists.
+func WebhookExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *WebhookState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:Webhook", id, state, "", opts...)
 }
 
 type webhookArgs struct {

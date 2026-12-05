@@ -97,6 +97,12 @@ func (TemplateSourceState) ElementType() reflect.Type {
 	return reflect.TypeOf((*templateSourceState)(nil)).Elem()
 }
 
+// TemplateSourceExists checks whether an existing TemplateSource resource with the given ID exists.
+func TemplateSourceExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TemplateSourceState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TemplateSource", id, state, "", opts...)
+}
+
 type templateSourceArgs struct {
 	// The default destination for projects using templates from this source.
 	Destination *TemplateSourceDestination `pulumi:"destination"`

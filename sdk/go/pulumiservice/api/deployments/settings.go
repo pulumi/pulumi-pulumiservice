@@ -54,6 +54,21 @@ func NewSettings(ctx *pulumi.Context,
 	if args.StackName == nil {
 		return nil, errors.New("invalid value for required argument 'StackName'")
 	}
+	if args.ExecutorContext != nil {
+		args.ExecutorContext = pulumi.ToSecret(args.ExecutorContext).(pulumi.Input)
+	}
+	if args.OperationContext != nil {
+		args.OperationContext = pulumi.ToSecret(args.OperationContext).(pulumi.Input)
+	}
+	if args.SourceContext != nil {
+		args.SourceContext = pulumi.ToSecret(args.SourceContext).(pulumi.Input)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"executorContext",
+		"operationContext",
+		"sourceContext",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Settings
 	err := ctx.RegisterResource("pulumiservice:api/deployments:Settings", name, args, &resource, opts...)
@@ -84,6 +99,12 @@ type SettingsState struct {
 
 func (SettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*settingsState)(nil)).Elem()
+}
+
+// SettingsExists checks whether an existing Settings resource with the given ID exists.
+func SettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *SettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/deployments:Settings", id, state, "", opts...)
 }
 
 type settingsArgs struct {

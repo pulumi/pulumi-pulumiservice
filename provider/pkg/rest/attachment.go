@@ -114,7 +114,7 @@ func (r *Resource) diffAttachment(req p.DiffRequest) p.DiffResponse {
 		return p.DiffResponse{}
 	}
 	detailed := map[string]p.PropertyDiff{}
-	for k, newV := range req.Inputs.AllStable {
+	for k, newV := range req.Inputs.AllStable() {
 		oldV, ok := req.OldInputs.GetOk(k)
 		if !ok {
 			detailed[k] = p.PropertyDiff{Kind: p.AddReplace}
@@ -124,7 +124,7 @@ func (r *Resource) diffAttachment(req p.DiffRequest) p.DiffResponse {
 			detailed[k] = p.PropertyDiff{Kind: p.UpdateReplace}
 		}
 	}
-	for k := range req.OldInputs.AllStable {
+	for k := range req.OldInputs.AllStable() {
 		if _, ok := req.Inputs.GetOk(k); !ok {
 			detailed[k] = p.PropertyDiff{Kind: p.DeleteReplace}
 		}
@@ -272,7 +272,7 @@ func (r *Resource) attachmentState(source, elem property.Map) property.Map {
 func (r *Resource) attachmentEdge(inputs property.Map) map[string]any {
 	pathParams := r.attachmentPathParamNames()
 	edge := map[string]any{}
-	for k, v := range inputs.AllStable {
+	for k, v := range inputs.AllStable() {
 		if pathParams[k] {
 			continue
 		}

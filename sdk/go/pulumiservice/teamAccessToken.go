@@ -114,6 +114,12 @@ func (TeamAccessTokenState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamAccessTokenState)(nil)).Elem()
 }
 
+// TeamAccessTokenExists checks whether an existing TeamAccessToken resource with the given ID exists.
+func TeamAccessTokenExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamAccessTokenState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TeamAccessToken", id, state, "", opts...)
+}
+
 type teamAccessTokenArgs struct {
 	// A description of the token.
 	Description *string `pulumi:"description"`

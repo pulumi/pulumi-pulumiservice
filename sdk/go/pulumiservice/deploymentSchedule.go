@@ -109,6 +109,12 @@ func (DeploymentScheduleState) ElementType() reflect.Type {
 	return reflect.TypeOf((*deploymentScheduleState)(nil)).Elem()
 }
 
+// DeploymentScheduleExists checks whether an existing DeploymentSchedule resource with the given ID exists.
+func DeploymentScheduleExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *DeploymentScheduleState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:DeploymentSchedule", id, state, "", opts...)
+}
+
 type deploymentScheduleArgs struct {
 	// Organization name.
 	Organization string `pulumi:"organization"`

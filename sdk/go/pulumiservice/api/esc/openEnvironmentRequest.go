@@ -76,6 +76,12 @@ func (OpenEnvironmentRequestState) ElementType() reflect.Type {
 	return reflect.TypeOf((*openEnvironmentRequestState)(nil)).Elem()
 }
 
+// OpenEnvironmentRequestExists checks whether an existing OpenEnvironmentRequest resource with the given ID exists.
+func OpenEnvironmentRequestExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OpenEnvironmentRequestState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:OpenEnvironmentRequest", id, state, "", opts...)
+}
+
 type openEnvironmentRequestArgs struct {
 	// Total duration that the resulting grant can be used to access the environment open endpoint (after first open)
 	AccessDurationSeconds int `pulumi:"accessDurationSeconds"`

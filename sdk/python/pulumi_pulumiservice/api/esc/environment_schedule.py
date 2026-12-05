@@ -213,7 +213,7 @@ class EnvironmentSchedule(pulumi.CustomResource):
             __props__.__dict__["schedule_cron"] = schedule_cron
             __props__.__dict__["schedule_id"] = schedule_id
             __props__.__dict__["schedule_once"] = schedule_once
-            __props__.__dict__["secret_rotation_request"] = None if secret_rotation_request is None else pulumi.Output.secret(secret_rotation_request)
+            __props__.__dict__["secret_rotation_request"] = secret_rotation_request
             __props__.__dict__["created"] = None
             __props__.__dict__["definition"] = None
             __props__.__dict__["kind"] = None
@@ -256,6 +256,12 @@ class EnvironmentSchedule(pulumi.CustomResource):
         __props__.__dict__["schedule_id"] = None
         __props__.__dict__["schedule_once"] = None
         return EnvironmentSchedule(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'pulumiservice:api/esc:EnvironmentSchedule', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

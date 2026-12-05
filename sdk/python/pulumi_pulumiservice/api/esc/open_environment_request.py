@@ -222,6 +222,12 @@ class OpenEnvironmentRequest(pulumi.CustomResource):
         __props__.__dict__["grant_expiration_seconds"] = None
         return OpenEnvironmentRequest(resource_name, opts=opts, __props__=__props__)
 
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'pulumiservice:api/esc:OpenEnvironmentRequest', id, __props__, opts or pulumi.ResourceOptions())
+
     @_builtins.property
     @pulumi.getter(name="accessDurationSeconds")
     def access_duration_seconds(self) -> pulumi.Output[_builtins.int]:

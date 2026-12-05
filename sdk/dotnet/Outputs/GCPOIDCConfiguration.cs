@@ -19,6 +19,7 @@ namespace Pulumi.PulumiService.Outputs
         /// <summary>
         /// The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format='value(projectNumber)'`.
         /// </summary>
+        [Obsolete(@"Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.")]
         public readonly string? ProjectId;
         /// <summary>
         /// The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe &lt;project-id&gt; --format='value(projectNumber)'`.
@@ -61,7 +62,9 @@ namespace Pulumi.PulumiService.Outputs
 
             string workloadPoolId)
         {
+#pragma warning disable CS0618
             ProjectId = projectId;
+#pragma warning restore CS0618
             ProjectNumber = projectNumber;
             ProviderId = providerId;
             Region = region;

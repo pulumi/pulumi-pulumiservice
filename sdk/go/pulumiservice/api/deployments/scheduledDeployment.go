@@ -56,6 +56,13 @@ func NewScheduledDeployment(ctx *pulumi.Context,
 	if args.StackName == nil {
 		return nil, errors.New("invalid value for required argument 'StackName'")
 	}
+	if args.Request != nil {
+		args.Request = pulumi.ToSecret(args.Request).(pulumi.Input)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"definition",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource ScheduledDeployment
 	err := ctx.RegisterResource("pulumiservice:api/deployments:ScheduledDeployment", name, args, &resource, opts...)
@@ -86,6 +93,12 @@ type ScheduledDeploymentState struct {
 
 func (ScheduledDeploymentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*scheduledDeploymentState)(nil)).Elem()
+}
+
+// ScheduledDeploymentExists checks whether an existing ScheduledDeployment resource with the given ID exists.
+func ScheduledDeploymentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *ScheduledDeploymentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/deployments:ScheduledDeployment", id, state, "", opts...)
 }
 
 type scheduledDeploymentArgs struct {

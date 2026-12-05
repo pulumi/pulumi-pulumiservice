@@ -92,6 +92,12 @@ func (TeamRoleAssignmentState) ElementType() reflect.Type {
 	return reflect.TypeOf((*teamRoleAssignmentState)(nil)).Elem()
 }
 
+// TeamRoleAssignmentExists checks whether an existing TeamRoleAssignment resource with the given ID exists.
+func TeamRoleAssignmentExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *TeamRoleAssignmentState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:TeamRoleAssignment", id, state, "", opts...)
+}
+
 type teamRoleAssignmentArgs struct {
 	// The Pulumi Cloud organization name.
 	OrganizationName string `pulumi:"organizationName"`

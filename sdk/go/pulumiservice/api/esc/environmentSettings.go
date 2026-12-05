@@ -68,6 +68,12 @@ func (EnvironmentSettingsState) ElementType() reflect.Type {
 	return reflect.TypeOf((*environmentSettingsState)(nil)).Elem()
 }
 
+// EnvironmentSettingsExists checks whether an existing EnvironmentSettings resource with the given ID exists.
+func EnvironmentSettingsExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *EnvironmentSettingsState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:api/esc:EnvironmentSettings", id, state, "", opts...)
+}
+
 type environmentSettingsArgs struct {
 	// DeletionProtected indicates whether deletion protection should be enabled for this environment. Null means no change.
 	DeletionProtected *bool `pulumi:"deletionProtected"`

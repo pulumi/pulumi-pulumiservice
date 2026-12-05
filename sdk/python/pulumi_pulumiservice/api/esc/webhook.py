@@ -319,7 +319,7 @@ class Webhook(pulumi.CustomResource):
             __props__.__dict__["stack_name"] = stack_name
             __props__.__dict__["has_secret"] = None
             __props__.__dict__["secret_ciphertext"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["hasSecret", "secret", "secretCiphertext"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["secret", "secretCiphertext"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Webhook, __self__).__init__(
             'pulumiservice:api/esc:Webhook',
@@ -358,6 +358,12 @@ class Webhook(pulumi.CustomResource):
         __props__.__dict__["secret_ciphertext"] = None
         __props__.__dict__["stack_name"] = None
         return Webhook(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        return pulumi.runtime.exists_resource(None, 'pulumiservice:api/esc:Webhook', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter

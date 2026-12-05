@@ -108,6 +108,12 @@ func (InsightsAccountState) ElementType() reflect.Type {
 	return reflect.TypeOf((*insightsAccountState)(nil)).Elem()
 }
 
+// InsightsAccountExists checks whether an existing InsightsAccount resource with the given ID exists.
+func InsightsAccountExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *InsightsAccountState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:InsightsAccount", id, state, "", opts...)
+}
+
 type insightsAccountArgs struct {
 	// Name of the insights account.
 	AccountName string `pulumi:"accountName"`

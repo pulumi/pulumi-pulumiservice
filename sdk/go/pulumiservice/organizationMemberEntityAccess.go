@@ -42,7 +42,7 @@ type OrganizationMemberEntityAccess struct {
 	PermissionSetId pulumi.StringPtrOutput `pulumi:"permissionSetId"`
 	// The display name of the granted permission set.
 	PermissionSetName pulumi.StringOutput `pulumi:"permissionSetName"`
-	// The Pulumi Cloud username of the organization member.
+	// The Pulumi Cloud username of the organization member. For a service principal, use its login, the `login` output of a `ServicePrincipal` resource.
 	Username pulumi.StringOutput `pulumi:"username"`
 }
 
@@ -104,6 +104,12 @@ func (OrganizationMemberEntityAccessState) ElementType() reflect.Type {
 	return reflect.TypeOf((*organizationMemberEntityAccessState)(nil)).Elem()
 }
 
+// OrganizationMemberEntityAccessExists checks whether an existing OrganizationMemberEntityAccess resource with the given ID exists.
+func OrganizationMemberEntityAccessExists(ctx *pulumi.Context,
+	id pulumi.StringInput, state *OrganizationMemberEntityAccessState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	return ctx.ExistsResource("pulumiservice:index:OrganizationMemberEntityAccess", id, state, "", opts...)
+}
+
 type organizationMemberEntityAccessArgs struct {
 	// The name of the entity: `{project}/{stack}` for a stack, `{project}/{environment}` for an environment, or the account name for an Insights account.
 	EntityName string `pulumi:"entityName"`
@@ -115,7 +121,7 @@ type organizationMemberEntityAccessArgs struct {
 	Permission *string `pulumi:"permission"`
 	// The ID of a custom permission set to grant. Exactly one of `permission` and `permissionSetId` must be set.
 	PermissionSetId *string `pulumi:"permissionSetId"`
-	// The Pulumi Cloud username of the organization member.
+	// The Pulumi Cloud username of the organization member. For a service principal, use its login, the `login` output of a `ServicePrincipal` resource.
 	Username string `pulumi:"username"`
 }
 
@@ -131,7 +137,7 @@ type OrganizationMemberEntityAccessArgs struct {
 	Permission pulumi.StringPtrInput
 	// The ID of a custom permission set to grant. Exactly one of `permission` and `permissionSetId` must be set.
 	PermissionSetId pulumi.StringPtrInput
-	// The Pulumi Cloud username of the organization member.
+	// The Pulumi Cloud username of the organization member. For a service principal, use its login, the `login` output of a `ServicePrincipal` resource.
 	Username pulumi.StringInput
 }
 
@@ -257,7 +263,7 @@ func (o OrganizationMemberEntityAccessOutput) PermissionSetName() pulumi.StringO
 	return o.ApplyT(func(v *OrganizationMemberEntityAccess) pulumi.StringOutput { return v.PermissionSetName }).(pulumi.StringOutput)
 }
 
-// The Pulumi Cloud username of the organization member.
+// The Pulumi Cloud username of the organization member. For a service principal, use its login, the `login` output of a `ServicePrincipal` resource.
 func (o OrganizationMemberEntityAccessOutput) Username() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrganizationMemberEntityAccess) pulumi.StringOutput { return v.Username }).(pulumi.StringOutput)
 }
