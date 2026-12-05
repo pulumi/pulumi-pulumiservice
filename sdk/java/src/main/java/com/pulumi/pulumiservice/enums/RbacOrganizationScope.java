@@ -456,6 +456,11 @@ import java.util.StringJoiner;
          */
         ScimUpdate("scim:update"),
         /**
+         * Create service principal
+         * 
+         */
+        ServicePrincipalCreate("service_principal:create"),
+        /**
          * Create stack
          * 
          */

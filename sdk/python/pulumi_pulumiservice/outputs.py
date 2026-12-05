@@ -38,6 +38,7 @@ __all__ = [
     'InsightsAccountState',
     'OperationContextOIDC',
     'OperationContextOptions',
+    'OperationContextServicePrincipal',
     'OrganizationMemberInfo',
     'OrganizationRoleInfo',
     'PolicyGroupPolicyPackReference',
@@ -882,6 +883,10 @@ class DeploymentSettingsOperationContext(dict):
             suggest = "environment_variables"
         elif key == "preRunCommands":
             suggest = "pre_run_commands"
+        elif key == "roleId":
+            suggest = "role_id"
+        elif key == "servicePrincipal":
+            suggest = "service_principal"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DeploymentSettingsOperationContext. Access the value via the '{suggest}' property getter instead.")
@@ -898,7 +903,9 @@ class DeploymentSettingsOperationContext(dict):
                  environment_variables: Optional[Mapping[str, _builtins.str]] = None,
                  oidc: Optional['outputs.OperationContextOIDC'] = None,
                  options: Optional['outputs.OperationContextOptions'] = None,
-                 pre_run_commands: Optional[Sequence[_builtins.str]] = None):
+                 pre_run_commands: Optional[Sequence[_builtins.str]] = None,
+                 role_id: Optional[_builtins.str] = None,
+                 service_principal: Optional['outputs.OperationContextServicePrincipal'] = None):
         """
         Settings related to the Pulumi operation environment during the deployment.
 
@@ -906,6 +913,8 @@ class DeploymentSettingsOperationContext(dict):
         :param 'OperationContextOIDC' oidc: Deployments OIDC configuration for obtaining cloud credentials during the deployment. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. Deployments OIDC still fits when a customer-managed runner can't reach Pulumi Cloud to use ESC, or when pre-run commands need credentials and aren't wrapped in `pulumi env run`. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
         :param 'OperationContextOptions' options: Options to override default behavior during the deployment.
         :param Sequence[_builtins.str] pre_run_commands: Shell commands to run before the Pulumi operation executes.
+        :param _builtins.str role_id: The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        :param 'OperationContextServicePrincipal' service_principal: The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
         """
         if environment_variables is not None:
             pulumi.set(__self__, "environment_variables", environment_variables)
@@ -915,6 +924,10 @@ class DeploymentSettingsOperationContext(dict):
             pulumi.set(__self__, "options", options)
         if pre_run_commands is not None:
             pulumi.set(__self__, "pre_run_commands", pre_run_commands)
+        if role_id is not None:
+            pulumi.set(__self__, "role_id", role_id)
+        if service_principal is not None:
+            pulumi.set(__self__, "service_principal", service_principal)
 
     @_builtins.property
     @pulumi.getter(name="environmentVariables")
@@ -947,6 +960,22 @@ class DeploymentSettingsOperationContext(dict):
         Shell commands to run before the Pulumi operation executes.
         """
         return pulumi.get(self, "pre_run_commands")
+
+    @_builtins.property
+    @pulumi.getter(name="roleId")
+    def role_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        """
+        return pulumi.get(self, "role_id")
+
+    @_builtins.property
+    @pulumi.getter(name="servicePrincipal")
+    def service_principal(self) -> Optional['outputs.OperationContextServicePrincipal']:
+        """
+        The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
+        """
+        return pulumi.get(self, "service_principal")
 
 
 @pulumi.output_type
@@ -1251,14 +1280,16 @@ class GCPOIDCConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "projectId":
-            suggest = "project_id"
-        elif key == "providerId":
+        if key == "providerId":
             suggest = "provider_id"
         elif key == "serviceAccount":
             suggest = "service_account"
         elif key == "workloadPoolId":
             suggest = "workload_pool_id"
+        elif key == "projectId":
+            suggest = "project_id"
+        elif key == "projectNumber":
+            suggest = "project_number"
         elif key == "tokenLifetime":
             suggest = "token_lifetime"
 
@@ -1274,38 +1305,35 @@ class GCPOIDCConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 project_id: _builtins.str,
                  provider_id: _builtins.str,
                  service_account: _builtins.str,
                  workload_pool_id: _builtins.str,
+                 project_id: Optional[_builtins.str] = None,
+                 project_number: Optional[_builtins.str] = None,
                  region: Optional[_builtins.str] = None,
                  token_lifetime: Optional[_builtins.str] = None):
         """
         GCP configuration for Deployments OIDC. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
 
-        :param _builtins.str project_id: The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
         :param _builtins.str provider_id: The ID of the identity provider associated with the workload pool.
         :param _builtins.str service_account: The email address of the service account to use.
         :param _builtins.str workload_pool_id: The ID of the workload pool to use.
+        :param _builtins.str project_id: The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
+        :param _builtins.str project_number: The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
         :param _builtins.str region: The region of the GCP project.
         :param _builtins.str token_lifetime: The lifetime of the temporary credentials in “XhYmZs” format.
         """
-        pulumi.set(__self__, "project_id", project_id)
         pulumi.set(__self__, "provider_id", provider_id)
         pulumi.set(__self__, "service_account", service_account)
         pulumi.set(__self__, "workload_pool_id", workload_pool_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if project_number is not None:
+            pulumi.set(__self__, "project_number", project_number)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if token_lifetime is not None:
             pulumi.set(__self__, "token_lifetime", token_lifetime)
-
-    @_builtins.property
-    @pulumi.getter(name="projectId")
-    def project_id(self) -> _builtins.str:
-        """
-        The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
-        """
-        return pulumi.get(self, "project_id")
 
     @_builtins.property
     @pulumi.getter(name="providerId")
@@ -1330,6 +1358,23 @@ class GCPOIDCConfiguration(dict):
         The ID of the workload pool to use.
         """
         return pulumi.get(self, "workload_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    @_utilities.deprecated("""Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.""")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectNumber")
+    def project_number(self) -> Optional[_builtins.str]:
+        """
+        The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
+        """
+        return pulumi.get(self, "project_number")
 
     @_builtins.property
     @pulumi.getter
@@ -1594,6 +1639,54 @@ class OperationContextOptions(dict):
         Skip intermediate deployments (Consolidate multiple deployments of the same type into one deployment)
         """
         return pulumi.get(self, "skip_intermediate_deployments")
+
+
+@pulumi.output_type
+class OperationContextServicePrincipal(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "teamName":
+            suggest = "team_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OperationContextServicePrincipal. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OperationContextServicePrincipal.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OperationContextServicePrincipal.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 login: Optional[_builtins.str] = None,
+                 team_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str login: The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+        :param _builtins.str team_name: The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        """
+        if login is not None:
+            pulumi.set(__self__, "login", login)
+        if team_name is not None:
+            pulumi.set(__self__, "team_name", team_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def login(self) -> Optional[_builtins.str]:
+        """
+        The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+        """
+        return pulumi.get(self, "login")
+
+    @_builtins.property
+    @pulumi.getter(name="teamName")
+    def team_name(self) -> Optional[_builtins.str]:
+        """
+        The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        """
+        return pulumi.get(self, "team_name")
 
 
 @pulumi.output_type

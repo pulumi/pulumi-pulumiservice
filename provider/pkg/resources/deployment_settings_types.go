@@ -261,10 +261,12 @@ func (v *DeploymentSettingsVcs) Annotate(a infer.Annotator) {
 }
 
 type DeploymentSettingsOperationContext struct {
-	PreRunCommands       []string                 `pulumi:"preRunCommands,optional"`
-	EnvironmentVariables map[string]string        `pulumi:"environmentVariables,optional"`
-	Options              *OperationContextOptions `pulumi:"options,optional"`
-	OIDC                 *OperationContextOIDC    `pulumi:"oidc,optional"`
+	PreRunCommands       []string                          `pulumi:"preRunCommands,optional"`
+	EnvironmentVariables map[string]string                 `pulumi:"environmentVariables,optional"`
+	Options              *OperationContextOptions          `pulumi:"options,optional"`
+	OIDC                 *OperationContextOIDC             `pulumi:"oidc,optional"`
+	RoleID               string                            `pulumi:"roleId,optional"`
+	ServicePrincipal     *OperationContextServicePrincipal `pulumi:"servicePrincipal,optional"`
 }
 
 func (oc *DeploymentSettingsOperationContext) Annotate(a infer.Annotator) {
@@ -276,7 +278,27 @@ func (oc *DeploymentSettingsOperationContext) Annotate(a infer.Annotator) {
 		"deployment. "+escRecommendation+" Deployments OIDC still fits when a customer-managed runner can't "+
 		"reach Pulumi Cloud to use ESC, or when pre-run commands need credentials and aren't wrapped in "+
 		"`pulumi env run`. See "+cloudCredentialsGuide+".")
+	a.Describe(&oc.RoleID, "The ID of the organization role the deployments run with. Use "+
+		"`getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick "+
+		"any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission "+
+		"of the role. Conflicts with `servicePrincipal`.")
+	a.Describe(&oc.ServicePrincipal, "The service principal the deployments run as, with the access it holds. "+
+		"Pulumi Cloud requires it to have write access to the stack, and open access to the environments "+
+		"the stack imports, and you need every permission it holds. Conflicts with `roleId`.")
 	a.SetToken("index", "DeploymentSettingsOperationContext")
+}
+
+type OperationContextServicePrincipal struct {
+	Login    string `pulumi:"login,optional"`
+	TeamName string `pulumi:"teamName,optional"`
+}
+
+func (sp *OperationContextServicePrincipal) Annotate(a infer.Annotator) {
+	a.Describe(&sp.Login, "The login of a user-defined service principal, the `login` output of a "+
+		"`ServicePrincipal` resource. Conflicts with `teamName`.")
+	a.Describe(&sp.TeamName, "The name of a team, to run as the team's service principal with the team's "+
+		"roles. Conflicts with `login`.")
+	a.SetToken("index", "OperationContextServicePrincipal")
 }
 
 type OperationContextOptions struct {
@@ -333,7 +355,8 @@ func (o *AWSOIDCConfiguration) Annotate(a infer.Annotator) {
 }
 
 type GCPOIDCConfiguration struct {
-	ProjectID      string `pulumi:"projectId"`
+	ProjectID      string `pulumi:"projectId,optional"`
+	ProjectNumber  string `pulumi:"projectNumber,optional"`
 	Region         string `pulumi:"region,optional"`
 	WorkloadPoolID string `pulumi:"workloadPoolId"`
 	ProviderID     string `pulumi:"providerId"`
@@ -343,15 +366,57 @@ type GCPOIDCConfiguration struct {
 
 func (o *GCPOIDCConfiguration) Annotate(a infer.Annotator) {
 	a.Describe(o, "GCP configuration for Deployments OIDC. "+escRecommendation+" See "+cloudCredentialsGuide+".")
-	a.Describe(&o.ProjectID, "The GCP project number, a numeric value such as `123456789012`. This is not "+
-		"the project ID (such as `my-project`). To look up the number, run "+
-		"`gcloud projects describe <project-id> --format='value(projectNumber)'`.")
+	a.Describe(&o.ProjectNumber, gcpProjectNumberDescription)
+	a.Describe(&o.ProjectID, gcpProjectNumberDescription)
+	a.Deprecate(&o.ProjectID, "Use `projectNumber` instead. Despite its name, `projectId` takes the project "+
+		"number, not the project ID.")
 	a.Describe(&o.Region, "The region of the GCP project.")
 	a.Describe(&o.WorkloadPoolID, "The ID of the workload pool to use.")
 	a.Describe(&o.ProviderID, "The ID of the identity provider associated with the workload pool.")
 	a.Describe(&o.ServiceAccount, "The email address of the service account to use.")
 	a.Describe(&o.TokenLifetime, "The lifetime of the temporary credentials in “XhYmZs” format.")
 	a.SetToken("index", "GCPOIDCConfiguration")
+}
+
+const gcpProjectNumberDescription = "The GCP project number, a numeric value such as `123456789012`. This is " +
+	"not the project ID (such as `my-project`). To look up the number, run " +
+	"`gcloud projects describe <project-id> --format='value(projectNumber)'`."
+
+// projectNumber returns the value to send to Pulumi Cloud, which has a single
+// field for it. Check rejects inputs that set both keys.
+func (o *GCPOIDCConfiguration) projectNumber() string {
+	if o.ProjectNumber != "" {
+		return o.ProjectNumber
+	}
+	return o.ProjectID
+}
+
+// setBothProjectKeys puts the project number under both keys in the state, so
+// a program can read either output and the state doesn't depend on which key
+// the inputs used.
+func (o *GCPOIDCConfiguration) setBothProjectKeys() {
+	if o == nil {
+		return
+	}
+	o.ProjectID = o.projectNumber()
+	o.ProjectNumber = o.ProjectID
+}
+
+// matchProjectKey puts the project number under the key that used set. Pulumi
+// Cloud returns it under one name, so without this a refresh of a program
+// using projectNumber would change its inputs and show a diff. With no used
+// configuration (import), it picks projectNumber.
+func (o *GCPOIDCConfiguration) matchProjectKey(used *GCPOIDCConfiguration) {
+	if o == nil {
+		return
+	}
+	number := o.projectNumber()
+	o.ProjectID, o.ProjectNumber = "", ""
+	if used != nil && used.ProjectID != "" {
+		o.ProjectID = number
+	} else {
+		o.ProjectNumber = number
+	}
 }
 
 type AzureOIDCConfiguration struct {
@@ -510,7 +575,7 @@ func (v *DeploymentSettingsVcs) toAPI() pulumiapi.DeploymentSettingsVCS {
 		return pulumiapi.DeploymentSettingsVCSBitbucketBuilder{DeploymentSettingsVCSBuilder: base}.Build()
 	case "custom":
 		return pulumiapi.DeploymentSettingsVCSCustomBuilder{DeploymentSettingsVCSBuilder: base}.Build()
-	case "github":
+	case vcsProviderGitHub:
 		return pulumiapi.DeploymentSettingsVCSGitHubBuilder{DeploymentSettingsVCSBuilder: base}.Build()
 	case "gitlab":
 		return pulumiapi.DeploymentSettingsVCSGitLabBuilder{DeploymentSettingsVCSBuilder: base}.Build()
@@ -584,7 +649,7 @@ func (oc *DeploymentSettingsOperationContext) toAPI(secretEnvVars map[string]boo
 		}
 		if gcp := oidc.GCP; gcp != nil {
 			out.OIDC.GCP = &pulumiapi.OperationContextGCPOIDCConfiguration{
-				ProjectID:      gcp.ProjectID,
+				ProjectID:      gcp.projectNumber(),
 				Region:         gcp.Region,
 				WorkloadPoolID: gcp.WorkloadPoolID,
 				ProviderID:     gcp.ProviderID,
@@ -598,6 +663,18 @@ func (oc *DeploymentSettingsOperationContext) toAPI(secretEnvVars map[string]boo
 				ClientID:       azure.ClientID,
 				SubscriptionID: azure.SubscriptionID,
 			}
+		}
+	}
+	if oc.RoleID != "" {
+		out.Role = &pulumiapi.DeploymentRole{ID: oc.RoleID}
+	}
+	if sp := oc.ServicePrincipal; sp != nil {
+		out.ServicePrincipal = &pulumiapi.AssignmentPrincipal{}
+		if sp.Login != "" {
+			out.ServicePrincipal.User = &pulumiapi.ServicePrincipalUser{GitHubLogin: sp.Login}
+		}
+		if sp.TeamName != "" {
+			out.ServicePrincipal.Team = &pulumiapi.AssignmentTeam{Name: sp.TeamName}
 		}
 	}
 	return &out

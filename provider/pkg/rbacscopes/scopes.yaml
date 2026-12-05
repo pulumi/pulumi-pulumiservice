@@ -325,6 +325,30 @@ scopes:
   "organization_webhook:update":
     entityTypes: [global]
     description: "Update organization webhook"
+  "pipeline:approve":
+    entityTypes: [stack]
+    description: "Continue a manual gate, and approve or reject approvals that name no approvers"
+  "pipeline:cancel":
+    entityTypes: [stack]
+    description: "Cancel a pipeline run"
+  "pipeline:dispatch":
+    entityTypes: [stack]
+    description: "Start a pipeline run"
+  "pipeline:force_promote":
+    entityTypes: [stack]
+    description: "Deploy a ready release to a pipeline stage without waiting for its gate"
+  "pipeline:pause":
+    entityTypes: [stack]
+    description: "Pause and resume a pipeline stage"
+  "pipeline:redeploy":
+    entityTypes: [stack]
+    description: "Deploy the current release of a pipeline stage again"
+  "pipeline:retry":
+    entityTypes: [stack]
+    description: "Retry a failed pipeline run"
+  "pipeline:rollback":
+    entityTypes: [stack]
+    description: "Roll a pipeline stage back to an earlier release"
   "policy_exceptions:create":
     entityTypes: [global]
     description: "Create or request policy exceptions"
@@ -406,6 +430,9 @@ scopes:
   "scim:update":
     entityTypes: [global]
     description: "Update SCIM"
+  "service_principal:create":
+    entityTypes: [global]
+    description: "Create service principal"
   "stack:cancel_update":
     entityTypes: [stack]
     description: "Cancel stack update"

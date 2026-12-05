@@ -15,10 +15,11 @@
 package provider
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -86,7 +87,7 @@ func TestDiffConfig(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := context.Background()
+			ctx := t.Context()
 
 			// Create provider instance
 			provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
@@ -137,7 +138,7 @@ func TestConfigure_ApiResourcesUseConfiguredCredentials(t *testing.T) {
 	defer server.Close()
 
 	t.Setenv(config.EnvVarPulumiAccessToken, "")
-	ctx := context.Background()
+	ctx := t.Context()
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
 	require.NoError(t, err)
 
@@ -179,7 +180,7 @@ func TestProvider_LayeredSchema(t *testing.T) {
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
 	require.NoError(t, err)
 
-	resp, err := provider.GetSchema(context.Background(), &pulumirpc.GetSchemaRequest{})
+	resp, err := provider.GetSchema(t.Context(), &pulumirpc.GetSchemaRequest{})
 	require.NoError(t, err)
 	require.NotEmpty(t, resp.Schema)
 
@@ -209,7 +210,7 @@ func TestProvider_DeprecatedFunctions(t *testing.T) {
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
 	require.NoError(t, err)
 
-	resp, err := provider.GetSchema(context.Background(), &pulumirpc.GetSchemaRequest{})
+	resp, err := provider.GetSchema(t.Context(), &pulumirpc.GetSchemaRequest{})
 	require.NoError(t, err)
 
 	var spec schema.PackageSpec
@@ -231,7 +232,7 @@ func TestProvider_EveryResourceDocumentsImport(t *testing.T) {
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
 	require.NoError(t, err)
 
-	resp, err := provider.GetSchema(context.Background(), &pulumirpc.GetSchemaRequest{})
+	resp, err := provider.GetSchema(t.Context(), &pulumirpc.GetSchemaRequest{})
 	require.NoError(t, err)
 
 	var spec schema.PackageSpec
@@ -258,7 +259,7 @@ func TestProvider_PolicyPackSummaryIsANamedType(t *testing.T) {
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
 	require.NoError(t, err)
 
-	resp, err := provider.GetSchema(context.Background(), &pulumirpc.GetSchemaRequest{})
+	resp, err := provider.GetSchema(t.Context(), &pulumirpc.GetSchemaRequest{})
 	require.NoError(t, err)
 
 	var spec schema.PackageSpec
@@ -334,5 +335,19 @@ func TestProvider_EveryIndexResourceIsDescribed(t *testing.T) {
 		for name, prop := range rs.Properties {
 			assert.NotEmpty(t, prop.Description, "%s: output %q has no description", token, name)
 		}
+	}
+}
+
+// The Java SDK must publish as com.pulumi:pulumiservice. Java codegen copies the
+// schema's java.basePackage into the Gradle group, and when that is empty it uses
+// "com.pulumi." from the namespace instead, which Maven Central rejects (#1416).
+func TestProvider_JavaSDKGroupID(t *testing.T) {
+	buildGradle, err := os.ReadFile("../../../sdk/java/build.gradle")
+	require.NoError(t, err)
+
+	groups := regexp.MustCompile(`(?m)^\s*(?:group|groupId) = "([^"]*)"`).FindAllStringSubmatch(string(buildGradle), -1)
+	require.Len(t, groups, 2, "sdk/java/build.gradle should set group and groupId")
+	for _, group := range groups {
+		assert.Equal(t, "com.pulumi", group[1])
 	}
 }

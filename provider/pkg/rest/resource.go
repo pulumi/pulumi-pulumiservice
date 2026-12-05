@@ -126,7 +126,7 @@ func (r *Resource) Check(_ context.Context, req p.CheckRequest) (p.CheckResponse
 	bodyProps := flattenedRequestProperties(r.spec, op)
 
 	out := map[string]property.Value{}
-	for k, v := range req.Inputs.AllStable {
+	for k, v := range req.Inputs.AllStable() {
 		out[k] = normalizeValue(v, k, bodyProps, r.meta)
 	}
 	for name, fm := range r.meta.Fields {
@@ -263,7 +263,7 @@ func (r *Resource) Diff(_ context.Context, req p.DiffRequest) (p.DiffResponse, e
 	}
 	replaces := r.replaceTriggeringFields()
 	detailed := map[string]p.PropertyDiff{}
-	for k, newV := range req.Inputs.AllStable {
+	for k, newV := range req.Inputs.AllStable() {
 		oldV, ok := req.OldInputs.GetOk(k)
 		if !ok {
 			// A replace-triggering input newly written into the program (after
@@ -280,7 +280,7 @@ func (r *Resource) Diff(_ context.Context, req p.DiffRequest) (p.DiffResponse, e
 			detailed[k] = p.PropertyDiff{Kind: updateKind(replaces[k])}
 		}
 	}
-	for k := range req.OldInputs.AllStable {
+	for k := range req.OldInputs.AllStable() {
 		if _, ok := req.Inputs.GetOk(k); !ok {
 			// A replace-triggering input dropped from the program leaves the
 			// server's value in place, so there is nothing to replace.
@@ -420,8 +420,7 @@ func (r *Resource) checkAlreadyExists(ctx context.Context, inputs property.Map) 
 	// Read URL needs a path param we can't supply pre-create (typically a
 	// server-generated ID). The probe can't run, so surface a metadata-error
 	// message instead of the generic "requireImport probe" wrap.
-	var mpErr *MissingPathParamError
-	if errors.As(err, &mpErr) {
+	if mpErr, ok := errors.AsType[*MissingPathParamError](err); ok {
 		token := r.meta.Token
 		if token == "" {
 			token = "this resource"
@@ -518,10 +517,7 @@ func (r *Resource) parseIDIntoInputs(id string, inputs property.Map) property.Ma
 	if matches == nil {
 		return inputs
 	}
-	out := map[string]property.Value{}
-	for k, v := range inputs.AllStable {
-		out[k] = v
-	}
+	out := maps.Collect(inputs.AllStable())
 	for i, name := range names {
 		if i+1 >= len(matches) {
 			break
@@ -613,14 +609,14 @@ func (r *Resource) projectStateOntoInputs(inputs, state property.Map) property.M
 	op, _ := r.spec.Op(r.meta.Operations.Create)
 	bodyProps := flattenedRequestProperties(r.spec, op)
 	out := map[string]property.Value{}
-	for k, prior := range inputs.AllStable {
+	for k, prior := range inputs.AllStable() {
 		v, ok := state.GetOk(k)
 		if !ok {
 			out[k] = prior
 			continue
 		}
 		v = normalizeValue(projectValue(prior, v), k, bodyProps, r.meta)
-		if prior.Secret() {
+		if prior.IsSecret() {
 			v = v.WithSecret(true)
 		}
 		out[k] = v
@@ -641,7 +637,7 @@ func projectValue(prior, state property.Value) property.Value {
 	case prior.IsMap() && state.IsMap():
 		stateMap := state.AsMap()
 		out := map[string]property.Value{}
-		for k, pv := range prior.AsMap().AllStable {
+		for k, pv := range prior.AsMap().AllStable() {
 			sv, ok := stateMap.GetOk(k)
 			if !ok {
 				out[k] = pv
@@ -664,10 +660,10 @@ func projectValue(prior, state property.Value) property.Value {
 	return keepSecret(prior, state)
 }
 
-// keepSecret re-applies prior's secret marking to v. Value.Secret() is not
+// keepSecret re-applies prior's secret marking to v. Value.IsSecret() is not
 // recursive, so every level projectValue rebuilds has to restore it itself.
 func keepSecret(prior, v property.Value) property.Value {
-	if prior.Secret() {
+	if prior.IsSecret() {
 		return v.WithSecret(true)
 	}
 	return v
@@ -693,10 +689,7 @@ func (r *Resource) fetchState(ctx context.Context, source, prior property.Map) (
 // preserveEmitOnCreate copies EmitOnCreate fields from oldState into
 // newState when missing. Token values are the canonical case.
 func (r *Resource) preserveEmitOnCreate(newState, oldState property.Map) property.Map {
-	out := map[string]property.Value{}
-	for k, v := range newState.AllStable {
-		out[k] = v
-	}
+	out := maps.Collect(newState.AllStable())
 	for name, fm := range r.meta.Fields {
 		if len(fm.EmitOnCreateKeys) > 0 {
 			if v, ok := out[name]; ok {
@@ -726,10 +719,7 @@ func preserveObjectKeys(v, prior property.Value, keys []string) property.Value {
 	}
 	obj := v.AsMap()
 	priorObj := prior.AsMap()
-	merged := map[string]property.Value{}
-	for k, kv := range obj.AllStable {
-		merged[k] = kv
-	}
+	merged := maps.Collect(obj.AllStable())
 	changed := false
 	for _, k := range keys {
 		if _, has := merged[k]; has {
@@ -744,7 +734,7 @@ func preserveObjectKeys(v, prior property.Value, keys []string) property.Value {
 		return v
 	}
 	out := property.New(property.NewMap(merged))
-	if v.Secret() || prior.Secret() {
+	if v.IsSecret() || prior.IsSecret() {
 		out = out.WithSecret(true)
 	}
 	return out
@@ -881,13 +871,11 @@ func (r *Resource) Delete(ctx context.Context, req p.DeleteRequest) error {
 }
 
 // mergeMaps unions every key. Earlier maps take precedence on conflict.
-func mergeMaps(maps ...property.Map) property.Map {
+func mergeMaps(ms ...property.Map) property.Map {
 	out := map[string]property.Value{}
 	// Walk in reverse so earlier maps overwrite later ones.
-	for i := len(maps) - 1; i >= 0; i-- {
-		for k, v := range maps[i].AllStable {
-			out[k] = v
-		}
+	for _, m := range slices.Backward(ms) {
+		maps.Insert(out, m.AllStable())
 	}
 	return property.NewMap(out)
 }
@@ -1069,7 +1057,7 @@ func propertyValueToString(v property.Value) string {
 // Secrets are unwrapped — the wire shape doesn't preserve them.
 func propertyMapToAny(m property.Map) map[string]any {
 	out := make(map[string]any, m.Len())
-	for k, v := range m.AllStable {
+	for k, v := range m.AllStable() {
 		out[k] = propertyValueToAny(v)
 	}
 	return out

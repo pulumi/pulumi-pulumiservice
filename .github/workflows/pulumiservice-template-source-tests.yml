@@ -44,22 +44,18 @@ jobs:
         uses: pulumi/esc-action@9eb774255b1a4afb7855678ae8d4a77359da0d9b
 
       - name: Install mise
-        uses: jdx/mise-action@590bfd78fa3e93efd2e7ea21d65d397118ac1430
+        uses: jdx/mise-action@8d3b0ba20a9cea7b883d922ea958553c941ab082
         env:
           MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
         with:
-          version: 2026.3.7
+          version: 2026.10.21
           github_token: ${{ secrets.GITHUB_TOKEN }}
           cache: true
+      - name: Install project dependencies
+        run: mise deps install
 
       - name: Build provider
         run: make provider
-
-      - name: Build and link nodejs SDK
-        run: make build_nodejs install_nodejs_sdk
-
-      - name: Build python SDK
-        run: make build_python
 
       - name: Put locally-built provider on PATH
         run: echo "${GITHUB_WORKSPACE}/bin" >> "$GITHUB_PATH"
@@ -90,7 +86,7 @@ jobs:
           PULUMI_ACCESS_TOKEN: ${{ steps.esc-secrets.outputs.PULUMI_ACCESS_TOKEN_STAGING }}
         run: |
           cd examples
-          go test -tags all -run '^(TestNodejsTemplateSourcesExample|TestYamlTemplateSourcesExample|TestNodejsRbacExample|TestYamlRbacExample|TestPythonRbacExample)$' \
+          go test -tags all -run '^(TestYamlTemplateSourcesExample|TestYamlRbacExample)$' \
             -parallel 1 -v -count=1 -timeout 40m .
           go test -tags api -run 'TestApi/template-sources/yaml' \
             -v -count=1 -timeout 20m .

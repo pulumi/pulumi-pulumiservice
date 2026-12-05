@@ -283,6 +283,14 @@ export interface DeploymentSettingsOperationContextArgs {
      * Shell commands to run before the Pulumi operation executes.
      */
     preRunCommands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+     */
+    roleId?: pulumi.Input<string | undefined>;
+    /**
+     * The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
+     */
+    servicePrincipal?: pulumi.Input<inputs.OperationContextServicePrincipalArgs | undefined>;
 }
 
 /**
@@ -389,8 +397,14 @@ export interface EnvironmentIdentifierArgs {
 export interface GCPOIDCConfigurationArgs {
     /**
      * The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
+     *
+     * @deprecated Use `projectNumber` instead. Despite its name, `projectId` takes the project number, not the project ID.
      */
-    projectId: pulumi.Input<string>;
+    projectId?: pulumi.Input<string | undefined>;
+    /**
+     * The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
+     */
+    projectNumber?: pulumi.Input<string | undefined>;
     /**
      * The ID of the identity provider associated with the workload pool.
      */
@@ -455,6 +469,17 @@ export interface OperationContextOptionsArgs {
      * Skip intermediate deployments (Consolidate multiple deployments of the same type into one deployment)
      */
     skipIntermediateDeployments?: pulumi.Input<boolean | undefined>;
+}
+
+export interface OperationContextServicePrincipalArgs {
+    /**
+     * The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+     */
+    login?: pulumi.Input<string | undefined>;
+    /**
+     * The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+     */
+    teamName?: pulumi.Input<string | undefined>;
 }
 
 export interface PolicyGroupMatchRule {

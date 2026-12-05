@@ -12,7 +12,7 @@
 #
 # Generation also fails if it would drop a value the enums already have,
 # because removing an enum member breaks SDK users. Pass --allow-removals when
-# that is intended (and note it in the CHANGELOG as a breaking change).
+# that is intended (and add a `breaking-changes` changelog fragment).
 #
 # Usage: scripts/gen-rbac-scopes.sh [--allow-removals]
 

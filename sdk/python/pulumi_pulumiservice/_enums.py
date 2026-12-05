@@ -707,6 +707,10 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     Update SCIM
     """
+    SERVICE_PRINCIPAL_CREATE = "service_principal:create"
+    """
+    Create service principal
+    """
     STACK_CREATE = "stack:create"
     """
     Create stack
@@ -811,6 +815,38 @@ class RbacPermission(_builtins.str, Enum):
 
 @pulumi.type_token("pulumiservice:index:RbacStackScope")
 class RbacStackScope(_builtins.str, Enum):
+    PIPELINE_APPROVE = "pipeline:approve"
+    """
+    Continue a manual gate, and approve or reject approvals that name no approvers
+    """
+    PIPELINE_CANCEL = "pipeline:cancel"
+    """
+    Cancel a pipeline run
+    """
+    PIPELINE_DISPATCH = "pipeline:dispatch"
+    """
+    Start a pipeline run
+    """
+    PIPELINE_FORCE_PROMOTE = "pipeline:force_promote"
+    """
+    Deploy a ready release to a pipeline stage without waiting for its gate
+    """
+    PIPELINE_PAUSE = "pipeline:pause"
+    """
+    Pause and resume a pipeline stage
+    """
+    PIPELINE_REDEPLOY = "pipeline:redeploy"
+    """
+    Deploy the current release of a pipeline stage again
+    """
+    PIPELINE_RETRY = "pipeline:retry"
+    """
+    Retry a failed pipeline run
+    """
+    PIPELINE_ROLLBACK = "pipeline:rollback"
+    """
+    Roll a pipeline stage back to an earlier release
+    """
     STACK_CANCEL_UPDATE = "stack:cancel_update"
     """
     Cancel stack update

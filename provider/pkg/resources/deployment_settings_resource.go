@@ -17,6 +17,7 @@ package resources
 import (
 	"context"
 	"errors"
+	"fmt"
 	"path"
 	"strings"
 
@@ -94,7 +95,110 @@ func (*DeploymentSettings) Check(
 			oc.OIDC.AWS.Duration = *normalized
 		}
 	}
+	failures = append(failures, checkGCPProjectNumber(req.NewInputs)...)
+	failures = append(failures, checkRunIdentity(req.NewInputs)...)
 	return infer.CheckResponse[DeploymentSettingsInput]{Inputs: in, Failures: failures}, nil
+}
+
+// checkGCPProjectNumber rejects a GCP project ID passed where Pulumi Cloud
+// expects the project number. Pulumi Cloud doesn't check the value, so without
+// this the mistake only surfaces when a deployment fails to get credentials.
+// It reads the raw inputs because the typed inputs can't tell an unknown value,
+// which is fine during preview, from a missing one.
+func checkGCPProjectNumber(news property.Map) []p.CheckFailure {
+	gcp, err := property.PathFromSegments(
+		property.NewSegment(gcOperationContext),
+		property.NewSegment(gcOIDC),
+		property.NewSegment(gcGCP),
+	).Get(property.New(news))
+	if err != nil || !gcp.IsMap() {
+		return nil
+	}
+	const prefix = "operationContext.oidc.gcp."
+	var failures []p.CheckFailure
+	var set []string
+	for _, key := range []string{gcProjectNumber, gcProjectID} {
+		v := gcp.AsMap().Get(key)
+		if v.IsComputed() {
+			set = append(set, key)
+			continue
+		}
+		if !v.IsString() || v.AsString() == "" {
+			continue
+		}
+		set = append(set, key)
+		if value := v.AsString(); !isDigits(value) {
+			failures = append(failures, p.CheckFailure{
+				Property: prefix + key,
+				Reason: fmt.Sprintf("%q is not a GCP project number. %s takes the numeric project number, "+
+					"not the project ID. Look it up with "+
+					"`gcloud projects describe <project-id> --format='value(projectNumber)'`.", value, key),
+			})
+		}
+	}
+	switch len(set) {
+	case 0:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcProjectNumber,
+			Reason:   "missing required property 'projectNumber'",
+		})
+	case 2:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcProjectID,
+			Reason:   "set only one of projectNumber and projectId. projectId is deprecated; use projectNumber.",
+		})
+	}
+	return failures
+}
+
+// checkRunIdentity rejects settings that select more than one identity for the
+// deployments to run as, or a service principal without a login or team. It
+// reads the raw inputs, so a value that is unknown during preview counts as set.
+func checkRunIdentity(news property.Map) []p.CheckFailure {
+	oc := news.Get(gcOperationContext)
+	if !oc.IsMap() {
+		return nil
+	}
+	const prefix = "operationContext."
+	var failures []p.CheckFailure
+	sp := oc.AsMap().Get(gcServicePrincipal)
+	if isSetString(oc.AsMap().Get(gcRoleID)) && (sp.IsMap() || sp.IsComputed()) {
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcRoleID,
+			Reason:   "set only one of roleId and servicePrincipal",
+		})
+	}
+	if !sp.IsMap() {
+		return failures
+	}
+	login, team := isSetString(sp.AsMap().Get(gcLogin)), isSetString(sp.AsMap().Get(gcTeamName))
+	switch {
+	case login && team:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcServicePrincipal + "." + gcTeamName,
+			Reason:   "set only one of login and teamName",
+		})
+	case !login && !team:
+		failures = append(failures, p.CheckFailure{
+			Property: prefix + gcServicePrincipal,
+			Reason:   "set login or teamName",
+		})
+	}
+	return failures
+}
+
+// isSetString reports whether v is a non-empty string, or a value not known yet.
+func isSetString(v property.Value) bool {
+	return v.IsComputed() || (v.IsString() && v.AsString() != "")
+}
+
+func isDigits(s string) bool {
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return s != ""
 }
 
 // restoreTrueDefaultFlags sets the flags whose schema default is true to the
@@ -238,7 +342,37 @@ func deploymentSettingsState(
 	input PulumiServiceDeploymentSettingsInput, response *pulumiapi.DeploymentSettings,
 ) (DeploymentSettingsState, error) {
 	out := PulumiServiceDeploymentSettingsInput{DeploymentSettings: *response, Stack: input.Stack}
-	return fromPropertyMap[DeploymentSettingsState](out.ToPropertyMap(&input.DeploymentSettings, nil, false))
+	dropMirroredGitHubBlock(&out.DeploymentSettings, &input.DeploymentSettings)
+	state, err := fromPropertyMap[DeploymentSettingsState](out.ToPropertyMap(&input.DeploymentSettings, nil, false))
+	if err != nil {
+		return state, err
+	}
+	gcpOIDC(state.OperationContext).setBothProjectKeys()
+	return state, nil
+}
+
+// dropMirroredGitHubBlock removes from settings the GitHub block that the
+// program didn't set. Pulumi Cloud copies GitHub settings between the github
+// and vcs blocks and returns both, so keeping the copy would show it as drift.
+func dropMirroredGitHubBlock(settings, configured *pulumiapi.DeploymentSettings) {
+	setGitHub, setVcs := configured.GitHub != nil, configured.Vcs != nil
+	if setGitHub && !setVcs && settings.Vcs != nil {
+		if provider, _ := settings.Vcs.GetDiscriminatorValue(); provider == vcsProviderGitHub {
+			settings.Vcs = nil
+		}
+	}
+	if setVcs && !setGitHub {
+		if provider, _ := configured.Vcs.GetDiscriminatorValue(); provider == vcsProviderGitHub {
+			settings.GitHub = nil
+		}
+	}
+}
+
+func gcpOIDC(oc *DeploymentSettingsOperationContext) *GCPOIDCConfiguration {
+	if oc == nil || oc.OIDC == nil {
+		return nil
+	}
+	return oc.OIDC.GCP
 }
 
 func (*DeploymentSettings) Read(
@@ -266,8 +400,14 @@ func (*DeploymentSettings) Read(
 	// ciphertext, so the plaintext of each secret comes from the old inputs.
 	// On import there's no state, and secrets get a placeholder.
 	var plaintext, ciphertext *pulumiapi.DeploymentSettings
+	var usedGCP *GCPOIDCConfiguration
 	props := resourceMap(raw.Properties)
 	if props[gcStack].HasValue() {
+		used, err := fromPropertyMap[DeploymentSettingsInput](resourceMap(raw.Inputs))
+		if err != nil {
+			return response{}, err
+		}
+		usedGCP = gcpOIDC(used.OperationContext)
 		oldInputs, err := decodeDeploymentSettingsInput(resourceMap(raw.Inputs))
 		if err != nil {
 			return response{}, err
@@ -281,6 +421,9 @@ func (*DeploymentSettings) Read(
 	}
 
 	current := PulumiServiceDeploymentSettingsInput{Stack: stack, DeploymentSettings: *settings}
+	if plaintext != nil {
+		dropMirroredGitHubBlock(&current.DeploymentSettings, plaintext)
+	}
 	state, err := fromPropertyMap[DeploymentSettingsState](current.ToPropertyMap(plaintext, ciphertext, false))
 	if err != nil {
 		return response{}, err
@@ -289,6 +432,13 @@ func (*DeploymentSettings) Read(
 	if err != nil {
 		return response{}, err
 	}
+	if plaintext != nil && inputs.Vcs != nil && (plaintext.Vcs == nil || plaintext.Vcs.InstallationID() == "") {
+		// Pulumi Cloud fills in the installation ID when the program leaves it
+		// out. Keeping it in the inputs would make the next preview remove it.
+		inputs.Vcs.InstallationID = ""
+	}
+	gcpOIDC(state.OperationContext).setBothProjectKeys()
+	gcpOIDC(inputs.OperationContext).matchProjectKey(usedGCP)
 	return response{ID: req.ID, Inputs: inputs, State: state}, nil
 }
 

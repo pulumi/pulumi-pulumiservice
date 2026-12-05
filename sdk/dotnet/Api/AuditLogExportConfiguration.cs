@@ -28,10 +28,16 @@ namespace Pulumi.PulumiService.Api
         public Output<object> LastResult { get; private set; } = null!;
 
         /// <summary>
-        /// The S3 configuration for exporting audit logs.
+        /// The S3-compatible configuration for exporting audit logs. Set when audit logs export to an S3-compatible service.
+        /// </summary>
+        [Output("s3CompatibleConfig")]
+        public Output<object?> S3CompatibleConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// The S3 configuration for exporting audit logs. Set when audit logs export to Amazon S3.
         /// </summary>
         [Output("s3Config")]
-        public Output<object> S3Config { get; private set; } = null!;
+        public Output<object?> S3Config { get; private set; } = null!;
 
 
         /// <summary>
@@ -56,6 +62,10 @@ namespace Pulumi.PulumiService.Api
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "s3CompatibleConfig",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -83,6 +93,22 @@ namespace Pulumi.PulumiService.Api
         /// </summary>
         [Input("newEnabled", required: true)]
         public Input<bool> NewEnabled { get; set; } = null!;
+
+        [Input("newS3CompatibleConfiguration")]
+        private Input<object>? _newS3CompatibleConfiguration;
+
+        /// <summary>
+        /// The new S3-compatible configuration for audit log export. Mutually exclusive with newS3Configuration.
+        /// </summary>
+        public Input<object>? NewS3CompatibleConfiguration
+        {
+            get => _newS3CompatibleConfiguration;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _newS3CompatibleConfiguration = Output.Tuple<Input<object>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The new S3 configuration for audit log export.

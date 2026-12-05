@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -359,7 +360,7 @@ func introspectPolicyPack(ctx context.Context, sourcePath string) ([]PolicyPackP
 		return nil, fmt.Errorf("init plugin host: %w", err)
 	}
 	defer func() { _ = host.Close() }()
-	pctx, err := plugin.NewContext(ctx, sink, sink, host, nil, "", nil, false, nil)
+	pctx, err := plugin.NewContext(ctx, sink, sink, host, nil, "", nil, false, nil, nil)
 	if err != nil {
 		return nil, fmt.Errorf("init plugin context: %w", err)
 	}
@@ -435,9 +436,7 @@ func normalizeConfigSchema(cs map[string]any) map[string]any {
 		return cs
 	}
 	out := make(map[string]any, len(cs)+1)
-	for k, v := range cs {
-		out[k] = v
-	}
+	maps.Copy(out, cs)
 	out[gcType] = gcObject
 	return out
 }

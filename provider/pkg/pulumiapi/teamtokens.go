@@ -22,7 +22,11 @@ import (
 )
 
 type TeamAccessTokenClient interface {
-	CreateTeamAccessToken(ctx context.Context, name, orgName, teamName, description string) (*AccessToken, error)
+	// CreateTeamAccessToken creates a team access token. expires is Unix epoch
+	// seconds; 0 means the token never expires.
+	CreateTeamAccessToken(
+		ctx context.Context, name, orgName, teamName, description string, expires int64,
+	) (*AccessToken, error)
 	DeleteTeamAccessToken(ctx context.Context, tokenID, orgName, teamName string) error
 	GetTeamAccessToken(ctx context.Context, tokenID, orgName, teamName string) (*AccessToken, error)
 }
@@ -35,11 +39,13 @@ type createTeamTokenResponse struct {
 type createTeamTokenRequest struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
+	Expires     int64  `json:"expires,omitempty"`
 }
 
 func (c *Client) CreateTeamAccessToken(
 	ctx context.Context,
 	name, orgName, teamName, description string,
+	expires int64,
 ) (*AccessToken, error) {
 
 	if len(orgName) == 0 {
@@ -55,11 +61,12 @@ func (c *Client) CreateTeamAccessToken(
 	createReq := createTeamTokenRequest{
 		Name:        name,
 		Description: description,
+		Expires:     expires,
 	}
 
 	var createRes createTeamTokenResponse
 
-	_, err := c.do(ctx, http.MethodPost, apiPath, createReq, &createRes)
+	err := c.do(ctx, http.MethodPost, apiPath, createReq, &createRes)
 
 	if err != nil {
 		return nil, fmt.Errorf("failed to create access token: %w", err)
@@ -88,15 +95,7 @@ func (c *Client) DeleteTeamAccessToken(ctx context.Context, tokenID, orgName, te
 
 	apiPath := path.Join("orgs", orgName, "teams", teamName, "tokens", tokenID)
 
-	_, err := c.do(ctx, http.MethodDelete, apiPath, nil, nil)
-	if err != nil {
-		if GetErrorStatusCode(err) == http.StatusNotFound {
-			return nil
-		}
-		return fmt.Errorf("failed to delete access token %q: %w", tokenID, err)
-	}
-
-	return nil
+	return c.deleteIgnoringNotFound(ctx, apiPath, nil, fmt.Sprintf("access token %q", tokenID))
 }
 
 func (c *Client) GetTeamAccessToken(ctx context.Context, tokenID, orgName, teamName string) (*AccessToken, error) {
@@ -104,7 +103,7 @@ func (c *Client) GetTeamAccessToken(ctx context.Context, tokenID, orgName, teamN
 
 	var listRes listTokenResponse
 
-	_, err := c.do(ctx, http.MethodGet, apiPath, nil, &listRes)
+	err := c.do(ctx, http.MethodGet, apiPath, nil, &listRes)
 
 	if err != nil {
 		return nil, fmt.Errorf("failed to list team access tokens: %w", err)
@@ -116,6 +115,7 @@ func (c *Client) GetTeamAccessToken(ctx context.Context, tokenID, orgName, teamN
 			return &AccessToken{
 				ID:          token.ID,
 				Description: token.Description,
+				Expires:     token.Expires,
 			}, nil
 		}
 	}
