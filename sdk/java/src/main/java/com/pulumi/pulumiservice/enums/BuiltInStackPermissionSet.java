@@ -11,17 +11,17 @@ import java.util.StringJoiner;
     @EnumType
     public enum BuiltInStackPermissionSet {
         /**
-         * Stack Admin: Admin access to stacks, including deployment settings.
+         * The built-in Stack Admin permission set.
          * 
          */
         Admin("stack-admin"),
         /**
-         * Stack Read: Read access to stacks, including deployment settings.
+         * The built-in Stack Read permission set.
          * 
          */
         Read("stack-read"),
         /**
-         * Stack Write: Read/write access to stacks, including deployment settings.
+         * The built-in Stack Write permission set.
          * 
          */
         Write("stack-write");

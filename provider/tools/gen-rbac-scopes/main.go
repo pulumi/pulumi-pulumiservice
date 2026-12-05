@@ -14,9 +14,9 @@
 
 // Command gen-rbac-scopes turns the Pulumi Cloud RBAC scope catalog (the
 // normalized response of GET /api/orgs/{org}/roles/scopes) into the
-// provider's per-entity-type scope enums, and the organization's built-in
-// permission sets (from GET /api/orgs/{org}/roles?uxPurpose=set) into the
-// BuiltInPermissionSet enum. Run it through scripts/gen-rbac-scopes.sh.
+// provider's per-entity-type scope enums, and the Pulumi Cloud SDK's
+// DefaultIdentifier values into the built-in permission set enums. Run it
+// through scripts/gen-rbac-scopes.sh.
 package main
 
 import (
@@ -54,15 +54,16 @@ type scopeCatalog map[string][]struct {
 	} `json:"scopes"`
 }
 
-// permissionSetEnums maps each entity type to the Go enum generated for its
-// built-in permission sets, and the identifier prefix that the enum's member
-// names drop (`stack-write` becomes BuiltInStackPermissionSetWrite). A set of
-// another entity type, or an identifier without the prefix, fails generation.
-var permissionSetEnums = map[string]struct{ Enum, Prefix string }{
-	"global":           {"BuiltInOrganizationPermissionSet", "org-settings-"},
-	"stack":            {"BuiltInStackPermissionSet", "stack-"},
-	"environment":      {"BuiltInEnvironmentPermissionSet", "environment-"},
-	"insights-account": {"BuiltInAccountPermissionSet", "insights-account-"},
+// permissionSetEnums maps the identifier prefix of each entity type's
+// built-in permission sets to the Go enum generated for them, and the label
+// their descriptions use. Member names drop the prefix (`stack-write` becomes
+// BuiltInStackPermissionSetWrite). DefaultIdentifier values matching no prefix
+// are built-in roles, not permission sets.
+var permissionSetEnums = []struct{ Prefix, Enum, Label string }{
+	{"org-settings-", "BuiltInOrganizationPermissionSet", "Organization Settings"},
+	{"stack-", "BuiltInStackPermissionSet", "Stack"},
+	{"environment-", "BuiltInEnvironmentPermissionSet", "Environment"},
+	{"insights-account-", "BuiltInAccountPermissionSet", "Account"},
 }
 
 // scope is one enum member: a scope, or a built-in permission set.
@@ -75,14 +76,13 @@ type scope struct {
 func main() {
 	in := flag.String("catalog", "rbac-scopes.json", "Normalized /roles/scopes response")
 	out := flag.String("out", "zz_generated_rbac_scopes.go", "Go file to write")
-	setsIn := flag.String("permission-sets", "rbac-permission-sets.json", "Normalized built-in permission sets")
 	setsOut := flag.String("permission-sets-out", "zz_generated_permission_sets.go", "Go file to write")
 	allowRemovals := flag.Bool("allow-removals", false,
 		"Allow dropping values the current enums have. Removing an enum member breaks SDK users.")
 	flag.Parse()
 
 	generate(*out, scopeEnums(*in), *allowRemovals)
-	generate(*setsOut, permissionSets(*setsIn), *allowRemovals)
+	generate(*setsOut, permissionSets(), *allowRemovals)
 }
 
 // generate writes the enums to out, failing if that would drop a value the
@@ -132,48 +132,41 @@ func scopeEnums(in string) map[string][]scope {
 	return enums
 }
 
-// permissionSets reads the built-in permission sets into one enum per entity
-// type, each sorted by identifier. Each member's description leads with the
-// set's name, as the Pulumi Cloud console shows it. Unlike scopes, set
-// identifiers aren't checked against the Pulumi Cloud SDK's enum: the provider
-// matches them as plain strings.
-func permissionSets(in string) map[string][]scope {
-	raw, err := os.ReadFile(in)
-	if err != nil {
-		fail("read permission sets: %v", err)
-	}
-	var resp apitype.ListRolesResponse
-	if err := json.Unmarshal(raw, &resp); err != nil {
-		fail("parse permission sets: %v", err)
-	}
+// permissionSets groups the built-in permission set identifiers in the
+// Pulumi Cloud SDK into one enum per entity type, each sorted by identifier.
+// Which scopes a set grants isn't generated: the provider reads it at runtime
+// from the organization being managed.
+func permissionSets() map[string][]scope {
 	enums := map[string][]scope{}
-	for _, s := range resp.Roles {
-		// Custom sets are per-org and have no identifier.
-		if s.DefaultIdentifier == "" {
-			continue
+	for _, id := range apitype.DefaultIdentifier("").AllValues() {
+		for _, e := range permissionSetEnums {
+			member, ok := strings.CutPrefix(string(id), e.Prefix)
+			if !ok {
+				continue
+			}
+			enums[e.Enum] = append(enums[e.Enum], scope{
+				Value:       string(id),
+				Name:        pascal(member),
+				Description: fmt.Sprintf("The built-in %s %s permission set.", e.Label, words(member)),
+			})
 		}
-		e, ok := permissionSetEnums[s.ResourceType]
-		if !ok {
-			fail("permission set %q has unknown entity type %q; add it to permissionSetEnums",
-				s.DefaultIdentifier, s.ResourceType)
-		}
-		member, ok := strings.CutPrefix(s.DefaultIdentifier, e.Prefix)
-		if !ok {
-			fail("permission set %q doesn't start with %q; update permissionSetEnums", s.DefaultIdentifier, e.Prefix)
-		}
-		enums[e.Enum] = append(enums[e.Enum], scope{
-			Value:       s.DefaultIdentifier,
-			Name:        pascal(member),
-			Description: fmt.Sprintf("%s: %s", s.Name, s.Description),
-		})
 	}
-	for typ, e := range permissionSetEnums {
+	for _, e := range permissionSetEnums {
 		if len(enums[e.Enum]) == 0 {
-			fail("%s has no built-in permission sets for entity type %q", in, typ)
+			fail("the Pulumi Cloud SDK has no DefaultIdentifier values starting with %q", e.Prefix)
 		}
 		sort.Slice(enums[e.Enum], func(i, j int) bool { return enums[e.Enum][i].Value < enums[e.Enum][j].Value })
 	}
 	return enums
+}
+
+// words turns an identifier suffix such as "read-only" into "Read Only".
+func words(s string) string {
+	parts := strings.Split(s, "-")
+	for i, p := range parts {
+		parts[i] = strings.ToUpper(p[:1]) + p[1:]
+	}
+	return strings.Join(parts, " ")
 }
 
 // generatedConst matches an enum constant in a previously generated file,

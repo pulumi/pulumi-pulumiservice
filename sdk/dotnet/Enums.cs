@@ -128,15 +128,15 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
-        /// Account Admin: Admin access to insights accounts.
+        /// The built-in Account Admin permission set.
         /// </summary>
         public static BuiltInAccountPermissionSet Admin { get; } = new BuiltInAccountPermissionSet("insights-account-admin");
         /// <summary>
-        /// Account Read: Read access to insights accounts.
+        /// The built-in Account Read permission set.
         /// </summary>
         public static BuiltInAccountPermissionSet Read { get; } = new BuiltInAccountPermissionSet("insights-account-read");
         /// <summary>
-        /// Account Write: Read/write access to insights accounts.
+        /// The built-in Account Write permission set.
         /// </summary>
         public static BuiltInAccountPermissionSet Write { get; } = new BuiltInAccountPermissionSet("insights-account-write");
 
@@ -166,19 +166,19 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
-        /// Environment Admin: Admin access to environments.
+        /// The built-in Environment Admin permission set.
         /// </summary>
         public static BuiltInEnvironmentPermissionSet Admin { get; } = new BuiltInEnvironmentPermissionSet("environment-admin");
         /// <summary>
-        /// Environment Open: Read/open access to environments.
+        /// The built-in Environment Open permission set.
         /// </summary>
         public static BuiltInEnvironmentPermissionSet Open { get; } = new BuiltInEnvironmentPermissionSet("environment-open");
         /// <summary>
-        /// Environment Read: Read access to environments.
+        /// The built-in Environment Read permission set.
         /// </summary>
         public static BuiltInEnvironmentPermissionSet Read { get; } = new BuiltInEnvironmentPermissionSet("environment-read");
         /// <summary>
-        /// Environment Write: Read/open/write access to environments.
+        /// The built-in Environment Write permission set.
         /// </summary>
         public static BuiltInEnvironmentPermissionSet Write { get; } = new BuiltInEnvironmentPermissionSet("environment-write");
 
@@ -208,15 +208,15 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
-        /// Organization Settings Billing: Billing access.
+        /// The built-in Organization Settings Billing permission set.
         /// </summary>
         public static BuiltInOrganizationPermissionSet Billing { get; } = new BuiltInOrganizationPermissionSet("org-settings-billing");
         /// <summary>
-        /// Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete.
+        /// The built-in Organization Settings Read Only permission set.
         /// </summary>
         public static BuiltInOrganizationPermissionSet ReadOnly { get; } = new BuiltInOrganizationPermissionSet("org-settings-read-only");
         /// <summary>
-        /// Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings.
+        /// The built-in Organization Settings Standard permission set.
         /// </summary>
         public static BuiltInOrganizationPermissionSet Standard { get; } = new BuiltInOrganizationPermissionSet("org-settings-standard");
 
@@ -246,15 +246,15 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
-        /// Stack Admin: Admin access to stacks, including deployment settings.
+        /// The built-in Stack Admin permission set.
         /// </summary>
         public static BuiltInStackPermissionSet Admin { get; } = new BuiltInStackPermissionSet("stack-admin");
         /// <summary>
-        /// Stack Read: Read access to stacks, including deployment settings.
+        /// The built-in Stack Read permission set.
         /// </summary>
         public static BuiltInStackPermissionSet Read { get; } = new BuiltInStackPermissionSet("stack-read");
         /// <summary>
-        /// Stack Write: Read/write access to stacks, including deployment settings.
+        /// The built-in Stack Write permission set.
         /// </summary>
         public static BuiltInStackPermissionSet Write { get; } = new BuiltInStackPermissionSet("stack-write");
 

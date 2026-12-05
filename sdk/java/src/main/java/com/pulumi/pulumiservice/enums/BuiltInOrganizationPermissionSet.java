@@ -11,17 +11,17 @@ import java.util.StringJoiner;
     @EnumType
     public enum BuiltInOrganizationPermissionSet {
         /**
-         * Organization Settings Billing: Billing access.
+         * The built-in Organization Settings Billing permission set.
          * 
          */
         Billing("org-settings-billing"),
         /**
-         * Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete.
+         * The built-in Organization Settings Read Only permission set.
          * 
          */
         ReadOnly("org-settings-read-only"),
         /**
-         * Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings.
+         * The built-in Organization Settings Standard permission set.
          * 
          */
         Standard("org-settings-standard");

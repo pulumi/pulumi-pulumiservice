@@ -11,17 +11,17 @@ import java.util.StringJoiner;
     @EnumType
     public enum BuiltInAccountPermissionSet {
         /**
-         * Account Admin: Admin access to insights accounts.
+         * The built-in Account Admin permission set.
          * 
          */
         Admin("insights-account-admin"),
         /**
-         * Account Read: Read access to insights accounts.
+         * The built-in Account Read permission set.
          * 
          */
         Read("insights-account-read"),
         /**
-         * Account Write: Read/write access to insights accounts.
+         * The built-in Account Write permission set.
          * 
          */
         Write("insights-account-write");

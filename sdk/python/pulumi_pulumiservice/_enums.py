@@ -81,15 +81,15 @@ class AuthPolicyTokenType(_builtins.str, Enum):
 class BuiltInAccountPermissionSet(_builtins.str, Enum):
     ADMIN = "insights-account-admin"
     """
-    Account Admin: Admin access to insights accounts.
+    The built-in Account Admin permission set.
     """
     READ = "insights-account-read"
     """
-    Account Read: Read access to insights accounts.
+    The built-in Account Read permission set.
     """
     WRITE = "insights-account-write"
     """
-    Account Write: Read/write access to insights accounts.
+    The built-in Account Write permission set.
     """
 
 
@@ -97,19 +97,19 @@ class BuiltInAccountPermissionSet(_builtins.str, Enum):
 class BuiltInEnvironmentPermissionSet(_builtins.str, Enum):
     ADMIN = "environment-admin"
     """
-    Environment Admin: Admin access to environments.
+    The built-in Environment Admin permission set.
     """
     OPEN = "environment-open"
     """
-    Environment Open: Read/open access to environments.
+    The built-in Environment Open permission set.
     """
     READ = "environment-read"
     """
-    Environment Read: Read access to environments.
+    The built-in Environment Read permission set.
     """
     WRITE = "environment-write"
     """
-    Environment Write: Read/open/write access to environments.
+    The built-in Environment Write permission set.
     """
 
 
@@ -117,15 +117,15 @@ class BuiltInEnvironmentPermissionSet(_builtins.str, Enum):
 class BuiltInOrganizationPermissionSet(_builtins.str, Enum):
     BILLING = "org-settings-billing"
     """
-    Organization Settings Billing: Billing access.
+    The built-in Organization Settings Billing permission set.
     """
     READ_ONLY = "org-settings-read-only"
     """
-    Read Only: View-only org access: usage, members, stacks, environments, teams, Insights accounts; read deployments, integrations, services, templates, and resources. No create/update/delete.
+    The built-in Organization Settings Read Only permission set.
     """
     STANDARD = "org-settings-standard"
     """
-    Standard: View org usage and members; list stacks, environments, teams, and Insights accounts; use deployments, integrations, services, and resources; create resources (stacks, environments, teams, Insights accounts). Excludes billing and member or org admin settings.
+    The built-in Organization Settings Standard permission set.
     """
 
 
@@ -133,15 +133,15 @@ class BuiltInOrganizationPermissionSet(_builtins.str, Enum):
 class BuiltInStackPermissionSet(_builtins.str, Enum):
     ADMIN = "stack-admin"
     """
-    Stack Admin: Admin access to stacks, including deployment settings.
+    The built-in Stack Admin permission set.
     """
     READ = "stack-read"
     """
-    Stack Read: Read access to stacks, including deployment settings.
+    The built-in Stack Read permission set.
     """
     WRITE = "stack-write"
     """
-    Stack Write: Read/write access to stacks, including deployment settings.
+    The built-in Stack Write permission set.
     """
 
 

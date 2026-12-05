@@ -11,22 +11,22 @@ import java.util.StringJoiner;
     @EnumType
     public enum BuiltInEnvironmentPermissionSet {
         /**
-         * Environment Admin: Admin access to environments.
+         * The built-in Environment Admin permission set.
          * 
          */
         Admin("environment-admin"),
         /**
-         * Environment Open: Read/open access to environments.
+         * The built-in Environment Open permission set.
          * 
          */
         Open("environment-open"),
         /**
-         * Environment Read: Read access to environments.
+         * The built-in Environment Read permission set.
          * 
          */
         Read("environment-read"),
         /**
-         * Environment Write: Read/open/write access to environments.
+         * The built-in Environment Write permission set.
          * 
          */
         Write("environment-write");
