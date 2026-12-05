@@ -170,6 +170,9 @@ const (
 	RbacOrganizationScopeOrganizationWebhookDelete        RbacOrganizationScope = "organization_webhook:delete"
 	RbacOrganizationScopeOrganizationWebhookRead          RbacOrganizationScope = "organization_webhook:read"
 	RbacOrganizationScopeOrganizationWebhookUpdate        RbacOrganizationScope = "organization_webhook:update"
+	RbacOrganizationScopePolicyExceptionsCreate           RbacOrganizationScope = "policy_exceptions:create"
+	RbacOrganizationScopePolicyExceptionsDelete           RbacOrganizationScope = "policy_exceptions:delete"
+	RbacOrganizationScopePolicyExceptionsRead             RbacOrganizationScope = "policy_exceptions:read"
 	RbacOrganizationScopePolicyGroupsCreate               RbacOrganizationScope = "policy_groups:create"
 	RbacOrganizationScopePolicyGroupsDelete               RbacOrganizationScope = "policy_groups:delete"
 	RbacOrganizationScopePolicyGroupsRead                 RbacOrganizationScope = "policy_groups:read"
@@ -276,6 +279,9 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "OrganizationWebhookDelete", Value: RbacOrganizationScopeOrganizationWebhookDelete, Description: "Delete organization webhook"},
 	{Name: "OrganizationWebhookRead", Value: RbacOrganizationScopeOrganizationWebhookRead, Description: "Read organization webhook"},
 	{Name: "OrganizationWebhookUpdate", Value: RbacOrganizationScopeOrganizationWebhookUpdate, Description: "Update organization webhook"},
+	{Name: "PolicyExceptionsCreate", Value: RbacOrganizationScopePolicyExceptionsCreate, Description: "Create or request policy exceptions"},
+	{Name: "PolicyExceptionsDelete", Value: RbacOrganizationScopePolicyExceptionsDelete, Description: "Remove policy exceptions"},
+	{Name: "PolicyExceptionsRead", Value: RbacOrganizationScopePolicyExceptionsRead, Description: "Read policy exceptions"},
 	{Name: "PolicyGroupsCreate", Value: RbacOrganizationScopePolicyGroupsCreate, Description: "Create Insights policy groups"},
 	{Name: "PolicyGroupsDelete", Value: RbacOrganizationScopePolicyGroupsDelete, Description: "Delete Insights policy groups"},
 	{Name: "PolicyGroupsRead", Value: RbacOrganizationScopePolicyGroupsRead, Description: "Read Insights policy groups"},

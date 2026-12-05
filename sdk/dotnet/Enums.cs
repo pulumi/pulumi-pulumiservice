@@ -784,6 +784,18 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OrganizationWebhookUpdate { get; } = new RbacOrganizationScope("organization_webhook:update");
         /// <summary>
+        /// Create or request policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsCreate { get; } = new RbacOrganizationScope("policy_exceptions:create");
+        /// <summary>
+        /// Remove policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsDelete { get; } = new RbacOrganizationScope("policy_exceptions:delete");
+        /// <summary>
+        /// Read policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsRead { get; } = new RbacOrganizationScope("policy_exceptions:read");
+        /// <summary>
         /// Create Insights policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsCreate { get; } = new RbacOrganizationScope("policy_groups:create");

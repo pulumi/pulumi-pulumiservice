@@ -1,0 +1,574 @@
+# Categorizes every RBAC scope in the Pulumi Cloud SDK (apitype.RbacPermission)
+# for the provider's per-entity-type scope enums. provider/tools/gen-rbac-scopes
+# generates provider/pkg/functions/zz_generated_rbac_scopes.go from this file.
+#
+# The public OpenAPI spec lists every scope but not which entity type each
+# applies to, so that mapping lives here. Tests fail when the SDK has a scope
+# this file doesn't list, so an SDK upgrade that adds one must categorize it.
+#
+# scopes: each scope a role can grant, with the entity types it applies to
+# (global, stack, environment, insights-account) and its description. Omit
+# the description to use the one the public spec gives the scope.
+#
+# excluded: scopes in the SDK that Pulumi Cloud doesn't offer in roles,
+# such as deprecated or internal ones. They get no enum value.
+scopes:
+  "agent_automations:create":
+    entityTypes: [global]
+    description: "Create org-owned Neo automations"
+  "agent_automations:delete":
+    entityTypes: [global]
+    description: "Delete org-owned Neo automations"
+  "agent_automations:read":
+    entityTypes: [global]
+    description: "Read org-owned Neo automations"
+  "agent_automations:update":
+    entityTypes: [global]
+    description: "Update org-owned Neo automations"
+  "agent_definitions:create":
+    entityTypes: [global]
+    description: "Create Custom Agents"
+  "agent_definitions:delete":
+    entityTypes: [global]
+    description: "Delete Custom Agents"
+  "agent_definitions:update":
+    entityTypes: [global]
+    description: "Update Custom Agents"
+  "agent_pool:create":
+    entityTypes: [global]
+    description: "Create agent pool"
+  "agent_pool:delete":
+    entityTypes: [global]
+    description: "Delete agent pool"
+  "agent_pool:read":
+    entityTypes: [global]
+    description: "Read agent pool"
+  "agent_pool:update":
+    entityTypes: [global]
+    description: "Update agent pool"
+  "agent_task:create":
+    entityTypes: [global]
+    description: "Create Neo tasks"
+  "audit_logs:export":
+    entityTypes: [global]
+    description: "Export audit logs"
+  "audit_logs:read":
+    entityTypes: [global]
+    description: "Read audit logs"
+  "auth_policies:read":
+    entityTypes: [global]
+    description: "Read authentication policies"
+  "auth_policies:update":
+    entityTypes: [global]
+    description: "Update authentication policies"
+  "change_gate:create":
+    entityTypes: [global, environment]
+    description: "Create approval rules"
+  "change_gate:delete":
+    entityTypes: [global, environment]
+    description: "Delete approval rules"
+  "change_gate:update":
+    entityTypes: [global, environment]
+    description: "Update approval rules"
+  "deployments:pause":
+    entityTypes: [global]
+    description: "Pause deployments"
+  "deployments:read":
+    entityTypes: [global]
+    description: "Read deployments"
+  "deployments:read_usage":
+    entityTypes: [global]
+    description: "Read deployment usage"
+  "deployments:resume":
+    entityTypes: [global]
+    description: "Resume deployments"
+  "environment:clone":
+    entityTypes: [environment]
+    description: "Clone environment"
+  "environment:create":
+    entityTypes: [global]
+    description: "Create environment"
+  "environment:delete":
+    entityTypes: [environment]
+    description: "Delete environment"
+  "environment:list_deleted":
+    entityTypes: [global]
+    description: "List deleted environments"
+  "environment:open":
+    entityTypes: [environment]
+    description: "Open and decrypt environment"
+  "environment:read":
+    entityTypes: [environment]
+    description: "Read environment"
+  "environment:restore_deleted":
+    entityTypes: [global]
+    description: "Restore deleted environment"
+  "environment:rotate":
+    entityTypes: [environment]
+    description: "Rotates secrets in an environment"
+  "environment:rotate_history":
+    entityTypes: [environment]
+    description: "List secret rotation history of an environment"
+  "environment:write":
+    entityTypes: [environment]
+    description: "Write environment"
+  "environment_access:read":
+    entityTypes: [environment]
+    description: "Read environment access"
+  "environment_access:update":
+    entityTypes: [environment]
+    description: "Update environment access"
+  "environment_schedule:create":
+    entityTypes: [environment]
+    description: "Creates a new environment schedule"
+  "environment_schedule:delete":
+    entityTypes: [environment]
+    description: "Deletes an environment schedule"
+  "environment_schedule:pause":
+    entityTypes: [environment]
+    description: "Pauses an environment schedule"
+  "environment_schedule:read":
+    entityTypes: [environment]
+    description: "Reads an environment schedule"
+  "environment_schedule:resume":
+    entityTypes: [environment]
+    description: "Resumes an environment schedule"
+  "environment_schedule:update":
+    entityTypes: [environment]
+    description: "Updates an environment schedule"
+  "environment_settings:read":
+    entityTypes: [environment]
+    description: "Read environment settings"
+  "environment_settings:update":
+    entityTypes: [environment]
+    description: "Update environment settings"
+  "environment_tag:create":
+    entityTypes: [environment]
+    description: "Adds a new tag to an environment"
+  "environment_tag:delete":
+    entityTypes: [environment]
+    description: "Removes a tag from an environment"
+  "environment_tag:read":
+    entityTypes: [environment]
+    description: "Reads the value of an environments tag"
+  "environment_tag:update":
+    entityTypes: [environment]
+    description: "Modifies the value of an environments tag"
+  "environment_tags:list":
+    entityTypes: [global]
+    description: "List the tags across all environments"
+  "environment_version:create":
+    entityTypes: [environment]
+    description: "Creates a new version tag"
+  "environment_version:delete":
+    entityTypes: [environment]
+    description: "Deletes a version tag"
+  "environment_version:open":
+    entityTypes: [environment]
+    description: "Open and decrypt a version tag"
+  "environment_version:read":
+    entityTypes: [environment]
+    description: "Reads a version tag"
+  "environment_version:retract":
+    entityTypes: [environment]
+    description: "Retracts a specific version of the given environment"
+  "environment_version:update":
+    entityTypes: [environment]
+    description: "Updates a version tag"
+  "environment_webhook:create":
+    entityTypes: [environment]
+    description: "Create environment webhook"
+  "environment_webhook:delete":
+    entityTypes: [environment]
+    description: "Delete environment webhook"
+  "environment_webhook:read":
+    entityTypes: [environment]
+    description: "Read environment webhook"
+  "environment_webhook:update":
+    entityTypes: [environment]
+    description: "Update environment webhook"
+  "github_team:create":
+    entityTypes: [global]
+    description: "Create GitHub team"
+  "insights_account:create":
+    entityTypes: [global]
+    description: "Create Insights account"
+  "insights_account:delete":
+    entityTypes: [insights-account]
+    description: "Delete Insights account"
+  "insights_account:read":
+    entityTypes: [insights-account]
+    description: "Read Insights account"
+  "insights_account:scan":
+    entityTypes: [insights-account]
+    description: "Scan Insights account"
+  "insights_account:update":
+    entityTypes: [insights-account]
+    description: "Update Insights account"
+  "insights_account_access:read":
+    entityTypes: [insights-account]
+    description: "Read Insights account access"
+  "insights_account_access:update":
+    entityTypes: [insights-account]
+    description: "Update Insights account access"
+  "insights_account_scan:cancel":
+    entityTypes: [insights-account]
+    description: "Cancel Insights account scan"
+  "insights_account_scan:pause":
+    entityTypes: [insights-account]
+    description: "Pause Insights account scan"
+  "insights_account_scan:read":
+    entityTypes: [insights-account]
+    description: "Read Insights account scan"
+  "insights_account_scan:resume":
+    entityTypes: [insights-account]
+    description: "Resume Insights account scan"
+  "insights_account_scan:update":
+    entityTypes: [insights-account]
+    description: "Update Insights account scan"
+  "integrations:read":
+    entityTypes: [global]
+    description: "Read integrations"
+  "integrations:update":
+    entityTypes: [global]
+    description: "Update integrations"
+  "invites:create":
+    entityTypes: [global]
+    description: "Create invites"
+  "invites:read":
+    entityTypes: [global]
+    description: "Read invites"
+  "oidc_issuers:create":
+    entityTypes: [global]
+    description: "Create OIDC issuer"
+  "oidc_issuers:delete":
+    entityTypes: [global]
+    description: "Delete OIDC issuer"
+  "oidc_issuers:read":
+    entityTypes: [global]
+    description: "Read OIDC issuers"
+  "oidc_issuers:regenerate_thumbprints":
+    entityTypes: [global]
+    description: "Regenerate OIDC issuer thumbprints"
+  "oidc_issuers:update":
+    entityTypes: [global]
+    description: "Update OIDC issuers"
+  "org_integrations:read":
+    entityTypes: [global]
+    description: "Read organization integrations"
+  "org_integrations:update":
+    entityTypes: [global]
+    description: "Update organization integrations"
+  "org_member:add":
+    entityTypes: [global]
+    description: "Add organization member"
+  "org_member:delete":
+    entityTypes: [global]
+    description: "Delete organization member"
+  "org_member:read":
+    entityTypes: [global]
+    description: "Read organization member"
+  "org_member:set_admin":
+    entityTypes: [global]
+    description: "Set organization member admin"
+  "org_member:update":
+    entityTypes: [global]
+    description: "Update organization member"
+  "org_member_access:read":
+    entityTypes: [global]
+    description: "Read organization member access"
+  "org_requests:read":
+    entityTypes: [global]
+    description: "Read organization requests"
+  "org_requests:update":
+    entityTypes: [global]
+    description: "Update organization requests"
+  "org_token:create":
+    entityTypes: [global]
+    description: "Create organization access token"
+  "org_token:delete":
+    entityTypes: [global]
+    description: "Delete organization access token"
+  "org_token:read":
+    entityTypes: [global]
+    description: "Read organization access token"
+  "organization:billing":
+    entityTypes: [global]
+    description: "Manage organization billing"
+  "organization:change_backend":
+    entityTypes: [global]
+    description: "Change organization backend"
+  "organization:delete":
+    entityTypes: [global]
+    description: "Delete organization"
+  "organization:read_usage":
+    entityTypes: [global]
+    description: "Read organization usage"
+  "organization:rename":
+    entityTypes: [global]
+    description: "Rename organization"
+  "organization:transfer_stacks":
+    entityTypes: [global]
+    description: "Transfer organization stacks"
+  "organization:update":
+    entityTypes: [global]
+    description: "Update organization"
+  "organization_webhook:create":
+    entityTypes: [global]
+    description: "Create organization webhook"
+  "organization_webhook:delete":
+    entityTypes: [global]
+    description: "Delete organization webhook"
+  "organization_webhook:read":
+    entityTypes: [global]
+    description: "Read organization webhook"
+  "organization_webhook:update":
+    entityTypes: [global]
+    description: "Update organization webhook"
+  "policy_exceptions:create":
+    entityTypes: [global]
+    description: "Create or request policy exceptions"
+  "policy_exceptions:delete":
+    entityTypes: [global]
+    description: "Remove policy exceptions"
+  "policy_exceptions:read":
+    entityTypes: [global]
+    description: "Read policy exceptions"
+  "policy_groups:create":
+    entityTypes: [global]
+    description: "Create Insights policy groups"
+  "policy_groups:delete":
+    entityTypes: [global]
+    description: "Delete Insights policy groups"
+  "policy_groups:read":
+    entityTypes: [global]
+    description: "Read Insights policy groups"
+  "policy_groups:update":
+    entityTypes: [global]
+    description: "Update Insights policy groups"
+  "policy_pack:create":
+    entityTypes: [global]
+    description: "Create Insights policy pack"
+  "policy_pack:delete":
+    entityTypes: [global]
+    description: "Delete Insights policy pack"
+  "policy_pack:read":
+    entityTypes: [global]
+    description: "Read Insights policy pack"
+  "policy_pack:update":
+    entityTypes: [global]
+    description: "Update Insights policy pack"
+  "policy_results:read":
+    entityTypes: [global]
+    description: "Read Insights policy results"
+  "policy_results:update":
+    entityTypes: [global]
+    description: "Update Insights policy results"
+  "project:decrypt":
+    entityTypes: [global]
+    description: "Decrypt project"
+  "project:encrypt":
+    entityTypes: [global]
+    description: "Encrypt project"
+  "resources:dashboard":
+    entityTypes: [global]
+    description: "View resources dashboard"
+  "resources:index":
+    entityTypes: [global]
+    description: "Index resources"
+  "resources:search":
+    entityTypes: [global]
+    description: "Search resources"
+  "role:create":
+    entityTypes: [global]
+    description: "Create role"
+  "role:delete":
+    entityTypes: [global]
+    description: "Delete role"
+  "role:read":
+    entityTypes: [global]
+    description: "Read role"
+  "role:update":
+    entityTypes: [global]
+    description: "Update role"
+  "saml:read":
+    entityTypes: [global]
+    description: "Read SAML"
+  "saml:update":
+    entityTypes: [global]
+    description: "Update SAML"
+  "scim:delete":
+    entityTypes: [global]
+    description: "Delete SCIM"
+  "scim:read":
+    entityTypes: [global]
+    description: "Read SCIM"
+  "scim:update":
+    entityTypes: [global]
+    description: "Update SCIM"
+  "stack:cancel_update":
+    entityTypes: [stack]
+    description: "Cancel stack update"
+  "stack:create":
+    entityTypes: [global, stack]
+    description: "Create stack"
+  "stack:decrypt":
+    entityTypes: [stack]
+    description: "Decrypt stack"
+  "stack:delete":
+    entityTypes: [stack]
+    description: "Delete stack"
+  "stack:encrypt":
+    entityTypes: [stack]
+    description: "Encrypt stack"
+  "stack:export":
+    entityTypes: [stack]
+    description: "Export stack"
+  "stack:import":
+    entityTypes: [stack]
+    description: "Import stack"
+  "stack:list_deleted":
+    entityTypes: [global]
+    description: "List deleted stacks"
+  "stack:read":
+    entityTypes: [stack]
+    description: "Read stack"
+  "stack:rename":
+    entityTypes: [stack]
+    description: "Rename stack"
+  "stack:restore_deleted":
+    entityTypes: [global]
+    description: "Restore deleted stack"
+  "stack:transfer":
+    entityTypes: [stack]
+    description: "Transfer stack"
+  "stack:write":
+    entityTypes: [stack]
+    description: "Write stack"
+  "stack_access:read":
+    entityTypes: [stack]
+    description: "Read stack teams"
+  "stack_access:update":
+    entityTypes: [stack]
+    description: "Update stack teams"
+  "stack_deployment:create":
+    entityTypes: [stack]
+    description: "Create deployment"
+  "stack_deployment:read":
+    entityTypes: [stack]
+    description: "Read deployment"
+  "stack_deployment_settings:encrypt":
+    entityTypes: [stack]
+    description: "Encrypt deployment settings"
+  "stack_deployment_settings:read":
+    entityTypes: [stack]
+    description: "Read deployment settings"
+  "stack_deployment_settings:write":
+    entityTypes: [stack]
+    description: "Write deployment settings"
+  "stack_schedule:create":
+    entityTypes: [stack]
+    description: "Create stack schedule"
+  "stack_schedule:delete":
+    entityTypes: [stack]
+    description: "Delete stack schedule"
+  "stack_schedule:pause":
+    entityTypes: [stack]
+    description: "Pause stack schedule"
+  "stack_schedule:read":
+    entityTypes: [stack]
+    description: "Read stack schedule"
+  "stack_schedule:resume":
+    entityTypes: [stack]
+    description: "Resume stack schedule"
+  "stack_schedule:update":
+    entityTypes: [stack]
+    description: "Update stack schedule"
+  "stack_tags:update":
+    entityTypes: [stack]
+    description: "Update stack tags"
+  "stack_webhook:create":
+    entityTypes: [stack]
+    description: "Create stack webhook"
+  "stack_webhook:delete":
+    entityTypes: [stack]
+    description: "Delete stack webhook"
+  "stack_webhook:read":
+    entityTypes: [stack]
+    description: "Read stack webhook"
+  "stack_webhook:update":
+    entityTypes: [stack]
+    description: "Update stack webhook"
+  "tags:read":
+    entityTypes: [global]
+    description: "Read project tags"
+  "team:create":
+    entityTypes: [global]
+    description: "Create team"
+  "team:create_token":
+    entityTypes: [global]
+    description: "Create team access token"
+  "team:delete":
+    entityTypes: [global]
+    description: "Delete team"
+  "team:delete_token":
+    entityTypes: [global]
+    description: "Delete team access token"
+  "team:list":
+    entityTypes: [global]
+    description: "List teams"
+  "team:list_tokens":
+    entityTypes: [global]
+    description: "List team access tokens"
+  "team:read":
+    entityTypes: [global]
+    description: "Read team"
+  "team:update":
+    entityTypes: [global]
+    description: "Update team"
+  "templates:read":
+    entityTypes: [global]
+    description: "Read templates"
+  "templates_source:create":
+    entityTypes: [global]
+    description: "Create template sources"
+  "templates_source:delete":
+    entityTypes: [global]
+    description: "Delete template sources"
+  "templates_source:read":
+    entityTypes: [global]
+    description: "Read template sources"
+  "templates_source:update":
+    entityTypes: [global]
+    description: "Update template sources"
+excluded:
+  - "agent_task:approve"
+  - "agent_task:contribute"
+  - "agent_task:manage"
+  - "agent_task:read"
+  - "ai_conversations:create"
+  - "ai_conversations:list_all"
+  - "ai_conversations:read"
+  - "ai_conversations:update"
+  - "environment:list"
+  - "environment_yaml:open"
+  - "insights_account:list"
+  - "insights_account:update_policy_results"
+  - "insights_policy_evaluator:delete"
+  - "insights_policy_evaluator:ensure"
+  - "insights_policy_evaluator:read"
+  - "insights_policy_evaluator:update"
+  - "insights_policy_queue:read"
+  - "organization:potential"
+  - "organization_annotations:read"
+  - "organization_annotations:update"
+  - "project_annotations:read"
+  - "project_annotations:update"
+  - "services:admin"
+  - "services:create"
+  - "services:read"
+  - "services:write"
+  - "stack:list"
+  - "stack_annotations:read"
+  - "stack_annotations:update"
+  - "stack_deployment_cache:read"

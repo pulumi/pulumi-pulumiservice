@@ -599,6 +599,18 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     Update organization webhook
     """
+    POLICY_EXCEPTIONS_CREATE = "policy_exceptions:create"
+    """
+    Create or request policy exceptions
+    """
+    POLICY_EXCEPTIONS_DELETE = "policy_exceptions:delete"
+    """
+    Remove policy exceptions
+    """
+    POLICY_EXCEPTIONS_READ = "policy_exceptions:read"
+    """
+    Read policy exceptions
+    """
     POLICY_GROUPS_CREATE = "policy_groups:create"
     """
     Create Insights policy groups

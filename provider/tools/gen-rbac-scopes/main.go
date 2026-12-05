@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Command gen-rbac-scopes turns the Pulumi Cloud RBAC scope catalog (the
-// normalized response of GET /api/orgs/{org}/roles/scopes) into the
-// provider's per-entity-type scope enums. Run it through
-// scripts/gen-rbac-scopes.sh.
+// Command gen-rbac-scopes generates the provider's per-entity-type scope enums
+// from the Pulumi Cloud SDK's scopes (apitype.RbacPermission), categorized by
+// provider/pkg/rbacscopes/scopes.yaml. Run it through scripts/gen-rbac-scopes.sh.
 package main
 
 import (
@@ -31,26 +30,16 @@ import (
 	"unicode"
 
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype"
+
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/rbacscopes"
 )
 
-// enumTypes maps each catalog bucket (the entity type a scope applies to) to
-// the Go enum type generated for it. A bucket missing here fails generation,
-// so a new entity type is a deliberate change.
-var enumTypes = map[string]string{
-	"global":           "RbacOrganizationScope",
-	"stack":            "RbacStackScope",
-	"environment":      "RbacEnvironmentScope",
-	"insights-account": "RbacAccountScope",
-}
-
-type scopeCatalog map[string][]struct {
-	Name   string `json:"name"`
-	Scopes []struct {
-		Name     string `json:"name"`
-		Metadata struct {
-			Description string `json:"description"`
-		} `json:"metadata"`
-	} `json:"scopes"`
+// enumTypes maps each entity type to the Go enum type generated for it.
+var enumTypes = map[rbacscopes.EntityType]string{
+	rbacscopes.EntityTypeGlobal:          "RbacOrganizationScope",
+	rbacscopes.EntityTypeStack:           "RbacStackScope",
+	rbacscopes.EntityTypeEnvironment:     "RbacEnvironmentScope",
+	rbacscopes.EntityTypeInsightsAccount: "RbacAccountScope",
 }
 
 // scope is one enum member.
@@ -61,20 +50,32 @@ type scope struct {
 }
 
 func main() {
-	in := flag.String("catalog", "rbac-scopes.json", "Normalized /roles/scopes response")
+	spec := flag.String("spec", "spec.json", "Pulumi Cloud OpenAPI spec, for scope descriptions")
 	out := flag.String("out", "zz_generated_rbac_scopes.go", "Go file to write")
 	allowRemovals := flag.Bool("allow-removals", false,
 		"Allow dropping values the current enums have. Removing an enum member breaks SDK users.")
 	flag.Parse()
 
-	generate(*out, scopeEnums(*in), *allowRemovals)
+	categories, err := rbacscopes.Load()
+	if err != nil {
+		fail("%v", err)
+	}
+	descriptions, err := specDescriptions(*spec)
+	if err != nil {
+		fail("%v", err)
+	}
+	enums, err := scopeEnums(categories, descriptions)
+	if err != nil {
+		fail("%v", err)
+	}
+	generate(*out, enums, *allowRemovals)
 }
 
 // generate writes the enums to out, failing if that would drop a value the
 // previously generated file has.
 func generate(out string, enums map[string][]scope, allowRemovals bool) {
 	if removed := removedValues(out, enums); len(removed) > 0 && !allowRemovals {
-		fail("these values are in the current enums but not in the API's: %s. Removing an enum member "+
+		fail("these values are in the current enums but no longer generated: %s. Removing an enum member "+
 			"is a breaking change for SDK users; rerun with -allow-removals if that is intended",
 			strings.Join(removed, ", "))
 	}
@@ -90,31 +91,98 @@ func generate(out string, enums map[string][]scope, allowRemovals bool) {
 	}
 }
 
-func scopeEnums(in string) map[string][]scope {
-	raw, err := os.ReadFile(in)
+// specDescriptions returns the description the OpenAPI spec gives each
+// RbacPermission value, from the per-value comments in its
+// x-pulumi-model-property extension. Values without one are omitted.
+func specDescriptions(path string) (map[apitype.RbacPermission]string, error) {
+	raw, err := os.ReadFile(path)
 	if err != nil {
-		fail("read catalog: %v", err)
+		return nil, fmt.Errorf("read spec: %w", err)
 	}
-	var catalog scopeCatalog
-	if err := json.Unmarshal(raw, &catalog); err != nil {
-		fail("parse catalog: %v", err)
+	var spec any
+	if err := json.Unmarshal(raw, &spec); err != nil {
+		return nil, fmt.Errorf("parse spec: %w", err)
 	}
+	type enumProperty struct {
+		Enum      []string `json:"enum"`
+		Extension struct {
+			EnumTypeName      string   `json:"enumTypeName"`
+			EnumFieldComments []string `json:"enumFieldComments"`
+		} `json:"x-pulumi-model-property"`
+	}
+	var found *enumProperty
+	var walk func(v any)
+	walk = func(v any) {
+		switch v := v.(type) {
+		case map[string]any:
+			if ext, ok := v["x-pulumi-model-property"].(map[string]any); ok &&
+				ext["enumTypeName"] == "RbacPermission" && found == nil {
+				b, _ := json.Marshal(v)
+				var p enumProperty
+				if json.Unmarshal(b, &p) == nil {
+					found = &p
+				}
+			}
+			for _, child := range v {
+				walk(child)
+			}
+		case []any:
+			for _, child := range v {
+				walk(child)
+			}
+		}
+	}
+	walk(spec)
+	if found == nil {
+		return nil, fmt.Errorf("spec has no RbacPermission enum with an x-pulumi-model-property extension")
+	}
+	if len(found.Enum) != len(found.Extension.EnumFieldComments) {
+		return nil, fmt.Errorf("spec's RbacPermission enum has %d values but %d comments",
+			len(found.Enum), len(found.Extension.EnumFieldComments))
+	}
+	descriptions := map[apitype.RbacPermission]string{}
+	for i, v := range found.Enum {
+		if c := strings.TrimSpace(found.Extension.EnumFieldComments[i]); c != "" {
+			descriptions[apitype.RbacPermission(v)] = c
+		}
+	}
+	return descriptions, nil
+}
+
+// scopeEnums builds one sorted list of members per enum type. A scope gets a
+// member in each enum for the entity types it applies to, described by
+// scopes.yaml when it has a description and by the spec otherwise.
+func scopeEnums(
+	categories *rbacscopes.Categories,
+	specDescriptions map[apitype.RbacPermission]string,
+) (map[string][]scope, error) {
 	enums := map[string][]scope{}
-	for bucket := range catalog {
-		typ, ok := enumTypes[bucket]
-		if !ok {
-			fail("catalog has unknown entity type %q; add it to enumTypes", bucket)
+	names := map[string]string{}
+	for p, s := range categories.Scopes {
+		description := s.Description
+		if description == "" {
+			description = specDescriptions[p]
 		}
-		if enums[typ], err = bucketScopes(catalog, bucket); err != nil {
-			fail("%s: %v", bucket, err)
+		if description == "" {
+			return nil, fmt.Errorf("%q has no description in the spec or in scopes.yaml", p)
+		}
+		name := pascal(string(p))
+		if other, ok := names[name]; ok {
+			return nil, fmt.Errorf("scopes %q and %q both map to the name %q", other, p, name)
+		}
+		names[name] = string(p)
+		for _, t := range s.EntityTypes {
+			typ := enumTypes[t]
+			enums[typ] = append(enums[typ], scope{Value: string(p), Name: name, Description: description})
 		}
 	}
-	for bucket, typ := range enumTypes {
+	for t, typ := range enumTypes {
 		if len(enums[typ]) == 0 {
-			fail("catalog has no scopes for entity type %q", bucket)
+			return nil, fmt.Errorf("no scopes apply to entity type %q", t)
 		}
+		sort.Slice(enums[typ], func(i, j int) bool { return enums[typ][i].Value < enums[typ][j].Value })
 	}
-	return enums
+	return enums, nil
 }
 
 // generatedConst matches an enum constant in a previously generated file,
@@ -142,39 +210,6 @@ func removedValues(path string, enums map[string][]scope) []string {
 	}
 	sort.Strings(removed)
 	return removed
-}
-
-// bucketScopes flattens one catalog bucket into one entry per scope, sorted
-// by value. Scopes the Pulumi Cloud SDK doesn't know yet are skipped, because
-// the provider's helpers validate against the SDK and would reject them; bump
-// the SDK and regenerate to pick them up.
-func bucketScopes(catalog scopeCatalog, bucket string) ([]scope, error) {
-	byValue := map[string]scope{}
-	names := map[string]string{}
-	for _, g := range catalog[bucket] {
-		for _, s := range g.Scopes {
-			if _, ok := byValue[s.Name]; ok || s.Name == "" {
-				continue
-			}
-			if !apitype.RbacPermission(s.Name).IsValid() {
-				fmt.Fprintf(os.Stderr, "gen-rbac-scopes: %s: skipping %q: not in the Pulumi Cloud SDK yet\n",
-					bucket, s.Name)
-				continue
-			}
-			name := pascal(s.Name)
-			if other, ok := names[name]; ok {
-				return nil, fmt.Errorf("scopes %q and %q both map to the name %q", other, s.Name, name)
-			}
-			names[name] = s.Name
-			byValue[s.Name] = scope{Value: s.Name, Name: name, Description: s.Metadata.Description}
-		}
-	}
-	scopes := make([]scope, 0, len(byValue))
-	for _, s := range byValue {
-		scopes = append(scopes, s)
-	}
-	sort.Slice(scopes, func(i, j int) bool { return scopes[i].Value < scopes[j].Value })
-	return scopes, nil
 }
 
 // pascal turns a scope value such as "stack_deployment:create" into

@@ -1645,6 +1645,21 @@
           "value": "organization_webhook:update"
         },
         {
+          "name": "PolicyExceptionsCreate",
+          "description": "Create or request policy exceptions",
+          "value": "policy_exceptions:create"
+        },
+        {
+          "name": "PolicyExceptionsDelete",
+          "description": "Remove policy exceptions",
+          "value": "policy_exceptions:delete"
+        },
+        {
+          "name": "PolicyExceptionsRead",
+          "description": "Read policy exceptions",
+          "value": "policy_exceptions:read"
+        },
+        {
           "name": "PolicyGroupsCreate",
           "description": "Create Insights policy groups",
           "value": "policy_groups:create"

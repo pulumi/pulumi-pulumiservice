@@ -1934,6 +1934,12 @@ const (
 	RbacOrganizationScopeOrganizationWebhookRead = RbacOrganizationScope("organization_webhook:read")
 	// Update organization webhook
 	RbacOrganizationScopeOrganizationWebhookUpdate = RbacOrganizationScope("organization_webhook:update")
+	// Create or request policy exceptions
+	RbacOrganizationScopePolicyExceptionsCreate = RbacOrganizationScope("policy_exceptions:create")
+	// Remove policy exceptions
+	RbacOrganizationScopePolicyExceptionsDelete = RbacOrganizationScope("policy_exceptions:delete")
+	// Read policy exceptions
+	RbacOrganizationScopePolicyExceptionsRead = RbacOrganizationScope("policy_exceptions:read")
 	// Create Insights policy groups
 	RbacOrganizationScopePolicyGroupsCreate = RbacOrganizationScope("policy_groups:create")
 	// Delete Insights policy groups
@@ -2202,6 +2208,9 @@ func (o RbacOrganizationScopePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	RbacOrganizationScopeOrganizationWebhookDelete
 //	RbacOrganizationScopeOrganizationWebhookRead
 //	RbacOrganizationScopeOrganizationWebhookUpdate
+//	RbacOrganizationScopePolicyExceptionsCreate
+//	RbacOrganizationScopePolicyExceptionsDelete
+//	RbacOrganizationScopePolicyExceptionsRead
 //	RbacOrganizationScopePolicyGroupsCreate
 //	RbacOrganizationScopePolicyGroupsDelete
 //	RbacOrganizationScopePolicyGroupsRead
