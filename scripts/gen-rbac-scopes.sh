@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
-# Regenerates the provider's per-entity-type RBAC scope enums
-# (RbacOrganizationScope, RbacStackScope, RbacEnvironmentScope,
-# RbacAccountScope in provider/pkg/functions/zz_generated_rbac_scopes.go) from
-# Pulumi Cloud's RBAC scope catalog.
+# Regenerates the provider's RBAC enums from Pulumi Cloud:
+#
+# - the per-entity-type scope enums (RbacOrganizationScope, RbacStackScope,
+#   RbacEnvironmentScope, RbacAccountScope in
+#   provider/pkg/functions/zz_generated_rbac_scopes.go), from the RBAC scope
+#   catalog, and
+# - the BuiltInStackPermissionSet, BuiltInEnvironmentPermissionSet,
+#   BuiltInAccountPermissionSet and BuiltInOrganizationPermissionSet enums (in
+#   provider/pkg/functions/zz_generated_permission_sets.go), from the Pulumi
+#   Cloud SDK's DefaultIdentifier values; bump the SDK to pick up new ones.
 #
 # By default it fetches the catalog from the API and stores it, normalized, in
 # provider/pkg/cloud/rbac-scopes.json. The endpoint is org-scoped, but every
@@ -12,7 +18,7 @@
 #
 # Generation fails if the API drops a value the enums already have, because
 # removing an enum member breaks SDK users. Pass --allow-removals when that is
-# intended (and add a `breaking-changes` changelog fragment).
+# intended (and note it in the CHANGELOG as a breaking change).
 #
 # Review the resulting diff: the enums are part of the provider's public
 # interface, so new or removed values are a deliberate change.
@@ -54,4 +60,5 @@ fi
 cd "${repo_root}/provider"
 go run ./tools/gen-rbac-scopes "${gen_flags[@]+"${gen_flags[@]}"}" \
   -catalog "$catalog" \
-  -out pkg/functions/zz_generated_rbac_scopes.go
+  -out pkg/functions/zz_generated_rbac_scopes.go \
+  -permission-sets-out pkg/functions/zz_generated_permission_sets.go
