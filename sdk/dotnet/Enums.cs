@@ -784,6 +784,18 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OrganizationWebhookUpdate { get; } = new RbacOrganizationScope("organization_webhook:update");
         /// <summary>
+        /// Create or request policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsCreate { get; } = new RbacOrganizationScope("policy_exceptions:create");
+        /// <summary>
+        /// Remove policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsDelete { get; } = new RbacOrganizationScope("policy_exceptions:delete");
+        /// <summary>
+        /// Read policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsRead { get; } = new RbacOrganizationScope("policy_exceptions:read");
+        /// <summary>
         /// Create Insights policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsCreate { get; } = new RbacOrganizationScope("policy_groups:create");
@@ -879,6 +891,10 @@ namespace Pulumi.PulumiService
         /// Update SCIM
         /// </summary>
         public static RbacOrganizationScope ScimUpdate { get; } = new RbacOrganizationScope("scim:update");
+        /// <summary>
+        /// Create service principal
+        /// </summary>
+        public static RbacOrganizationScope ServicePrincipalCreate { get; } = new RbacOrganizationScope("service_principal:create");
         /// <summary>
         /// Create stack
         /// </summary>
@@ -1027,6 +1043,38 @@ namespace Pulumi.PulumiService
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        /// <summary>
+        /// Continue a manual gate, and approve or reject approvals that name no approvers
+        /// </summary>
+        public static RbacStackScope PipelineApprove { get; } = new RbacStackScope("pipeline:approve");
+        /// <summary>
+        /// Cancel a pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineCancel { get; } = new RbacStackScope("pipeline:cancel");
+        /// <summary>
+        /// Start a pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineDispatch { get; } = new RbacStackScope("pipeline:dispatch");
+        /// <summary>
+        /// Deploy a ready release to a pipeline stage without waiting for its gate
+        /// </summary>
+        public static RbacStackScope PipelineForcePromote { get; } = new RbacStackScope("pipeline:force_promote");
+        /// <summary>
+        /// Pause and resume a pipeline stage
+        /// </summary>
+        public static RbacStackScope PipelinePause { get; } = new RbacStackScope("pipeline:pause");
+        /// <summary>
+        /// Deploy the current release of a pipeline stage again
+        /// </summary>
+        public static RbacStackScope PipelineRedeploy { get; } = new RbacStackScope("pipeline:redeploy");
+        /// <summary>
+        /// Retry a failed pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineRetry { get; } = new RbacStackScope("pipeline:retry");
+        /// <summary>
+        /// Roll a pipeline stage back to an earlier release
+        /// </summary>
+        public static RbacStackScope PipelineRollback { get; } = new RbacStackScope("pipeline:rollback");
         /// <summary>
         /// Cancel stack update
         /// </summary>

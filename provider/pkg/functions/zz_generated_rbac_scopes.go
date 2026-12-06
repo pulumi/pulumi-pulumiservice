@@ -170,6 +170,9 @@ const (
 	RbacOrganizationScopeOrganizationWebhookDelete        RbacOrganizationScope = "organization_webhook:delete"
 	RbacOrganizationScopeOrganizationWebhookRead          RbacOrganizationScope = "organization_webhook:read"
 	RbacOrganizationScopeOrganizationWebhookUpdate        RbacOrganizationScope = "organization_webhook:update"
+	RbacOrganizationScopePolicyExceptionsCreate           RbacOrganizationScope = "policy_exceptions:create"
+	RbacOrganizationScopePolicyExceptionsDelete           RbacOrganizationScope = "policy_exceptions:delete"
+	RbacOrganizationScopePolicyExceptionsRead             RbacOrganizationScope = "policy_exceptions:read"
 	RbacOrganizationScopePolicyGroupsCreate               RbacOrganizationScope = "policy_groups:create"
 	RbacOrganizationScopePolicyGroupsDelete               RbacOrganizationScope = "policy_groups:delete"
 	RbacOrganizationScopePolicyGroupsRead                 RbacOrganizationScope = "policy_groups:read"
@@ -194,6 +197,7 @@ const (
 	RbacOrganizationScopeScimDelete                       RbacOrganizationScope = "scim:delete"
 	RbacOrganizationScopeScimRead                         RbacOrganizationScope = "scim:read"
 	RbacOrganizationScopeScimUpdate                       RbacOrganizationScope = "scim:update"
+	RbacOrganizationScopeServicePrincipalCreate           RbacOrganizationScope = "service_principal:create"
 	RbacOrganizationScopeStackCreate                      RbacOrganizationScope = "stack:create"
 	RbacOrganizationScopeStackListDeleted                 RbacOrganizationScope = "stack:list_deleted"
 	RbacOrganizationScopeStackRestoreDeleted              RbacOrganizationScope = "stack:restore_deleted"
@@ -276,6 +280,9 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "OrganizationWebhookDelete", Value: RbacOrganizationScopeOrganizationWebhookDelete, Description: "Delete organization webhook"},
 	{Name: "OrganizationWebhookRead", Value: RbacOrganizationScopeOrganizationWebhookRead, Description: "Read organization webhook"},
 	{Name: "OrganizationWebhookUpdate", Value: RbacOrganizationScopeOrganizationWebhookUpdate, Description: "Update organization webhook"},
+	{Name: "PolicyExceptionsCreate", Value: RbacOrganizationScopePolicyExceptionsCreate, Description: "Create or request policy exceptions"},
+	{Name: "PolicyExceptionsDelete", Value: RbacOrganizationScopePolicyExceptionsDelete, Description: "Remove policy exceptions"},
+	{Name: "PolicyExceptionsRead", Value: RbacOrganizationScopePolicyExceptionsRead, Description: "Read policy exceptions"},
 	{Name: "PolicyGroupsCreate", Value: RbacOrganizationScopePolicyGroupsCreate, Description: "Create Insights policy groups"},
 	{Name: "PolicyGroupsDelete", Value: RbacOrganizationScopePolicyGroupsDelete, Description: "Delete Insights policy groups"},
 	{Name: "PolicyGroupsRead", Value: RbacOrganizationScopePolicyGroupsRead, Description: "Read Insights policy groups"},
@@ -300,6 +307,7 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "ScimDelete", Value: RbacOrganizationScopeScimDelete, Description: "Delete SCIM"},
 	{Name: "ScimRead", Value: RbacOrganizationScopeScimRead, Description: "Read SCIM"},
 	{Name: "ScimUpdate", Value: RbacOrganizationScopeScimUpdate, Description: "Update SCIM"},
+	{Name: "ServicePrincipalCreate", Value: RbacOrganizationScopeServicePrincipalCreate, Description: "Create service principal"},
 	{Name: "StackCreate", Value: RbacOrganizationScopeStackCreate, Description: "Create stack"},
 	{Name: "StackListDeleted", Value: RbacOrganizationScopeStackListDeleted, Description: "List deleted stacks"},
 	{Name: "StackRestoreDeleted", Value: RbacOrganizationScopeStackRestoreDeleted, Description: "Restore deleted stack"},
@@ -320,6 +328,14 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 }
 
 const (
+	RbacStackScopePipelineApprove                RbacStackScope = "pipeline:approve"
+	RbacStackScopePipelineCancel                 RbacStackScope = "pipeline:cancel"
+	RbacStackScopePipelineDispatch               RbacStackScope = "pipeline:dispatch"
+	RbacStackScopePipelineForcePromote           RbacStackScope = "pipeline:force_promote"
+	RbacStackScopePipelinePause                  RbacStackScope = "pipeline:pause"
+	RbacStackScopePipelineRedeploy               RbacStackScope = "pipeline:redeploy"
+	RbacStackScopePipelineRetry                  RbacStackScope = "pipeline:retry"
+	RbacStackScopePipelineRollback               RbacStackScope = "pipeline:rollback"
 	RbacStackScopeStackCancelUpdate              RbacStackScope = "stack:cancel_update"
 	RbacStackScopeStackCreate                    RbacStackScope = "stack:create"
 	RbacStackScopeStackDecrypt                   RbacStackScope = "stack:decrypt"
@@ -352,6 +368,14 @@ const (
 )
 
 var rbacStackScopeValues = []infer.EnumValue[RbacStackScope]{
+	{Name: "PipelineApprove", Value: RbacStackScopePipelineApprove, Description: "Continue a manual gate, and approve or reject approvals that name no approvers"},
+	{Name: "PipelineCancel", Value: RbacStackScopePipelineCancel, Description: "Cancel a pipeline run"},
+	{Name: "PipelineDispatch", Value: RbacStackScopePipelineDispatch, Description: "Start a pipeline run"},
+	{Name: "PipelineForcePromote", Value: RbacStackScopePipelineForcePromote, Description: "Deploy a ready release to a pipeline stage without waiting for its gate"},
+	{Name: "PipelinePause", Value: RbacStackScopePipelinePause, Description: "Pause and resume a pipeline stage"},
+	{Name: "PipelineRedeploy", Value: RbacStackScopePipelineRedeploy, Description: "Deploy the current release of a pipeline stage again"},
+	{Name: "PipelineRetry", Value: RbacStackScopePipelineRetry, Description: "Retry a failed pipeline run"},
+	{Name: "PipelineRollback", Value: RbacStackScopePipelineRollback, Description: "Roll a pipeline stage back to an earlier release"},
 	{Name: "StackCancelUpdate", Value: RbacStackScopeStackCancelUpdate, Description: "Cancel stack update"},
 	{Name: "StackCreate", Value: RbacStackScopeStackCreate, Description: "Create stack"},
 	{Name: "StackDecrypt", Value: RbacStackScopeStackDecrypt, Description: "Decrypt stack"},

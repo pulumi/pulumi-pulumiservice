@@ -1934,6 +1934,12 @@ const (
 	RbacOrganizationScopeOrganizationWebhookRead = RbacOrganizationScope("organization_webhook:read")
 	// Update organization webhook
 	RbacOrganizationScopeOrganizationWebhookUpdate = RbacOrganizationScope("organization_webhook:update")
+	// Create or request policy exceptions
+	RbacOrganizationScopePolicyExceptionsCreate = RbacOrganizationScope("policy_exceptions:create")
+	// Remove policy exceptions
+	RbacOrganizationScopePolicyExceptionsDelete = RbacOrganizationScope("policy_exceptions:delete")
+	// Read policy exceptions
+	RbacOrganizationScopePolicyExceptionsRead = RbacOrganizationScope("policy_exceptions:read")
 	// Create Insights policy groups
 	RbacOrganizationScopePolicyGroupsCreate = RbacOrganizationScope("policy_groups:create")
 	// Delete Insights policy groups
@@ -1982,6 +1988,8 @@ const (
 	RbacOrganizationScopeScimRead = RbacOrganizationScope("scim:read")
 	// Update SCIM
 	RbacOrganizationScopeScimUpdate = RbacOrganizationScope("scim:update")
+	// Create service principal
+	RbacOrganizationScopeServicePrincipalCreate = RbacOrganizationScope("service_principal:create")
 	// Create stack
 	RbacOrganizationScopeStackCreate = RbacOrganizationScope("stack:create")
 	// List deleted stacks
@@ -2202,6 +2210,9 @@ func (o RbacOrganizationScopePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	RbacOrganizationScopeOrganizationWebhookDelete
 //	RbacOrganizationScopeOrganizationWebhookRead
 //	RbacOrganizationScopeOrganizationWebhookUpdate
+//	RbacOrganizationScopePolicyExceptionsCreate
+//	RbacOrganizationScopePolicyExceptionsDelete
+//	RbacOrganizationScopePolicyExceptionsRead
 //	RbacOrganizationScopePolicyGroupsCreate
 //	RbacOrganizationScopePolicyGroupsDelete
 //	RbacOrganizationScopePolicyGroupsRead
@@ -2226,6 +2237,7 @@ func (o RbacOrganizationScopePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	RbacOrganizationScopeScimDelete
 //	RbacOrganizationScopeScimRead
 //	RbacOrganizationScopeScimUpdate
+//	RbacOrganizationScopeServicePrincipalCreate
 //	RbacOrganizationScopeStackCreate
 //	RbacOrganizationScopeStackListDeleted
 //	RbacOrganizationScopeStackRestoreDeleted
@@ -2507,6 +2519,22 @@ func (in *rbacPermissionPtr) ToRbacPermissionPtrOutputWithContext(ctx context.Co
 type RbacStackScope string
 
 const (
+	// Continue a manual gate, and approve or reject approvals that name no approvers
+	RbacStackScopePipelineApprove = RbacStackScope("pipeline:approve")
+	// Cancel a pipeline run
+	RbacStackScopePipelineCancel = RbacStackScope("pipeline:cancel")
+	// Start a pipeline run
+	RbacStackScopePipelineDispatch = RbacStackScope("pipeline:dispatch")
+	// Deploy a ready release to a pipeline stage without waiting for its gate
+	RbacStackScopePipelineForcePromote = RbacStackScope("pipeline:force_promote")
+	// Pause and resume a pipeline stage
+	RbacStackScopePipelinePause = RbacStackScope("pipeline:pause")
+	// Deploy the current release of a pipeline stage again
+	RbacStackScopePipelineRedeploy = RbacStackScope("pipeline:redeploy")
+	// Retry a failed pipeline run
+	RbacStackScopePipelineRetry = RbacStackScope("pipeline:retry")
+	// Roll a pipeline stage back to an earlier release
+	RbacStackScopePipelineRollback = RbacStackScope("pipeline:rollback")
 	// Cancel stack update
 	RbacStackScopeStackCancelUpdate = RbacStackScope("stack:cancel_update")
 	// Create stack
@@ -2689,6 +2717,14 @@ func (o RbacStackScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Contex
 // RbacStackScopeInput is an input type that accepts values of the RbacStackScope enum
 // A concrete instance of `RbacStackScopeInput` can be one of the following:
 //
+//	RbacStackScopePipelineApprove
+//	RbacStackScopePipelineCancel
+//	RbacStackScopePipelineDispatch
+//	RbacStackScopePipelineForcePromote
+//	RbacStackScopePipelinePause
+//	RbacStackScopePipelineRedeploy
+//	RbacStackScopePipelineRetry
+//	RbacStackScopePipelineRollback
 //	RbacStackScopeStackCancelUpdate
 //	RbacStackScopeStackCreate
 //	RbacStackScopeStackDecrypt
@@ -4236,8 +4272,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacOrganizationScopeArrayInput)(nil)).Elem(), RbacOrganizationScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacPermissionInput)(nil)).Elem(), RbacPermission("environment:read"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacPermissionPtrInput)(nil)).Elem(), RbacPermission("environment:read"))
-	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeInput)(nil)).Elem(), RbacStackScope("stack:cancel_update"))
-	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopePtrInput)(nil)).Elem(), RbacStackScope("stack:cancel_update"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeInput)(nil)).Elem(), RbacStackScope("pipeline:approve"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopePtrInput)(nil)).Elem(), RbacStackScope("pipeline:approve"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeArrayInput)(nil)).Elem(), RbacStackScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScanScheduleInput)(nil)).Elem(), ScanSchedule("none"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ScanSchedulePtrInput)(nil)).Elem(), ScanSchedule("none"))

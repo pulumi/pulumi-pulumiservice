@@ -1670,6 +1670,21 @@
           "value": "organization_webhook:update"
         },
         {
+          "name": "PolicyExceptionsCreate",
+          "description": "Create or request policy exceptions",
+          "value": "policy_exceptions:create"
+        },
+        {
+          "name": "PolicyExceptionsDelete",
+          "description": "Remove policy exceptions",
+          "value": "policy_exceptions:delete"
+        },
+        {
+          "name": "PolicyExceptionsRead",
+          "description": "Read policy exceptions",
+          "value": "policy_exceptions:read"
+        },
+        {
           "name": "PolicyGroupsCreate",
           "description": "Create Insights policy groups",
           "value": "policy_groups:create"
@@ -1788,6 +1803,11 @@
           "name": "ScimUpdate",
           "description": "Update SCIM",
           "value": "scim:update"
+        },
+        {
+          "name": "ServicePrincipalCreate",
+          "description": "Create service principal",
+          "value": "service_principal:create"
         },
         {
           "name": "StackCreate",
@@ -1919,6 +1939,46 @@
     "pulumiservice:index:RbacStackScope": {
       "type": "string",
       "enum": [
+        {
+          "name": "PipelineApprove",
+          "description": "Continue a manual gate, and approve or reject approvals that name no approvers",
+          "value": "pipeline:approve"
+        },
+        {
+          "name": "PipelineCancel",
+          "description": "Cancel a pipeline run",
+          "value": "pipeline:cancel"
+        },
+        {
+          "name": "PipelineDispatch",
+          "description": "Start a pipeline run",
+          "value": "pipeline:dispatch"
+        },
+        {
+          "name": "PipelineForcePromote",
+          "description": "Deploy a ready release to a pipeline stage without waiting for its gate",
+          "value": "pipeline:force_promote"
+        },
+        {
+          "name": "PipelinePause",
+          "description": "Pause and resume a pipeline stage",
+          "value": "pipeline:pause"
+        },
+        {
+          "name": "PipelineRedeploy",
+          "description": "Deploy the current release of a pipeline stage again",
+          "value": "pipeline:redeploy"
+        },
+        {
+          "name": "PipelineRetry",
+          "description": "Retry a failed pipeline run",
+          "value": "pipeline:retry"
+        },
+        {
+          "name": "PipelineRollback",
+          "description": "Roll a pipeline stage back to an earlier release",
+          "value": "pipeline:rollback"
+        },
         {
           "name": "StackCancelUpdate",
           "description": "Cancel stack update",

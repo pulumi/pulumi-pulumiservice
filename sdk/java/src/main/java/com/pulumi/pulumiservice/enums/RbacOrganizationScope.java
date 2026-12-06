@@ -321,6 +321,21 @@ import java.util.StringJoiner;
          */
         OrganizationWebhookUpdate("organization_webhook:update"),
         /**
+         * Create or request policy exceptions
+         * 
+         */
+        PolicyExceptionsCreate("policy_exceptions:create"),
+        /**
+         * Remove policy exceptions
+         * 
+         */
+        PolicyExceptionsDelete("policy_exceptions:delete"),
+        /**
+         * Read policy exceptions
+         * 
+         */
+        PolicyExceptionsRead("policy_exceptions:read"),
+        /**
          * Create Insights policy groups
          * 
          */
@@ -440,6 +455,11 @@ import java.util.StringJoiner;
          * 
          */
         ScimUpdate("scim:update"),
+        /**
+         * Create service principal
+         * 
+         */
+        ServicePrincipalCreate("service_principal:create"),
         /**
          * Create stack
          * 

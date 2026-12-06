@@ -21,10 +21,10 @@ import "github.com/pulumi/pulumi-go-provider/infer"
 // type, so there is one enum per type; a rule for one type can't name another
 // type's scopes.
 //
-// The values are provider-owned: they are generated from the Pulumi Cloud
-// scope catalog by scripts/gen-rbac-scopes.sh and checked in, so the public
-// enums change only when someone regenerates and reviews them. Tests check
-// every value against the Pulumi Cloud SDK.
+// The values are provider-owned: scripts/gen-rbac-scopes.sh generates them
+// from the Pulumi Cloud SDK's scopes, categorized by entity type in
+// provider/pkg/rbacscopes/scopes.yaml, and they're checked in, so the public
+// enums change only when someone regenerates and reviews them.
 
 // RbacOrganizationScope is a scope that applies organization-wide.
 type RbacOrganizationScope string
