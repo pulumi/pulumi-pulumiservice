@@ -83,7 +83,8 @@ func (i *OrgAccessTokenInput) Annotate(a infer.Annotator) {
 	a.Describe(
 		&i.Admin,
 		"Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: "+
-			"set `admin: true` or `roleId`, not both.",
+			"set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode "+
+			"don't accept `admin: true`: set `roleId` to the organization's Admin role there.",
 	)
 	a.SetDefault(&i.Admin, false)
 	a.Describe(
@@ -98,7 +99,9 @@ func (i *OrgAccessTokenInput) Annotate(a infer.Annotator) {
 			"name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud "+
 			"accepts both, but some of its permission checks still treat such a token as an Admin "+
 			"whatever its role, so the provider rejects the combination. When neither is set, the token "+
-			"gets the Member role.",
+			"has no role: it can work with the organization's stacks, environments and cloud accounts, "+
+			"but it can't administer the organization. Organizations on the restricted permission mode "+
+			"require a role.",
 	)
 }
 

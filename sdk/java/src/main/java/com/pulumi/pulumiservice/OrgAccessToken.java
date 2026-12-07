@@ -86,14 +86,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="pulumiservice:index:OrgAccessToken")
 public class OrgAccessToken extends com.pulumi.resources.CustomResource {
     /**
-     * Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both.
+     * Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
      * 
      */
     @Export(name="admin", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> admin;
 
     /**
-     * @return Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both.
+     * @return Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
      * 
      */
     public Output<Boolean> admin() {
@@ -164,14 +164,14 @@ public class OrgAccessToken extends com.pulumi.resources.CustomResource {
         return this.organizationName;
     }
     /**
-     * The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token gets the Member role.
+     * The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
      * 
      */
     @Export(name="roleId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> roleId;
 
     /**
-     * @return The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token gets the Member role.
+     * @return The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
      * 
      */
     public Output<Optional<String>> roleId() {
