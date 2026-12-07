@@ -24,7 +24,7 @@ import (
 	"sort"
 	"strings"
 
-	_ "embed"
+	_ "embed" // for the //go:embed scopes.yaml below
 
 	"gopkg.in/yaml.v3"
 
