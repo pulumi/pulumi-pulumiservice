@@ -33,7 +33,3 @@ For a prerelease, skip steps 2 and 3 and use a `Release-Version: vX.Y.Z-alpha.N`
 ## Releasing with `@release-bot` or a tag
 
 A release with `@release-bot` in #release-ops, or a tag you push yourself, also publishes the release, marks it latest and rebuilds the registry docs. Its changelog isn't batched before the tag, so `pulumiservice-release-notes.yml` batches the fragments in the tagged commit, adds them to the release body, and opens a `Batch the changelog for vX.Y.Z` PR that applies them to `main`. Approve that PR if it's waiting for a review; it merges itself once its checks pass. If the workflow fails, it opens a `Changelog not updated for vX.Y.Z` issue.
-
-## `Sentinel` and changelog-only PRs
-
-`run-acceptance-tests.yml` skips PRs that change only `CHANGELOG.md`, and then the required `Sentinel` check never reports. A release PR also changes files under `.changes/`, so it isn't skipped. Commenting `/run-acceptance-tests` doesn't help on a skipped PR: a comment-triggered run writes `Sentinel` to the tip of `main` instead of the PR's commit.
