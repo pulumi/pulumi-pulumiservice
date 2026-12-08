@@ -80,4 +80,4 @@ Please ensure that you nest your branches under a unique identifier such as your
 
 ## Getting Help
 
-We're sure there are rough edges and we appreciate you helping out. If you want to talk with other folks in the Pulumi community (including members of the Pulumi team) come hang out in the `#contribute` channel on the [Pulumi Community Slack](https://slack.pulumi.com/).
+For questions about contributing, ask in the `#contribute` channel on the [Pulumi Community Slack](https://slack.pulumi.com/), where members of the Pulumi community and the Pulumi team can help.
