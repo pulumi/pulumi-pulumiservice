@@ -160,10 +160,7 @@ under the exceptions above, add the label when you open it:
 PR. This check is a commit status, not an Actions job, so `gh run` doesn't show
 it. Look for it in `gh pr checks <number>`.
 
-Only a release moves fragments into `CHANGELOG.md`: a release PR runs
-`changie batch vX.Y.Z && changie merge` itself, and for a tag pushed any other
-way `pulumiservice-release-notes.yml` opens a PR that does it. See
-[RELEASING.md](RELEASING.md).
+Only a release moves fragments into `CHANGELOG.md`: a release PR runs `changie batch vX.Y.Z && changie merge` itself, and for a tag pushed any other way `pulumiservice-release-notes.yml` opens a PR that does it. See [RELEASING.md](RELEASING.md).
 
 ### Schema Changes
 
@@ -300,13 +297,7 @@ The `pulumiapi` package provides HTTP client wrappers for the Pulumi Cloud REST 
 
 ## Release Process
 
-Pulumi employees release by merging a release PR: it batches the changelog and
-carries the `auto-release` label and a `Release-Version:` marker. GitHub Actions
-then tags, publishes, and adds the changelog to the GitHub release. A release
-with `@release-bot` or a hand-pushed tag skips the batching, so
-`pulumiservice-release-notes.yml` batches the changelog after the release and
-opens a PR that applies it to `main`. The steps are in
-[RELEASING.md](RELEASING.md).
+Pulumi employees release by merging a release PR: it batches the changelog and carries the `auto-release` label and a `Release-Version:` marker. GitHub Actions then tags, publishes, and adds the changelog to the GitHub release. A release with `@release-bot` or a hand-pushed tag skips the batching, so `pulumiservice-release-notes.yml` batches the changelog after the release and opens a PR that applies it to `main`. The steps are in [RELEASING.md](RELEASING.md).
 
 ## Configuration
 
@@ -351,6 +342,7 @@ Without the build tags, golangci-lint may report false positives about unused fu
 ## Markdown Style
 
 - Write each paragraph on one line. Don't hard-wrap Markdown.
+- Much of this file and other older Markdown is still hard-wrapped. When you edit a hard-wrapped paragraph, join it onto one line, rather than leaving it partly wrapped.
 - Number every item in an ordered list `1.`, so adding or reordering items doesn't renumber the rest.
 
 ## Debugging CI Failures

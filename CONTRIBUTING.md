@@ -78,6 +78,8 @@ Pulumi employees have write access to Pulumi repositories and should push direct
 
 Please ensure that you nest your branches under a unique identifier such as your name (e.g. `pulumipus/cool_feature`).
 
+To publish a release, see [RELEASING.md](./RELEASING.md).
+
 ## Getting Help
 
 For questions about contributing, ask in the `#contribute` channel on the [Pulumi Community Slack](https://slack.pulumi.com/), where members of the Pulumi community and the Pulumi team can help.
