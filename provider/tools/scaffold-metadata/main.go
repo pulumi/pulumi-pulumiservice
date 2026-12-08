@@ -15,11 +15,10 @@
 // Command scaffold-metadata derives api resource operations from the
 // embedded OpenAPI spec and merges them into metadata.json in place.
 //
-// metadata.json is the single source of truth at runtime. It is BOTH
-// auto-generated (operations, idFormat, renames, outputsExclude, token)
-// AND hand-curated (examples, descriptions, aliases, _excluded). The
-// scaffolder rewrites the auto-generated fields on every regen and
-// preserves the hand-curated ones via json.RawMessage round-tripping.
+// It replaces each entry's `operations` and `attachment` blocks, writes
+// other derived fields such as idFormat and renames only where they're
+// absent, and leaves hand-written fields alone. ARCHITECTURE.md at the
+// repository root lists which fields fall in each group.
 //
 // To exclude a derived token, add it to the top-level `_excluded`
 // array in metadata.json.
