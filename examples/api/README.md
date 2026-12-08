@@ -1,8 +1,6 @@
 # api examples (hand-maintained per language)
 
-> **Preview.** The `pulumiservice:api:*` resource surface is in preview. Resource
-> shape and module layout may change before GA; not yet recommended for
-> production.
+> **Preview.** The `pulumiservice:api:*` resource surface is in preview. Resource shape and module layout may still change before GA, so a minor release can require changes to your program; the package-root resources don't change that way.
 
 ## Migrating from v0
 
