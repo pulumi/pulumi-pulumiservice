@@ -1,6 +1,6 @@
 # Releasing
 
-This document is for Pulumi employees only.
+This document is for maintainers at Pulumi, who publish releases. To contribute a change, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 A release is a PR that moves the unreleased changelog fragments under a version heading. Merging it tags the release, and GitHub Actions does the rest.
 

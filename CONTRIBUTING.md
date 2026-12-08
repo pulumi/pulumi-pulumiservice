@@ -3,6 +3,8 @@
 First, thanks for contributing to Pulumi Service Provider and helping make it better. We appreciate the help!
 This repository is one of many across the Pulumi ecosystem and we welcome contributions to them all.
 
+This guide covers proposing, building, testing and submitting a change, for anyone who contributes, whether or not you work at Pulumi.
+
 ## Code of Conduct
 
 Please make sure to read and observe our [Contributor Code of Conduct](./CODE-OF-CONDUCT.md).
@@ -75,10 +77,6 @@ changie is pinned in `mise.toml`, so `mise install` installs it.
 Pulumi employees have write access to Pulumi repositories and should push directly to branches rather than forking the repository. Tests can run directly without approval for PRs based on branches rather than forks.
 
 Please ensure that you nest your branches under a unique identifier such as your name (e.g. `pulumipus/cool_feature`).
-
-## Releasing
-
-Pulumi employees release by following [RELEASING.md](./RELEASING.md).
 
 ## Getting Help
 
