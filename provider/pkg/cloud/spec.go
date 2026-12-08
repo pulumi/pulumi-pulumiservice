@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Package cloud holds the embedded OpenAPI spec and metadata document used
-// to derive the api resource surface at runtime. See ARCHITECTURE.md at the
+// to derive the api module's resources at runtime. See ARCHITECTURE.md at the
 // repository root for how they're built and which metadata fields are
 // generated.
 package cloud
