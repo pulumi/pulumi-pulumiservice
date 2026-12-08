@@ -1,15 +1,15 @@
 # Architecture
 
-The provider serves one package, `pulumiservice`, with two namespaces built in different ways:
+The provider serves one package, `pulumiservice`, with two modules built in different ways:
 
-| Namespace | Built from | Refreshed by |
+| Module | Built from | Refreshed by |
 |---|---|---|
 | `pulumiservice:api:*` | The Pulumi Cloud OpenAPI spec plus `metadata.json`, at runtime | The `refresh-api-spec` workflow |
 | `pulumiservice:index:*` | Hand-written Go code that calls Pulumi Cloud, partly through the Cloud SDK | Renovate, for the Cloud SDK |
 
 `MakeProvider` in `provider/pkg/provider/provider.go` puts the two together.
 
-## `api` namespace
+## `api` module
 
 `api` resources aren't written by hand. At startup the provider reads two files embedded from `provider/pkg/cloud/`, and `provider/pkg/rest` turns them into the schema and the CRUD handlers:
 
@@ -46,7 +46,7 @@ Most `api` resources appear without anyone writing them: when the spec gains the
 
 When the spec supports a resource that the scaffolder doesn't derive, write its entry in `metadata.json` by hand. The scaffolder keeps entries it didn't derive and lists them as orphans in its output. To stop the scaffolder from deriving a resource, add its token to `_excluded`.
 
-## `index` namespace
+## `index` module
 
 `index` resources and functions are Go types in `provider/pkg/resources/` and `provider/pkg/functions/`, served through the `infer` framework of `pulumi-go-provider`. Their schema comes from the Go structs and their `Annotate` methods. They call Pulumi Cloud through the client in `provider/pkg/pulumiapi/`, which uses request and response types from the Cloud SDK (`github.com/pulumi/pulumi-cloud-sdk/go`) where it has them.
 
@@ -56,13 +56,13 @@ Renovate updates the Cloud SDK in its own `Pulumi Cloud SDK` group (see `renovat
 
 Breaking changes ship in minor releases, because a major version would need a new Go module path. The changelog lists them under Breaking Changes.
 
-### `api` namespace
+### `api` module
 
-The `api` namespace is in preview, the equivalent of beta. It's generated from the Pulumi Cloud API itself, so it tracks what the API offers, and it's ready to use, but without the backward-compatibility guarantees of `index`. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README in `provider/pkg/provider/README.md`, which the Pulumi Registry shows, and `examples/api/README.md` tell users this.
+The `api` module is in preview, the equivalent of beta. It's generated from the Pulumi Cloud API itself, so it tracks what the API offers, and it's ready to use, but without the backward-compatibility guarantees of `index`. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README in `provider/pkg/provider/README.md`, which the Pulumi Registry shows, tells users this.
 
-`api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move. Users who move a resource from `index` to `api` add the alias in their own program. `examples/api/README.md` shows how, and `docs/v0-api-coverage.md` maps each `index` resource to its `api` counterpart.
+`api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move. `docs/v0-api-coverage.md` maps each `index` resource to its `api` counterpart.
 
-### `index` namespace
+### `index` module
 
 `index` resources are the supported production interface. Their schema comes only from provider-owned types: an input, output or function result is a provider struct, a primitive, a provider enum or a map, never a Cloud SDK type. The RBAC scope enums are provider-owned too: `scripts/gen-rbac-scopes.sh` generates them from the Pulumi Cloud scope catalog, and the result is checked in and reviewed.
 
