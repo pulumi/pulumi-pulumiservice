@@ -348,6 +348,11 @@ Without the build tags, golangci-lint may report false positives about unused fu
   It changes the JSON sent to the API, and some endpoints reject a request without an empty nested object, such as `secretRotationRequest` on environment rotation schedules.
   Don't put `omitempty` on struct-valued fields either; `encoding/json` ignores it there.
 
+## Markdown Style
+
+- Write each paragraph on one line. Don't hard-wrap Markdown.
+- Number every item in an ordered list `1.`, so adding or reordering items doesn't renumber the rest.
+
 ## Debugging CI Failures
 
 When investigating CI test failures:
