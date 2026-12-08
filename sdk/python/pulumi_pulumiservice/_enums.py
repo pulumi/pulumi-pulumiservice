@@ -165,47 +165,47 @@ class PulumiOperation(_builtins.str, Enum):
 class RbacAccountScope(_builtins.str, Enum):
     INSIGHTS_ACCOUNT_DELETE = "insights_account:delete"
     """
-    Delete Insights account
+    Delete Discovery account
     """
     INSIGHTS_ACCOUNT_READ = "insights_account:read"
     """
-    Read Insights account
+    Read Discovery account
     """
     INSIGHTS_ACCOUNT_SCAN = "insights_account:scan"
     """
-    Scan Insights account
+    Scan Discovery account
     """
     INSIGHTS_ACCOUNT_UPDATE = "insights_account:update"
     """
-    Update Insights account
+    Update Discovery account
     """
     INSIGHTS_ACCOUNT_ACCESS_READ = "insights_account_access:read"
     """
-    Read Insights account access
+    Read Discovery account access
     """
     INSIGHTS_ACCOUNT_ACCESS_UPDATE = "insights_account_access:update"
     """
-    Update Insights account access
+    Update Discovery account access
     """
     INSIGHTS_ACCOUNT_SCAN_CANCEL = "insights_account_scan:cancel"
     """
-    Cancel Insights account scan
+    Cancel Discovery account scan
     """
     INSIGHTS_ACCOUNT_SCAN_PAUSE = "insights_account_scan:pause"
     """
-    Pause Insights account scan
+    Pause Discovery account scan
     """
     INSIGHTS_ACCOUNT_SCAN_READ = "insights_account_scan:read"
     """
-    Read Insights account scan
+    Read Discovery account scan
     """
     INSIGHTS_ACCOUNT_SCAN_RESUME = "insights_account_scan:resume"
     """
-    Resume Insights account scan
+    Resume Discovery account scan
     """
     INSIGHTS_ACCOUNT_SCAN_UPDATE = "insights_account_scan:update"
     """
-    Update Insights account scan
+    Update Discovery account scan
     """
 
 
@@ -233,7 +233,7 @@ class RbacEnvironmentScope(_builtins.str, Enum):
     """
     ENVIRONMENT_OPEN = "environment:open"
     """
-    Open and decrypt environment
+    Open an environment, resolving its values and secrets
     """
     ENVIRONMENT_READ = "environment:read"
     """
@@ -241,11 +241,11 @@ class RbacEnvironmentScope(_builtins.str, Enum):
     """
     ENVIRONMENT_ROTATE = "environment:rotate"
     """
-    Rotates secrets in an environment
+    Rotate secrets in an environment
     """
     ENVIRONMENT_ROTATE_HISTORY = "environment:rotate_history"
     """
-    List secret rotation history of an environment
+    List an environment's secret rotation history
     """
     ENVIRONMENT_WRITE = "environment:write"
     """
@@ -261,27 +261,27 @@ class RbacEnvironmentScope(_builtins.str, Enum):
     """
     ENVIRONMENT_SCHEDULE_CREATE = "environment_schedule:create"
     """
-    Creates a new environment schedule
+    Create environment schedule
     """
     ENVIRONMENT_SCHEDULE_DELETE = "environment_schedule:delete"
     """
-    Deletes an environment schedule
+    Delete environment schedule
     """
     ENVIRONMENT_SCHEDULE_PAUSE = "environment_schedule:pause"
     """
-    Pauses an environment schedule
+    Pause environment schedule
     """
     ENVIRONMENT_SCHEDULE_READ = "environment_schedule:read"
     """
-    Reads an environment schedule
+    Read environment schedule
     """
     ENVIRONMENT_SCHEDULE_RESUME = "environment_schedule:resume"
     """
-    Resumes an environment schedule
+    Resume environment schedule
     """
     ENVIRONMENT_SCHEDULE_UPDATE = "environment_schedule:update"
     """
-    Updates an environment schedule
+    Update environment schedule
     """
     ENVIRONMENT_SETTINGS_READ = "environment_settings:read"
     """
@@ -293,35 +293,35 @@ class RbacEnvironmentScope(_builtins.str, Enum):
     """
     ENVIRONMENT_TAG_CREATE = "environment_tag:create"
     """
-    Adds a new tag to an environment
+    Add a tag to an environment
     """
     ENVIRONMENT_TAG_DELETE = "environment_tag:delete"
     """
-    Removes a tag from an environment
+    Remove a tag from an environment
     """
     ENVIRONMENT_TAG_READ = "environment_tag:read"
     """
-    Reads the value of an environments tag
+    Read an environment's tags
     """
     ENVIRONMENT_TAG_UPDATE = "environment_tag:update"
     """
-    Modifies the value of an environments tag
+    Change the value of an environment tag
     """
     ENVIRONMENT_VERSION_CREATE = "environment_version:create"
     """
-    Creates a new version tag
+    Create version tag
     """
     ENVIRONMENT_VERSION_DELETE = "environment_version:delete"
     """
-    Deletes a version tag
+    Delete version tag
     """
     ENVIRONMENT_VERSION_OPEN = "environment_version:open"
     """
-    Open and decrypt a version tag
+    Open a version tag, resolving its values and secrets
     """
     ENVIRONMENT_VERSION_READ = "environment_version:read"
     """
-    Reads a version tag
+    Read version tag
     """
     ENVIRONMENT_VERSION_RETRACT = "environment_version:retract"
     """
@@ -329,7 +329,7 @@ class RbacEnvironmentScope(_builtins.str, Enum):
     """
     ENVIRONMENT_VERSION_UPDATE = "environment_version:update"
     """
-    Updates a version tag
+    Update version tag
     """
     ENVIRONMENT_WEBHOOK_CREATE = "environment_webhook:create"
     """
@@ -369,15 +369,15 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     AGENT_DEFINITIONS_CREATE = "agent_definitions:create"
     """
-    Create Custom Agents
+    Create custom agents
     """
     AGENT_DEFINITIONS_DELETE = "agent_definitions:delete"
     """
-    Delete Custom Agents
+    Delete custom agents
     """
     AGENT_DEFINITIONS_UPDATE = "agent_definitions:update"
     """
-    Update Custom Agents
+    Update custom agents
     """
     AGENT_POOL_CREATE = "agent_pool:create"
     """
@@ -457,7 +457,7 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     ENVIRONMENT_TAGS_LIST = "environment_tags:list"
     """
-    List the tags across all environments
+    List tags across all environments
     """
     GITHUB_TEAM_CREATE = "github_team:create"
     """
@@ -465,15 +465,15 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     INSIGHTS_ACCOUNT_CREATE = "insights_account:create"
     """
-    Create Insights account
+    Create Discovery account
     """
     INTEGRATIONS_READ = "integrations:read"
     """
-    Read integrations
+    Read the organization's version control integrations and the repositories and branches they can access
     """
     INTEGRATIONS_UPDATE = "integrations:update"
     """
-    Update integrations
+    Install the Pulumi app on a self-hosted version control instance
     """
     INVITES_CREATE = "invites:create"
     """
@@ -505,11 +505,11 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     ORG_INTEGRATIONS_READ = "org_integrations:read"
     """
-    Read organization integrations
+    Read organization-level integration settings, such as Neo model providers
     """
     ORG_INTEGRATIONS_UPDATE = "org_integrations:update"
     """
-    Update organization integrations
+    Set up, change, and remove the organization's integrations, such as version control and Neo integrations
     """
     ORG_MEMBER_ADD = "org_member:add"
     """
@@ -533,7 +533,7 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     ORG_MEMBER_ACCESS_READ = "org_member_access:read"
     """
-    Read organization member access
+    Read which stacks, environments, and other entities a member can access
     """
     ORG_REQUESTS_READ = "org_requests:read"
     """
@@ -561,7 +561,7 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     ORGANIZATION_CHANGE_BACKEND = "organization:change_backend"
     """
-    Change organization backend
+    Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
     """
     ORGANIZATION_DELETE = "organization:delete"
     """
@@ -613,43 +613,43 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     POLICY_GROUPS_CREATE = "policy_groups:create"
     """
-    Create Insights policy groups
+    Create policy groups
     """
     POLICY_GROUPS_DELETE = "policy_groups:delete"
     """
-    Delete Insights policy groups
+    Delete policy groups
     """
     POLICY_GROUPS_READ = "policy_groups:read"
     """
-    Read Insights policy groups
+    Read policy groups
     """
     POLICY_GROUPS_UPDATE = "policy_groups:update"
     """
-    Update Insights policy groups
+    Update policy groups
     """
     POLICY_PACK_CREATE = "policy_pack:create"
     """
-    Create Insights policy pack
+    Create policy packs
     """
     POLICY_PACK_DELETE = "policy_pack:delete"
     """
-    Delete Insights policy pack
+    Delete policy packs
     """
     POLICY_PACK_READ = "policy_pack:read"
     """
-    Read Insights policy pack
+    Read policy packs
     """
     POLICY_PACK_UPDATE = "policy_pack:update"
     """
-    Update Insights policy pack
+    Update policy packs
     """
     POLICY_RESULTS_READ = "policy_results:read"
     """
-    Read Insights policy results
+    Read policy results
     """
     POLICY_RESULTS_UPDATE = "policy_results:update"
     """
-    Update Insights policy results
+    Update policy results
     """
     PROJECT_DECRYPT = "project:decrypt"
     """
@@ -725,7 +725,7 @@ class RbacOrganizationScope(_builtins.str, Enum):
     """
     TAGS_READ = "tags:read"
     """
-    Read project tags
+    List the tags used across the organization's projects and stacks
     """
     TEAM_CREATE = "team:create"
     """
@@ -873,7 +873,7 @@ class RbacStackScope(_builtins.str, Enum):
     """
     STACK_IMPORT = "stack:import"
     """
-    Import stack
+    Replace a stack's state with an imported deployment
     """
     STACK_READ = "stack:read"
     """
@@ -889,15 +889,15 @@ class RbacStackScope(_builtins.str, Enum):
     """
     STACK_WRITE = "stack:write"
     """
-    Write stack
+    Run updates, refreshes, and destroys on a stack, and change its configuration
     """
     STACK_ACCESS_READ = "stack_access:read"
     """
-    Read stack teams
+    Read which teams can access a stack
     """
     STACK_ACCESS_UPDATE = "stack_access:update"
     """
-    Update stack teams
+    Change which teams and users can access a stack, and reassign its owner
     """
     STACK_DEPLOYMENT_CREATE = "stack_deployment:create"
     """

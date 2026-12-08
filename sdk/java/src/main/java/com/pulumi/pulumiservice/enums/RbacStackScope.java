@@ -81,7 +81,7 @@ import java.util.StringJoiner;
          */
         StackExport("stack:export"),
         /**
-         * Import stack
+         * Replace a stack&#39;s state with an imported deployment
          * 
          */
         StackImport("stack:import"),
@@ -101,17 +101,17 @@ import java.util.StringJoiner;
          */
         StackTransfer("stack:transfer"),
         /**
-         * Write stack
+         * Run updates, refreshes, and destroys on a stack, and change its configuration
          * 
          */
         StackWrite("stack:write"),
         /**
-         * Read stack teams
+         * Read which teams can access a stack
          * 
          */
         StackAccessRead("stack_access:read"),
         /**
-         * Update stack teams
+         * Change which teams and users can access a stack, and reassign its owner
          * 
          */
         StackAccessUpdate("stack_access:update"),

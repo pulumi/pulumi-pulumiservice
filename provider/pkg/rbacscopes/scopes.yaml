@@ -26,13 +26,13 @@ scopes:
     description: "Update org-owned Neo automations"
   "agent_definitions:create":
     entityTypes: [global]
-    description: "Create Custom Agents"
+    description: "Create custom agents"
   "agent_definitions:delete":
     entityTypes: [global]
-    description: "Delete Custom Agents"
+    description: "Delete custom agents"
   "agent_definitions:update":
     entityTypes: [global]
-    description: "Update Custom Agents"
+    description: "Update custom agents"
   "agent_pool:create":
     entityTypes: [global]
     description: "Create agent pool"
@@ -95,7 +95,7 @@ scopes:
     description: "List deleted environments"
   "environment:open":
     entityTypes: [environment]
-    description: "Open and decrypt environment"
+    description: "Open an environment, resolving its values and secrets"
   "environment:read":
     entityTypes: [environment]
     description: "Read environment"
@@ -104,10 +104,10 @@ scopes:
     description: "Restore deleted environment"
   "environment:rotate":
     entityTypes: [environment]
-    description: "Rotates secrets in an environment"
+    description: "Rotate secrets in an environment"
   "environment:rotate_history":
     entityTypes: [environment]
-    description: "List secret rotation history of an environment"
+    description: "List an environment's secret rotation history"
   "environment:write":
     entityTypes: [environment]
     description: "Write environment"
@@ -119,22 +119,22 @@ scopes:
     description: "Update environment access"
   "environment_schedule:create":
     entityTypes: [environment]
-    description: "Creates a new environment schedule"
+    description: "Create environment schedule"
   "environment_schedule:delete":
     entityTypes: [environment]
-    description: "Deletes an environment schedule"
+    description: "Delete environment schedule"
   "environment_schedule:pause":
     entityTypes: [environment]
-    description: "Pauses an environment schedule"
+    description: "Pause environment schedule"
   "environment_schedule:read":
     entityTypes: [environment]
-    description: "Reads an environment schedule"
+    description: "Read environment schedule"
   "environment_schedule:resume":
     entityTypes: [environment]
-    description: "Resumes an environment schedule"
+    description: "Resume environment schedule"
   "environment_schedule:update":
     entityTypes: [environment]
-    description: "Updates an environment schedule"
+    description: "Update environment schedule"
   "environment_settings:read":
     entityTypes: [environment]
     description: "Read environment settings"
@@ -143,37 +143,37 @@ scopes:
     description: "Update environment settings"
   "environment_tag:create":
     entityTypes: [environment]
-    description: "Adds a new tag to an environment"
+    description: "Add a tag to an environment"
   "environment_tag:delete":
     entityTypes: [environment]
-    description: "Removes a tag from an environment"
+    description: "Remove a tag from an environment"
   "environment_tag:read":
     entityTypes: [environment]
-    description: "Reads the value of an environments tag"
+    description: "Read an environment's tags"
   "environment_tag:update":
     entityTypes: [environment]
-    description: "Modifies the value of an environments tag"
+    description: "Change the value of an environment tag"
   "environment_tags:list":
     entityTypes: [global]
-    description: "List the tags across all environments"
+    description: "List tags across all environments"
   "environment_version:create":
     entityTypes: [environment]
-    description: "Creates a new version tag"
+    description: "Create version tag"
   "environment_version:delete":
     entityTypes: [environment]
-    description: "Deletes a version tag"
+    description: "Delete version tag"
   "environment_version:open":
     entityTypes: [environment]
-    description: "Open and decrypt a version tag"
+    description: "Open a version tag, resolving its values and secrets"
   "environment_version:read":
     entityTypes: [environment]
-    description: "Reads a version tag"
+    description: "Read version tag"
   "environment_version:retract":
     entityTypes: [environment]
     description: "Retracts a specific version of the given environment"
   "environment_version:update":
     entityTypes: [environment]
-    description: "Updates a version tag"
+    description: "Update version tag"
   "environment_webhook:create":
     entityTypes: [environment]
     description: "Create environment webhook"
@@ -191,46 +191,46 @@ scopes:
     description: "Create GitHub team"
   "insights_account:create":
     entityTypes: [global]
-    description: "Create Insights account"
+    description: "Create Discovery account"
   "insights_account:delete":
     entityTypes: [insights-account]
-    description: "Delete Insights account"
+    description: "Delete Discovery account"
   "insights_account:read":
     entityTypes: [insights-account]
-    description: "Read Insights account"
+    description: "Read Discovery account"
   "insights_account:scan":
     entityTypes: [insights-account]
-    description: "Scan Insights account"
+    description: "Scan Discovery account"
   "insights_account:update":
     entityTypes: [insights-account]
-    description: "Update Insights account"
+    description: "Update Discovery account"
   "insights_account_access:read":
     entityTypes: [insights-account]
-    description: "Read Insights account access"
+    description: "Read Discovery account access"
   "insights_account_access:update":
     entityTypes: [insights-account]
-    description: "Update Insights account access"
+    description: "Update Discovery account access"
   "insights_account_scan:cancel":
     entityTypes: [insights-account]
-    description: "Cancel Insights account scan"
+    description: "Cancel Discovery account scan"
   "insights_account_scan:pause":
     entityTypes: [insights-account]
-    description: "Pause Insights account scan"
+    description: "Pause Discovery account scan"
   "insights_account_scan:read":
     entityTypes: [insights-account]
-    description: "Read Insights account scan"
+    description: "Read Discovery account scan"
   "insights_account_scan:resume":
     entityTypes: [insights-account]
-    description: "Resume Insights account scan"
+    description: "Resume Discovery account scan"
   "insights_account_scan:update":
     entityTypes: [insights-account]
-    description: "Update Insights account scan"
+    description: "Update Discovery account scan"
   "integrations:read":
     entityTypes: [global]
-    description: "Read integrations"
+    description: "Read the organization's version control integrations and the repositories and branches they can access"
   "integrations:update":
     entityTypes: [global]
-    description: "Update integrations"
+    description: "Install the Pulumi app on a self-hosted version control instance"
   "invites:create":
     entityTypes: [global]
     description: "Create invites"
@@ -254,10 +254,10 @@ scopes:
     description: "Update OIDC issuers"
   "org_integrations:read":
     entityTypes: [global]
-    description: "Read organization integrations"
+    description: "Read organization-level integration settings, such as Neo model providers"
   "org_integrations:update":
     entityTypes: [global]
-    description: "Update organization integrations"
+    description: "Set up, change, and remove the organization's integrations, such as version control and Neo integrations"
   "org_member:add":
     entityTypes: [global]
     description: "Add organization member"
@@ -275,7 +275,7 @@ scopes:
     description: "Update organization member"
   "org_member_access:read":
     entityTypes: [global]
-    description: "Read organization member access"
+    description: "Read which stacks, environments, and other entities a member can access"
   "org_requests:read":
     entityTypes: [global]
     description: "Read organization requests"
@@ -296,7 +296,7 @@ scopes:
     description: "Manage organization billing"
   "organization:change_backend":
     entityTypes: [global]
-    description: "Change organization backend"
+    description: "Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML"
   "organization:delete":
     entityTypes: [global]
     description: "Delete organization"
@@ -359,34 +359,34 @@ scopes:
     description: "Read policy exceptions"
   "policy_groups:create":
     entityTypes: [global]
-    description: "Create Insights policy groups"
+    description: "Create policy groups"
   "policy_groups:delete":
     entityTypes: [global]
-    description: "Delete Insights policy groups"
+    description: "Delete policy groups"
   "policy_groups:read":
     entityTypes: [global]
-    description: "Read Insights policy groups"
+    description: "Read policy groups"
   "policy_groups:update":
     entityTypes: [global]
-    description: "Update Insights policy groups"
+    description: "Update policy groups"
   "policy_pack:create":
     entityTypes: [global]
-    description: "Create Insights policy pack"
+    description: "Create policy packs"
   "policy_pack:delete":
     entityTypes: [global]
-    description: "Delete Insights policy pack"
+    description: "Delete policy packs"
   "policy_pack:read":
     entityTypes: [global]
-    description: "Read Insights policy pack"
+    description: "Read policy packs"
   "policy_pack:update":
     entityTypes: [global]
-    description: "Update Insights policy pack"
+    description: "Update policy packs"
   "policy_results:read":
     entityTypes: [global]
-    description: "Read Insights policy results"
+    description: "Read policy results"
   "policy_results:update":
     entityTypes: [global]
-    description: "Update Insights policy results"
+    description: "Update policy results"
   "project:decrypt":
     entityTypes: [global]
     description: "Decrypt project"
@@ -452,7 +452,7 @@ scopes:
     description: "Export stack"
   "stack:import":
     entityTypes: [stack]
-    description: "Import stack"
+    description: "Replace a stack's state with an imported deployment"
   "stack:list_deleted":
     entityTypes: [global]
     description: "List deleted stacks"
@@ -470,13 +470,13 @@ scopes:
     description: "Transfer stack"
   "stack:write":
     entityTypes: [stack]
-    description: "Write stack"
+    description: "Run updates, refreshes, and destroys on a stack, and change its configuration"
   "stack_access:read":
     entityTypes: [stack]
-    description: "Read stack teams"
+    description: "Read which teams can access a stack"
   "stack_access:update":
     entityTypes: [stack]
-    description: "Update stack teams"
+    description: "Change which teams and users can access a stack, and reassign its owner"
   "stack_deployment:create":
     entityTypes: [stack]
     description: "Create deployment"
@@ -527,7 +527,7 @@ scopes:
     description: "Update stack webhook"
   "tags:read":
     entityTypes: [global]
-    description: "Read project tags"
+    description: "List the tags used across the organization's projects and stacks"
   "team:create":
     entityTypes: [global]
     description: "Create team"

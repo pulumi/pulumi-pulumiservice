@@ -11,57 +11,57 @@ import java.util.StringJoiner;
     @EnumType
     public enum RbacAccountScope {
         /**
-         * Delete Insights account
+         * Delete Discovery account
          * 
          */
         InsightsAccountDelete("insights_account:delete"),
         /**
-         * Read Insights account
+         * Read Discovery account
          * 
          */
         InsightsAccountRead("insights_account:read"),
         /**
-         * Scan Insights account
+         * Scan Discovery account
          * 
          */
         InsightsAccountScan("insights_account:scan"),
         /**
-         * Update Insights account
+         * Update Discovery account
          * 
          */
         InsightsAccountUpdate("insights_account:update"),
         /**
-         * Read Insights account access
+         * Read Discovery account access
          * 
          */
         InsightsAccountAccessRead("insights_account_access:read"),
         /**
-         * Update Insights account access
+         * Update Discovery account access
          * 
          */
         InsightsAccountAccessUpdate("insights_account_access:update"),
         /**
-         * Cancel Insights account scan
+         * Cancel Discovery account scan
          * 
          */
         InsightsAccountScanCancel("insights_account_scan:cancel"),
         /**
-         * Pause Insights account scan
+         * Pause Discovery account scan
          * 
          */
         InsightsAccountScanPause("insights_account_scan:pause"),
         /**
-         * Read Insights account scan
+         * Read Discovery account scan
          * 
          */
         InsightsAccountScanRead("insights_account_scan:read"),
         /**
-         * Resume Insights account scan
+         * Resume Discovery account scan
          * 
          */
         InsightsAccountScanResume("insights_account_scan:resume"),
         /**
-         * Update Insights account scan
+         * Update Discovery account scan
          * 
          */
         InsightsAccountScanUpdate("insights_account_scan:update");

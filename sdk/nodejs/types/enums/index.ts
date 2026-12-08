@@ -143,47 +143,47 @@ export type PulumiOperation = (typeof PulumiOperation)[keyof typeof PulumiOperat
 
 export const RbacAccountScope = {
     /**
-     * Delete Insights account
+     * Delete Discovery account
      */
     InsightsAccountDelete: "insights_account:delete",
     /**
-     * Read Insights account
+     * Read Discovery account
      */
     InsightsAccountRead: "insights_account:read",
     /**
-     * Scan Insights account
+     * Scan Discovery account
      */
     InsightsAccountScan: "insights_account:scan",
     /**
-     * Update Insights account
+     * Update Discovery account
      */
     InsightsAccountUpdate: "insights_account:update",
     /**
-     * Read Insights account access
+     * Read Discovery account access
      */
     InsightsAccountAccessRead: "insights_account_access:read",
     /**
-     * Update Insights account access
+     * Update Discovery account access
      */
     InsightsAccountAccessUpdate: "insights_account_access:update",
     /**
-     * Cancel Insights account scan
+     * Cancel Discovery account scan
      */
     InsightsAccountScanCancel: "insights_account_scan:cancel",
     /**
-     * Pause Insights account scan
+     * Pause Discovery account scan
      */
     InsightsAccountScanPause: "insights_account_scan:pause",
     /**
-     * Read Insights account scan
+     * Read Discovery account scan
      */
     InsightsAccountScanRead: "insights_account_scan:read",
     /**
-     * Resume Insights account scan
+     * Resume Discovery account scan
      */
     InsightsAccountScanResume: "insights_account_scan:resume",
     /**
-     * Update Insights account scan
+     * Update Discovery account scan
      */
     InsightsAccountScanUpdate: "insights_account_scan:update",
 } as const;
@@ -212,7 +212,7 @@ export const RbacEnvironmentScope = {
      */
     EnvironmentDelete: "environment:delete",
     /**
-     * Open and decrypt environment
+     * Open an environment, resolving its values and secrets
      */
     EnvironmentOpen: "environment:open",
     /**
@@ -220,11 +220,11 @@ export const RbacEnvironmentScope = {
      */
     EnvironmentRead: "environment:read",
     /**
-     * Rotates secrets in an environment
+     * Rotate secrets in an environment
      */
     EnvironmentRotate: "environment:rotate",
     /**
-     * List secret rotation history of an environment
+     * List an environment's secret rotation history
      */
     EnvironmentRotateHistory: "environment:rotate_history",
     /**
@@ -240,27 +240,27 @@ export const RbacEnvironmentScope = {
      */
     EnvironmentAccessUpdate: "environment_access:update",
     /**
-     * Creates a new environment schedule
+     * Create environment schedule
      */
     EnvironmentScheduleCreate: "environment_schedule:create",
     /**
-     * Deletes an environment schedule
+     * Delete environment schedule
      */
     EnvironmentScheduleDelete: "environment_schedule:delete",
     /**
-     * Pauses an environment schedule
+     * Pause environment schedule
      */
     EnvironmentSchedulePause: "environment_schedule:pause",
     /**
-     * Reads an environment schedule
+     * Read environment schedule
      */
     EnvironmentScheduleRead: "environment_schedule:read",
     /**
-     * Resumes an environment schedule
+     * Resume environment schedule
      */
     EnvironmentScheduleResume: "environment_schedule:resume",
     /**
-     * Updates an environment schedule
+     * Update environment schedule
      */
     EnvironmentScheduleUpdate: "environment_schedule:update",
     /**
@@ -272,35 +272,35 @@ export const RbacEnvironmentScope = {
      */
     EnvironmentSettingsUpdate: "environment_settings:update",
     /**
-     * Adds a new tag to an environment
+     * Add a tag to an environment
      */
     EnvironmentTagCreate: "environment_tag:create",
     /**
-     * Removes a tag from an environment
+     * Remove a tag from an environment
      */
     EnvironmentTagDelete: "environment_tag:delete",
     /**
-     * Reads the value of an environments tag
+     * Read an environment's tags
      */
     EnvironmentTagRead: "environment_tag:read",
     /**
-     * Modifies the value of an environments tag
+     * Change the value of an environment tag
      */
     EnvironmentTagUpdate: "environment_tag:update",
     /**
-     * Creates a new version tag
+     * Create version tag
      */
     EnvironmentVersionCreate: "environment_version:create",
     /**
-     * Deletes a version tag
+     * Delete version tag
      */
     EnvironmentVersionDelete: "environment_version:delete",
     /**
-     * Open and decrypt a version tag
+     * Open a version tag, resolving its values and secrets
      */
     EnvironmentVersionOpen: "environment_version:open",
     /**
-     * Reads a version tag
+     * Read version tag
      */
     EnvironmentVersionRead: "environment_version:read",
     /**
@@ -308,7 +308,7 @@ export const RbacEnvironmentScope = {
      */
     EnvironmentVersionRetract: "environment_version:retract",
     /**
-     * Updates a version tag
+     * Update version tag
      */
     EnvironmentVersionUpdate: "environment_version:update",
     /**
@@ -349,15 +349,15 @@ export const RbacOrganizationScope = {
      */
     AgentAutomationsUpdate: "agent_automations:update",
     /**
-     * Create Custom Agents
+     * Create custom agents
      */
     AgentDefinitionsCreate: "agent_definitions:create",
     /**
-     * Delete Custom Agents
+     * Delete custom agents
      */
     AgentDefinitionsDelete: "agent_definitions:delete",
     /**
-     * Update Custom Agents
+     * Update custom agents
      */
     AgentDefinitionsUpdate: "agent_definitions:update",
     /**
@@ -437,7 +437,7 @@ export const RbacOrganizationScope = {
      */
     EnvironmentRestoreDeleted: "environment:restore_deleted",
     /**
-     * List the tags across all environments
+     * List tags across all environments
      */
     EnvironmentTagsList: "environment_tags:list",
     /**
@@ -445,15 +445,15 @@ export const RbacOrganizationScope = {
      */
     GithubTeamCreate: "github_team:create",
     /**
-     * Create Insights account
+     * Create Discovery account
      */
     InsightsAccountCreate: "insights_account:create",
     /**
-     * Read integrations
+     * Read the organization's version control integrations and the repositories and branches they can access
      */
     IntegrationsRead: "integrations:read",
     /**
-     * Update integrations
+     * Install the Pulumi app on a self-hosted version control instance
      */
     IntegrationsUpdate: "integrations:update",
     /**
@@ -485,11 +485,11 @@ export const RbacOrganizationScope = {
      */
     OidcIssuersUpdate: "oidc_issuers:update",
     /**
-     * Read organization integrations
+     * Read organization-level integration settings, such as Neo model providers
      */
     OrgIntegrationsRead: "org_integrations:read",
     /**
-     * Update organization integrations
+     * Set up, change, and remove the organization's integrations, such as version control and Neo integrations
      */
     OrgIntegrationsUpdate: "org_integrations:update",
     /**
@@ -513,7 +513,7 @@ export const RbacOrganizationScope = {
      */
     OrgMemberUpdate: "org_member:update",
     /**
-     * Read organization member access
+     * Read which stacks, environments, and other entities a member can access
      */
     OrgMemberAccessRead: "org_member_access:read",
     /**
@@ -541,7 +541,7 @@ export const RbacOrganizationScope = {
      */
     OrganizationBilling: "organization:billing",
     /**
-     * Change organization backend
+     * Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
      */
     OrganizationChangeBackend: "organization:change_backend",
     /**
@@ -593,43 +593,43 @@ export const RbacOrganizationScope = {
      */
     PolicyExceptionsRead: "policy_exceptions:read",
     /**
-     * Create Insights policy groups
+     * Create policy groups
      */
     PolicyGroupsCreate: "policy_groups:create",
     /**
-     * Delete Insights policy groups
+     * Delete policy groups
      */
     PolicyGroupsDelete: "policy_groups:delete",
     /**
-     * Read Insights policy groups
+     * Read policy groups
      */
     PolicyGroupsRead: "policy_groups:read",
     /**
-     * Update Insights policy groups
+     * Update policy groups
      */
     PolicyGroupsUpdate: "policy_groups:update",
     /**
-     * Create Insights policy pack
+     * Create policy packs
      */
     PolicyPackCreate: "policy_pack:create",
     /**
-     * Delete Insights policy pack
+     * Delete policy packs
      */
     PolicyPackDelete: "policy_pack:delete",
     /**
-     * Read Insights policy pack
+     * Read policy packs
      */
     PolicyPackRead: "policy_pack:read",
     /**
-     * Update Insights policy pack
+     * Update policy packs
      */
     PolicyPackUpdate: "policy_pack:update",
     /**
-     * Read Insights policy results
+     * Read policy results
      */
     PolicyResultsRead: "policy_results:read",
     /**
-     * Update Insights policy results
+     * Update policy results
      */
     PolicyResultsUpdate: "policy_results:update",
     /**
@@ -705,7 +705,7 @@ export const RbacOrganizationScope = {
      */
     StackRestoreDeleted: "stack:restore_deleted",
     /**
-     * Read project tags
+     * List the tags used across the organization's projects and stacks
      */
     TagsRead: "tags:read",
     /**
@@ -855,7 +855,7 @@ export const RbacStackScope = {
      */
     StackExport: "stack:export",
     /**
-     * Import stack
+     * Replace a stack's state with an imported deployment
      */
     StackImport: "stack:import",
     /**
@@ -871,15 +871,15 @@ export const RbacStackScope = {
      */
     StackTransfer: "stack:transfer",
     /**
-     * Write stack
+     * Run updates, refreshes, and destroys on a stack, and change its configuration
      */
     StackWrite: "stack:write",
     /**
-     * Read stack teams
+     * Read which teams can access a stack
      */
     StackAccessRead: "stack_access:read",
     /**
-     * Update stack teams
+     * Change which teams and users can access a stack, and reassign its owner
      */
     StackAccessUpdate: "stack_access:update",
     /**
