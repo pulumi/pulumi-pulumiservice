@@ -163,7 +163,7 @@ it. Look for it in `gh pr checks <number>`.
 Only a release moves fragments into `CHANGELOG.md`: a release PR runs
 `changie batch vX.Y.Z && changie merge` itself, and for a tag pushed any other
 way `pulumiservice-release-notes.yml` opens a PR that does it. See
-[Releasing](CONTRIBUTING.md#releasing).
+[RELEASING.md](RELEASING.md).
 
 ### Schema Changes
 
@@ -306,7 +306,7 @@ then tags, publishes, and adds the changelog to the GitHub release. A release
 with `@release-bot` or a hand-pushed tag skips the batching, so
 `pulumiservice-release-notes.yml` batches the changelog after the release and
 opens a PR that applies it to `main`. The steps are in
-[Releasing](CONTRIBUTING.md#releasing).
+[RELEASING.md](RELEASING.md).
 
 ## Configuration
 
