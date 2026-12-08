@@ -50,7 +50,7 @@ When the spec supports a resource that the scaffolder doesn't derive, write its 
 
 `index` resources and functions are Go types in `provider/pkg/resources/` and `provider/pkg/functions/`, served through the `infer` framework of `pulumi-go-provider`. Their schema comes from the Go structs and their `Annotate` methods. They call Pulumi Cloud through the client in `provider/pkg/pulumiapi/`, which uses request and response types from the Cloud SDK (`github.com/pulumi/pulumi-cloud-sdk/go`) where it has them.
 
-Renovate updates the Cloud SDK in its own `Pulumi Cloud SDK` group (see `renovate.json5`). SDK releases come several times a week and can change which RBAC scopes and permissions the provider accepts.
+Renovate updates the Cloud SDK in its own `Pulumi Cloud SDK` group (see `renovate.json5`). SDK releases come several times a week. [Cloud SDK updates](#cloud-sdk-updates) covers what an update can change.
 
 ## Compatibility
 
@@ -64,4 +64,14 @@ The `api` namespace is in preview and not yet recommended for production. Until 
 
 ### `index` namespace
 
-`index` resources are the supported production interface. They expose types the provider owns, never Cloud SDK types: an input, output or function result is a provider struct, a primitive or a map, and the code converts between it and the SDK type. That way a Cloud SDK update can't change the schema. It can still change which values the provider accepts, such as RBAC scopes, so check the Cloud SDK group's Renovate PRs for removed values.
+`index` resources are the supported production interface. Their schema comes only from provider-owned types: an input, output or function result is a provider struct, a primitive, a provider enum or a map, never a Cloud SDK type. The RBAC scope enums are provider-owned too: `scripts/gen-rbac-scopes.sh` generates them from the Pulumi Cloud scope catalog, and the result is checked in and reviewed.
+
+#### Cloud SDK updates
+
+A Cloud SDK update can't change the schema, so it can't add, remove or retype an input or output. It can change behavior where the provider hands values to the SDK:
+
+- **Scope validation.** The permission helpers check each scope against the SDK's `RbacPermission` enum before building a descriptor, so a scope the SDK drops fails the user's preview with an error naming it. `TestRbacScopesAreValidInCloudSDK` fails when the SDK drops a scope that a provider enum still offers. The deprecated helpers, such as `buildAllowPermissions`, take plain strings, so a dropped scope that isn't in an enum is caught only at the user's preview.
+- **Built descriptors.** The helpers return descriptors from the SDK's builders as free-form maps. If the SDK changes how a descriptor serializes, a helper's output changes, and a role that uses it shows a diff. The tests in `role_permissions_test.go` and `policy_group_match_rules_test.go` compare against literal maps and would fail; the tests for `buildRolePermissions` don't.
+- **Request and response bodies.** The client in `provider/pkg/pulumiapi/` sends and reads some bodies, such as deployment settings, roles and entity assignments, as SDK types. A renamed field or type fails to compile. A changed JSON tag or `omitempty` changes what's sent, and most unit tests build their expected body from the same SDK types, so only an integration test whose example sends that body would catch it.
+
+Renovate merges Cloud SDK updates without a review once their checks pass. Those checks build the provider and run the unit tests and the integration tests against staging.
