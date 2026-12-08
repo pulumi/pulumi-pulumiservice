@@ -31,8 +31,9 @@ import (
 // `go generate` runs two steps in order:
 //  1. curl | jq         — refresh spec.json from the upstream URL
 //  2. scaffold-metadata — merge resources derived from spec.json into
-//     metadata.json. It replaces `operations`, and writes fields such as
-//     idFormat and renames only where they're absent, so hand edits stay.
+//     metadata.json. It replaces `operations`, writes fields such as
+//     idFormat only where they're absent and merges new keys into renames,
+//     so hand edits stay.
 //
 //go:generate sh -c "curl -sf --max-time 60 https://api.pulumi.com/api/openapi/pulumi-spec.json | jq --sort-keys . > spec.json"
 //go:generate go run ../../tools/scaffold-metadata -in spec.json -out metadata.json

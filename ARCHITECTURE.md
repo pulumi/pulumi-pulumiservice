@@ -29,7 +29,7 @@ The [`refresh-api-spec`](./.github/workflows/pulumiservice-refresh-api-spec.yml)
 The scaffolder treats each field in a resource entry in one of three ways:
 
 - **Regenerated on every run.** `operations`, and `attachment` for resources that add and remove members of a list. Hand edits to these are lost.
-- **Seeded, then hand-edited.** The scaffolder writes these only when they're absent, so an edited value stays: `token`, `idFormat`, `outputsExclude`, `deleteBeforeReplace`, `requireImport`, `updateEnvelope`, and the `emitOnCreate` and `unordered` flags under `fields`. For `renames`, it adds newly derived keys and keeps existing ones. When a kept `token` or `idFormat` differs from what it would derive now, it prints an `INFO` line.
+- **Seeded, then hand-edited.** The scaffolder writes these only when they're absent, so an edited value stays: `token`, `idFormat`, `outputsExclude`, `deleteBeforeReplace`, `requireImport`, `updateEnvelope`, and the `emitOnCreate` and `unordered` flags under `fields`. For `renames`, it adds newly derived keys and keeps existing ones. When a kept `token` or `idFormat` differs from what it would derive now, it prints an `INFO` line. To turn off a seeded flag such as `deleteBeforeReplace`, set it to `false`; to clear `outputsExclude`, set it to `[]`. Deleting either brings it back on the next run.
 - **Hand-written only.** `description`, `examples`, `aliases`, `outputs`, and the other `fields` flags, such as `forceNew`, `secret` and `autoName`.
 
 Two settings sit outside the resource entries. The top-level `_excluded` list names tokens the scaffolder must not derive. Module names such as `insights` come from `moduleAliases` in the scaffolder's source.
@@ -58,10 +58,10 @@ Breaking changes ship in minor releases, because a major version would need a ne
 
 ### `api` namespace
 
-The `api` namespace is in preview and not yet recommended for production. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README, which the Pulumi Registry shows, and `examples/api/README.md` tell users this.
+The `api` namespace is in preview and not yet recommended for production. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README in `provider/pkg/provider/README.md`, which the Pulumi Registry shows, and `examples/api/README.md` tell users this.
 
 `api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move. Users who move a resource from `index` to `api` add the alias in their own program. `examples/api/README.md` shows how, and `docs/v0-api-coverage.md` maps each `index` resource to its `api` counterpart.
 
 ### `index` namespace
 
-`index` resources are the supported production interface. They expose types the provider owns, never Cloud SDK types: an input, output or function result is a provider struct, a primitive or a map, and the code converts between it and the SDK type. That way a Cloud SDK update can change the provider's internals but not the schema, so it can't break a user's program.
+`index` resources are the supported production interface. They expose types the provider owns, never Cloud SDK types: an input, output or function result is a provider struct, a primitive or a map, and the code converts between it and the SDK type. That way a Cloud SDK update can't change the schema. It can still change which values the provider accepts, such as RBAC scopes, so check the Cloud SDK group's Renovate PRs for removed values.

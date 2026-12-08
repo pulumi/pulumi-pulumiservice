@@ -16,9 +16,10 @@
 // embedded OpenAPI spec and merges them into metadata.json in place.
 //
 // It replaces each entry's `operations` and `attachment` blocks, writes
-// other derived fields such as idFormat and renames only where they're
-// absent, and leaves hand-written fields alone. ARCHITECTURE.md at the
-// repository root lists which fields fall in each group.
+// other derived fields such as idFormat only where they're absent, merges
+// new keys into renames, and leaves hand-written fields alone.
+// ARCHITECTURE.md at the repository root lists which fields fall in each
+// group.
 //
 // To exclude a derived token, add it to the top-level `_excluded`
 // array in metadata.json.
