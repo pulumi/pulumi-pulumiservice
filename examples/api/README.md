@@ -1,66 +1,8 @@
 # api examples (hand-maintained per language)
 
-> **Preview.** The `pulumiservice:api:*` resource surface is in preview. Resource shape and module layout may still change before GA, so a minor release can require changes to your program; the package-root resources don't change that way.
+> **Preview.** The `api` module (`pulumiservice:api:*`) is in preview. Resource shape and module layout may still change before GA, so a minor release can require changes to your program; resources in the `index` module don't change that way.
 
-## Migrating from v0
-
-The v0 surface lives at `pulumiservice:index:*` (the package root) and remains
-the supported production interface. The api surface at `pulumiservice:api:*`
-exists in the same plugin and runs side-by-side with v0.
-
-Switching an existing managed resource from a v0 token to an api token *without*
-a Pulumi `alias` will register the change as a delete-and-recreate. The api
-metadata does **not** ship implicit v0↔api aliases — module layout and renames
-may still shift before GA, so any aliases need to come from the user program.
-
-To migrate one resource at a time, add the v0 type token as an `alias` on the
-api resource. Look up the v0↔api mapping in
-[`docs/v0-api-coverage.md`](../../docs/v0-api-coverage.md).
-
-```typescript
-import * as pulumiservice from "@pulumi/pulumiservice";
-
-new pulumiservice.api.teams.Team("example", {
-    organizationName: "acme",
-    name: "platform",
-    teamType: "pulumi",
-}, {
-    aliases: [{ type: "pulumiservice:index:Team" }],
-});
-```
-
-```python
-import pulumi_pulumiservice as pulumiservice
-import pulumi
-
-pulumiservice.api.teams.Team("example",
-    organization_name="acme",
-    name="platform",
-    team_type="pulumi",
-    opts=pulumi.ResourceOptions(aliases=[pulumi.Alias(type_="pulumiservice:index:Team")]))
-```
-
-```yaml
-resources:
-  example:
-    type: pulumiservice:api/teams:Team
-    properties:
-      organizationName: acme
-      name: platform
-      teamType: pulumi
-    options:
-      aliases:
-        - type: pulumiservice:index:Team
-```
-
-Run `pulumi preview` against the migrated program. The plan should report a
-**rename** (no destroy/create) per migrated resource. Once the diff is clean,
-`pulumi up` rewrites state in place. The `aliases` entry can stay indefinitely;
-removing it after the migration only matters if you also intend to break the
-ability to roll back to the v0 token.
-
-End-to-end tests of the `pulumiservice:api:*` resource surface. Each example
-ships its own per-language program in:
+End-to-end tests of the `api` module (`pulumiservice:api:*`). Each example ships its own per-language program in:
 
 ```
 examples/api/<name>/

@@ -60,7 +60,7 @@ Breaking changes ship in minor releases, because a major version would need a ne
 
 The `api` module is in preview, the equivalent of beta. It's generated from the Pulumi Cloud API itself, so it tracks what the API offers, and it's ready to use, but without the backward-compatibility guarantees of `index`. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README in `provider/pkg/provider/README.md`, which the Pulumi Registry shows, tells users this.
 
-`api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move. `docs/v0-api-coverage.md` maps each `index` resource to its `api` counterpart.
+`api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move.
 
 ### `index` module
 

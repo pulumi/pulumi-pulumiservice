@@ -1,7 +1,7 @@
 //go:build api
 // +build api
 
-// API-surface integration tests over hand-maintained per-language examples under
+// Integration tests for the api module, over hand-maintained per-language examples under
 // examples/api/<name>/{yaml,typescript,python,go,csharp,java}/.
 //
 // We previously authored each example as a single PCL (`main.pp`) and
@@ -15,7 +15,7 @@
 //
 // TestApi iterates every (example, language) pair. The yaml lane uses the
 // in-process provider directly and runs full up/preview-no-changes/refresh
-// /destroy when the api surface supports it. Other lanes always run
+// /destroy when the api module supports it. Other lanes always run
 // preview-only — that's enough to verify the program compiles, resolves
 // api type tokens against the in-process provider, and constructs valid
 // resource registrations.
@@ -66,7 +66,7 @@ type apiCase struct {
 	// lane only. Other lanes always run preview-only.
 	FullE2E bool
 	// PreviewOnlyAll forces preview-only on every lane (including yaml).
-	// Used when the api surface is partial or blocked at create time.
+	// Used when the api resource is partial or blocked at create time.
 	PreviewOnlyAll bool
 	OneAtATime     bool
 	// SkipReason, when non-empty, skips this example on every lane.
