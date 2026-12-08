@@ -297,7 +297,7 @@ The `pulumiapi` package provides HTTP client wrappers for the Pulumi Cloud REST 
 
 ## Release Process
 
-Pulumi employees release by merging a release PR: it batches the changelog and carries the `auto-release` label and a `Release-Version:` marker. GitHub Actions then tags, publishes, and adds the changelog to the GitHub release. A release with `@release-bot` or a hand-pushed tag skips the batching, so `pulumiservice-release-notes.yml` batches the changelog after the release and opens a PR that applies it to `main`. The steps are in [RELEASING.md](RELEASING.md).
+Pulumi employees release by merging a release PR, which `gh workflow run release-pr -f version=auto` opens: it batches the changelog and carries the `auto-release` label and a `Release-Version:` marker. GitHub Actions then tags, publishes, and adds the changelog to the GitHub release. A release with `/release` on a PR, `@release-bot` or a pushed tag skips the batching, so `pulumiservice-release-notes.yml` batches the changelog after the release and opens a PR that applies it to `main`. The steps are in [RELEASING.md](RELEASING.md). Never merge a release PR or start a release without the user's explicit go-ahead: a release publishes to every package manager and can't be undone.
 
 ## Configuration
 
