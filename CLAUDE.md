@@ -177,7 +177,7 @@ editing it:
 - **`pulumiservice:api:*` resources**: generated at runtime from the Pulumi
   Cloud OpenAPI spec plus `provider/pkg/cloud/metadata.json`.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) explains how each namespace is built and refreshed, which `metadata.json` fields are generated, and why `index` resources never expose Cloud SDK types.
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how each namespace is built and refreshed, which `metadata.json` fields are generated, how to add an `api` resource, and what each namespace guarantees about compatibility.
 
 Package metadata (description, keywords, language settings) is set on the
 `infer.NewProviderBuilder()` call in `MakeProvider`.

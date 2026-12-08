@@ -34,12 +34,34 @@ The scaffolder treats each field in a resource entry in one of three ways:
 
 Two settings sit outside the resource entries. The top-level `_excluded` list names tokens the scaffolder must not derive. Module names such as `insights` come from `moduleAliases` in the scaffolder's source.
 
+`TestScaffoldMetadataIdempotent` fails when `metadata.json` differs from what the scaffolder would write from it and `spec.json`. After editing `metadata.json` by hand, run `go run ../../tools/scaffold-metadata -in spec.json -out metadata.json` in `provider/pkg/cloud`, which updates it without downloading the spec, and commit the result.
+
+### Adding an `api` resource
+
+Most `api` resources appear without anyone writing them: when the spec gains the operations for a resource, the scaffolder derives an entry, and `refresh-api-spec` adds a changelog fragment for it. Before its PR merges, for each new resource:
+
+1. Add a YAML example under `examples/api/<name>/yaml/` and register it in `apiCases` in `examples/examples_api_test.go`. `TestEveryApiResourceHasExample` fails for a resource with no example, unless `resourceExampleWaivers` in `provider/pkg/cloud/example_coverage_test.go` lists it with a reason.
+1. Fix its `metadata.json` entry where the derived values are wrong or missing, such as `idFormat`, `renames`, `outputs` or `description`.
+1. Reword its changelog fragment if `Added the <token> resource.` doesn't say enough.
+
+When the spec supports a resource that the scaffolder doesn't derive, write its entry in `metadata.json` by hand. The scaffolder keeps entries it didn't derive and lists them as orphans in its output. To stop the scaffolder from deriving a resource, add its token to `_excluded`.
+
 ## `index` namespace
 
 `index` resources and functions are Go types in `provider/pkg/resources/` and `provider/pkg/functions/`, served through the `infer` framework of `pulumi-go-provider`. Their schema comes from the Go structs and their `Annotate` methods. They call Pulumi Cloud through the client in `provider/pkg/pulumiapi/`, which uses request and response types from the Cloud SDK (`github.com/pulumi/pulumi-cloud-sdk/go`) where it has them.
 
 Renovate updates the Cloud SDK in its own `Pulumi Cloud SDK` group (see `renovate.json5`). SDK releases come several times a week and can change which RBAC scopes and permissions the provider accepts.
 
-### Compatibility rule
+## Compatibility
 
-`index` resources expose types the provider owns, never Cloud SDK types. An input, output or function result is a provider struct, a primitive or a map, and the code converts between it and the SDK type. That way a Cloud SDK update can change the provider's internals but not the schema, so it can't break a user's program.
+Breaking changes ship in minor releases, because a major version would need a new Go module path. The changelog lists them under Breaking Changes.
+
+### `api` namespace
+
+The `api` namespace is in preview and not yet recommended for production. Until it's generally available, a minor release can change an `api` resource's token, module, inputs or outputs: when the spec changes, when the scaffolder's heuristics change, or when `metadata.json` is edited to rename a property or move a resource. The package README, which the Pulumi Registry shows, and `examples/api/README.md` tell users this.
+
+`api` resources carry no aliases to the `index` resources they overlap with, because their tokens and modules can still move. Users who move a resource from `index` to `api` add the alias in their own program. `examples/api/README.md` shows how, and `docs/v0-api-coverage.md` maps each `index` resource to its `api` counterpart.
+
+### `index` namespace
+
+`index` resources are the supported production interface. They expose types the provider owns, never Cloud SDK types: an input, output or function result is a provider struct, a primitive or a map, and the code converts between it and the SDK type. That way a Cloud SDK update can change the provider's internals but not the schema, so it can't break a user's program.
