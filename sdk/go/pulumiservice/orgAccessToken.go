@@ -74,7 +74,7 @@ import (
 type OrgAccessToken struct {
 	pulumi.CustomResourceState
 
-	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	Admin pulumi.BoolOutput `pulumi:"admin"`
 	// A description of the token.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -88,7 +88,7 @@ type OrgAccessToken struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The organization's name.
 	OrganizationName pulumi.StringOutput `pulumi:"organizationName"`
-	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	RoleId pulumi.StringPtrOutput `pulumi:"roleId"`
 	// The token's value.
 	Value pulumi.StringOutput `pulumi:"value"`
@@ -159,7 +159,7 @@ func OrgAccessTokenExists(ctx *pulumi.Context,
 }
 
 type orgAccessTokenArgs struct {
-	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	Admin *bool `pulumi:"admin"`
 	// A description of the token.
 	Description *string `pulumi:"description"`
@@ -173,13 +173,13 @@ type orgAccessTokenArgs struct {
 	Name *string `pulumi:"name"`
 	// The organization's name.
 	OrganizationName string `pulumi:"organizationName"`
-	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	RoleId *string `pulumi:"roleId"`
 }
 
 // The set of arguments for constructing a OrgAccessToken resource.
 type OrgAccessTokenArgs struct {
-	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+	// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	Admin pulumi.BoolPtrInput
 	// A description of the token.
 	Description pulumi.StringPtrInput
@@ -193,7 +193,7 @@ type OrgAccessTokenArgs struct {
 	Name pulumi.StringPtrInput
 	// The organization's name.
 	OrganizationName pulumi.StringInput
-	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+	// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 	RoleId pulumi.StringPtrInput
 }
 
@@ -284,7 +284,7 @@ func (o OrgAccessTokenOutput) ToOrgAccessTokenOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+// Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 func (o OrgAccessTokenOutput) Admin() pulumi.BoolOutput {
 	return o.ApplyT(func(v *OrgAccessToken) pulumi.BoolOutput { return v.Admin }).(pulumi.BoolOutput)
 }
@@ -313,7 +313,7 @@ func (o OrgAccessTokenOutput) OrganizationName() pulumi.StringOutput {
 	return o.ApplyT(func(v *OrgAccessToken) pulumi.StringOutput { return v.OrganizationName }).(pulumi.StringOutput)
 }
 
-// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+// The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
 func (o OrgAccessTokenOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OrgAccessToken) pulumi.StringPtrOutput { return v.RoleId }).(pulumi.StringPtrOutput)
 }

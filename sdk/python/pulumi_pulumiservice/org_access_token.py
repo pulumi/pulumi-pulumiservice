@@ -29,7 +29,7 @@ class OrgAccessTokenArgs:
         The set of arguments for constructing a OrgAccessToken resource.
 
         :param pulumi.Input[_builtins.str] organization_name: The organization's name.
-        :param pulumi.Input[_builtins.bool] admin: Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+        :param pulumi.Input[_builtins.bool] admin: Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         :param pulumi.Input[_builtins.str] description: A description of the token.
         :param pulumi.Input[_builtins.str] expires: When the token expires, as an RFC 3339 date-time such as `2027-06-30T17:00:00Z`. Omit it for a token that never expires. Pulumi Cloud rejects an expiry that is in the past, more than two years away, or beyond the organization's maximum token lifetime.
         :param pulumi.Input[_builtins.str] name: The name for the token, up to 40 characters. Organization and team tokens share one set of names per organization, and Pulumi Cloud never frees a deleted token's name, so the name must not have been used by any other token in the organization.
@@ -37,7 +37,7 @@ class OrgAccessTokenArgs:
                If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). A replacement gets a new name. Removing `name` from an existing token keeps its current name until the next replacement.
                
                Every input on this resource triggers a replacement, so when `name` is set explicitly, changing any other input fails with `409 Conflict: token name already exists`. Omit `name`, or change it along with the other input.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+        :param pulumi.Input[_builtins.str] role_id: The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         pulumi.set(__self__, "organization_name", organization_name)
         if admin is None:
@@ -69,7 +69,7 @@ class OrgAccessTokenArgs:
     @pulumi.getter
     def admin(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+        Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         return pulumi.get(self, "admin")
 
@@ -121,7 +121,7 @@ class OrgAccessTokenArgs:
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+        The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         return pulumi.get(self, "role_id")
 
@@ -185,7 +185,7 @@ class OrgAccessToken(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] admin: Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+        :param pulumi.Input[_builtins.bool] admin: Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         :param pulumi.Input[_builtins.str] description: A description of the token.
         :param pulumi.Input[_builtins.str] expires: When the token expires, as an RFC 3339 date-time such as `2027-06-30T17:00:00Z`. Omit it for a token that never expires. Pulumi Cloud rejects an expiry that is in the past, more than two years away, or beyond the organization's maximum token lifetime.
         :param pulumi.Input[_builtins.str] name: The name for the token, up to 40 characters. Organization and team tokens share one set of names per organization, and Pulumi Cloud never frees a deleted token's name, so the name must not have been used by any other token in the organization.
@@ -194,7 +194,7 @@ class OrgAccessToken(pulumi.CustomResource):
                
                Every input on this resource triggers a replacement, so when `name` is set explicitly, changing any other input fails with `409 Conflict: token name already exists`. Omit `name`, or change it along with the other input.
         :param pulumi.Input[_builtins.str] organization_name: The organization's name.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+        :param pulumi.Input[_builtins.str] role_id: The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         ...
     @overload
@@ -328,7 +328,7 @@ class OrgAccessToken(pulumi.CustomResource):
     @pulumi.getter
     def admin(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode don't accept `admin: true`: set `roleId` to the organization's Admin role there.
+        Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, which includes every new organization, don't accept `admin: true`: set `roleId` to the organization's Admin role there. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         return pulumi.get(self, "admin")
 
@@ -372,7 +372,7 @@ class OrgAccessToken(pulumi.CustomResource):
     @pulumi.getter(name="roleId")
     def role_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode require a role.
+        The ID of the role to assign to the token. Use `getOrganizationRole` to look up a role's ID by its name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud accepts both, but some of its permission checks still treat such a token as an Admin whatever its role, so the provider rejects the combination. When neither is set, the token has no role: it can work with the organization's stacks, environments and cloud accounts, but it can't administer the organization. Organizations on the restricted permission mode, which includes every new organization, require a role. See https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/ for details.
         """
         return pulumi.get(self, "role_id")
 
