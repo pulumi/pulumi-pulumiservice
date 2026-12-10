@@ -9,7 +9,7 @@ const projectName = `catalog-demo-${nameSuffix}`;
 const envProject = "default";
 const envName = `platform-bootstrap-${nameSuffix}`;
 
-// === Owner team (re-impl of api Team in api namespace) ===
+// === Owner team (re-impl of api Team in the api module) ===
 const ownerTeam = new ps.api.teams.Team("ownerTeam", {
     orgName: organizationName,
     name: `catalog-owner-${nameSuffix}`,

@@ -1,10 +1,6 @@
 # Service Catalog api demo
 
-Provisions a Pulumi Cloud **service catalog** entirely from one Pulumi
-program. v0 pulumiservice has no equivalent — there is no v0 resource
-that models org-wide service catalog entries, owners, items, or
-properties. The closest legacy approach is shelling out to
-`/api/orgs/{org}/services` from a `command:local.Command`.
+Provisions a Pulumi Cloud **service catalog** entirely from one Pulumi program. The `index` module has no resource for org-wide service catalog entries, owners, items or properties, so without the `api` module the closest approach is calling `/api/orgs/{org}/services` from a `command:local.Command`.
 
 ## What gets created
 
@@ -53,10 +49,9 @@ the org or namespace the demo's resource names.
 5. **`pulumi destroy`.** Catalog returns to its prior state. Show the
    Services tab is empty again.
 
-## v0 contrast
+## Without the `api` module
 
-Show this snippet from a v0 program — the only way to seed the catalog
-without api:
+Show this snippet, the only way to seed the catalog without the `api` module:
 
 ```typescript
 new command.local.Command("seedCatalog", {
@@ -67,8 +62,7 @@ new command.local.Command("seedCatalog", {
 });
 ```
 
-No diff, no drift detection, no typed inputs, no preview of the change
-shape. Switching to api turns the catalog into proper Pulumi state.
+No diff, no drift detection, no typed inputs, no preview of the change shape. Switching to the `api` module turns the catalog into proper Pulumi state.
 
 ## Cleanup
 

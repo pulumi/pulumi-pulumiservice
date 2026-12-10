@@ -204,7 +204,7 @@ func (t *authedTransport) Do(_ context.Context, req *http.Request) (*http.Respon
 	req.Host = t.baseURL.Host
 
 	req.Header.Set("Authorization", "token "+t.token)
-	// v0 (legacy) callers leave Accept unset and want the Pulumi-versioned
+	// index module callers leave Accept unset and want the Pulumi-versioned
 	// media type; api (rest.Resource) sets Accept: application/json explicitly
 	// because its OpenAPI-described endpoints return standard JSON.
 	if req.Header.Get("Accept") == "" {
