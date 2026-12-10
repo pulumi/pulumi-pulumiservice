@@ -15,4 +15,5 @@
 // Package rest builds Pulumi resources at runtime from an OpenAPI 3 spec
 // and a metadata document declaring which operationIds form which resources.
 // BuildSchema emits the package schema; Resources emits the CRUD handlers.
+// See ARCHITECTURE.md at the repository root.
 package rest

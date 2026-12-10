@@ -13,11 +13,9 @@
 // limitations under the License.
 
 // Package cloud holds the embedded OpenAPI spec and metadata document used
-// to derive the api resource surface at runtime.
-//
-// The schema served by GetSchema and the api CRUD dispatch both flow from
-// these two files; nothing is generated at build time. Refresh the spec
-// with `go generate ./provider/pkg/cloud/...`.
+// to derive the api module's resources at runtime. See ARCHITECTURE.md at the
+// repository root for how they're built and which metadata fields are
+// generated.
 package cloud
 
 import (
@@ -32,12 +30,10 @@ import (
 //
 // `go generate` runs two steps in order:
 //  1. curl | jq         — refresh spec.json from the upstream URL
-//  2. scaffold-metadata — refresh per-resource operations in metadata.json.
-//     The scaffolder writes only the auto-derived `operations` block on
-//     each entry; idFormat, renames, fields, outputs, and other hand-curated
-//     fields round-trip untouched. New tokens get an empty entry the human
-//     can decorate with overrides; tokens listed under top-level
-//     `_excluded` are skipped.
+//  2. scaffold-metadata — merge resources derived from spec.json into
+//     metadata.json. It replaces `operations`, writes fields such as
+//     idFormat only where they're absent and merges new keys into renames,
+//     so hand edits stay.
 //
 //go:generate sh -c "curl -sf --max-time 60 https://api.pulumi.com/api/openapi/pulumi-spec.json | jq --sort-keys . > spec.json"
 //go:generate go run ../../tools/scaffold-metadata -in spec.json -out metadata.json

@@ -177,6 +177,8 @@ editing it:
 - **`pulumiservice:api:*` resources**: generated at runtime from the Pulumi
   Cloud OpenAPI spec plus `provider/pkg/cloud/metadata.json`.
 
+[ARCHITECTURE.md](ARCHITECTURE.md) explains how each module is built and refreshed, which `metadata.json` fields are generated, how to add an `api` resource, and what each module guarantees about compatibility.
+
 Package metadata (description, keywords, language settings) is set on the
 `infer.NewProviderBuilder()` call in `MakeProvider`.
 
@@ -338,6 +340,10 @@ Without the build tags, golangci-lint may report false positives about unused fu
 - Don't switch `omitempty` to `omitzero` in `pulumiapi` structs.
   It changes the JSON sent to the API, and some endpoints reject a request without an empty nested object, such as `secretRotationRequest` on environment rotation schedules.
   Don't put `omitempty` on struct-valued fields either; `encoding/json` ignores it there.
+
+## Terminology
+
+- The package has two modules, as in the type token `<package>:<module>:<type>`: the `index` module (`pulumiservice:index:*`, the package root) and the `api` module (`pulumiservice:api:*`, including its submodules such as `api/esc`). Call them that in code, comments, docs, changelog entries and PRs. Never call `index` "v0" or "legacy", and don't call either module a "surface" or "namespace".
 
 ## Markdown Style
 
