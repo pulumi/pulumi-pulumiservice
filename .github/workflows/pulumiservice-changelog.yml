@@ -62,6 +62,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The shipped-fragments check needs the tags.
+          fetch-depth: 0
       - uses: miniscruff/changie-action@3223cb29b92a0972dedc864ace3da01e04780ae4 # v3.0.1
         with:
           version: v1.25.1
@@ -93,5 +96,28 @@ jobs:
           if [[ -n "$LEFT" ]]; then
             echo "::error::.changes/unreleased/ still has fragments after batching $VERSION:"
             echo "$LEFT"
+            exit 1
+          fi
+      - name: Check the release doesn't repeat shipped entries
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # A release tagged without a release PR leaves its fragments in
+          # .changes/unreleased/ until pulumiservice-release-notes.yml's batch PR
+          # merges. Batching them again would list them under two versions.
+          PREV=$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude '*-*' "$BASE_SHA" 2>/dev/null || true)
+          if [[ -z "$PREV" ]]; then
+            exit 0
+          fi
+          SHIPPED=""
+          while IFS= read -r f; do
+            if git cat-file -e "$PREV:$f" 2>/dev/null; then
+              SHIPPED+="$f"$'\n'
+            fi
+          done < <(git diff --name-only --diff-filter=D "$BASE_SHA" HEAD -- .changes/unreleased/)
+          if [[ -n "$SHIPPED" ]]; then
+            echo "::error::This release batches fragments that already shipped in $PREV. Wait for the \`Batch the changelog for $PREV\` PR to merge, then rebase and batch again:"
+            printf '%s' "$SHIPPED"
             exit 1
           fi
