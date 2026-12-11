@@ -49,6 +49,78 @@ export const AuthPolicyTokenType = {
 
 export type AuthPolicyTokenType = (typeof AuthPolicyTokenType)[keyof typeof AuthPolicyTokenType];
 
+export const BuiltInAccountPermissionSet = {
+    /**
+     * The built-in Account Admin permission set.
+     */
+    Admin: "insights-account-admin",
+    /**
+     * The built-in Account Read permission set.
+     */
+    Read: "insights-account-read",
+    /**
+     * The built-in Account Write permission set.
+     */
+    Write: "insights-account-write",
+} as const;
+
+export type BuiltInAccountPermissionSet = (typeof BuiltInAccountPermissionSet)[keyof typeof BuiltInAccountPermissionSet];
+
+export const BuiltInEnvironmentPermissionSet = {
+    /**
+     * The built-in Environment Admin permission set.
+     */
+    Admin: "environment-admin",
+    /**
+     * The built-in Environment Open permission set.
+     */
+    Open: "environment-open",
+    /**
+     * The built-in Environment Read permission set.
+     */
+    Read: "environment-read",
+    /**
+     * The built-in Environment Write permission set.
+     */
+    Write: "environment-write",
+} as const;
+
+export type BuiltInEnvironmentPermissionSet = (typeof BuiltInEnvironmentPermissionSet)[keyof typeof BuiltInEnvironmentPermissionSet];
+
+export const BuiltInOrganizationPermissionSet = {
+    /**
+     * The built-in Organization Settings Billing permission set.
+     */
+    Billing: "org-settings-billing",
+    /**
+     * The built-in Organization Settings Read Only permission set.
+     */
+    ReadOnly: "org-settings-read-only",
+    /**
+     * The built-in Organization Settings Standard permission set.
+     */
+    Standard: "org-settings-standard",
+} as const;
+
+export type BuiltInOrganizationPermissionSet = (typeof BuiltInOrganizationPermissionSet)[keyof typeof BuiltInOrganizationPermissionSet];
+
+export const BuiltInStackPermissionSet = {
+    /**
+     * The built-in Stack Admin permission set.
+     */
+    Admin: "stack-admin",
+    /**
+     * The built-in Stack Read permission set.
+     */
+    Read: "stack-read",
+    /**
+     * The built-in Stack Write permission set.
+     */
+    Write: "stack-write",
+} as const;
+
+export type BuiltInStackPermissionSet = (typeof BuiltInStackPermissionSet)[keyof typeof BuiltInStackPermissionSet];
+
 export const CloudProvider = {
     /**
      * Amazon Web Services
