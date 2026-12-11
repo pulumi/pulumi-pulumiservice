@@ -4701,6 +4701,90 @@
         "orgName"
       ]
     },
+    "pulumiservice:api/integrations:GitLabInstance": {
+      "description": "Registers a self-managed GitLab instance with the organization, together with the GitLab OAuth application that organization members use to connect their GitLab accounts on it. The URL and OAuth application ID cannot be changed after registration, and the OAuth application secret is never returned. Returns 400 if the URL or the OAuth application is not valid, 404 if self-managed GitLab instances are not available to the organization, and 409 if the organization already registered the URL.",
+      "properties": {
+        "builtIn": {
+          "type": "boolean",
+          "description": "Whether this is the GitLab instance provided by the Pulumi installation, rather than a self-managed instance registered with the organization."
+        },
+        "callbackUrl": {
+          "type": "string",
+          "description": "The redirect URI to configure on the GitLab OAuth application of a self-managed instance. Empty for the instance provided by the Pulumi installation."
+        },
+        "created": {
+          "type": "string",
+          "description": "When the instance was registered. Absent for the instance provided by the Pulumi installation."
+        },
+        "instanceId": {
+          "type": "string",
+          "description": "The unique identifier of the GitLab instance."
+        },
+        "linkedUsername": {
+          "type": "string",
+          "description": "The username of the GitLab account the current user connected on this instance. Absent if the user has not connected an account, and for the instance provided by the Pulumi installation."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of a self-managed instance. Empty for the instance provided by the Pulumi installation."
+        },
+        "oauthClientId": {
+          "type": "string",
+          "description": "The application ID of the GitLab OAuth application used to connect GitLab accounts on this instance."
+        },
+        "url": {
+          "type": "string",
+          "description": "The web URL of the GitLab instance (e.g. 'https://gitlab.example.com')."
+        }
+      },
+      "type": "object",
+      "required": [
+        "builtIn",
+        "callbackUrl",
+        "instanceId",
+        "name",
+        "oauthClientId",
+        "url"
+      ],
+      "inputProperties": {
+        "instanceId": {
+          "type": "string",
+          "description": "The GitLab instance identifier",
+          "replaceOnChanges": true,
+          "willReplaceOnChanges": true
+        },
+        "name": {
+          "type": "string",
+          "description": "A display name for the instance, unique within the organization. At most 64 characters."
+        },
+        "oauthClientId": {
+          "type": "string",
+          "description": "The application ID of a confidential GitLab OAuth application on the instance with the 'api' and 'read_user' scopes. Cannot be changed after registration."
+        },
+        "oauthClientSecret": {
+          "type": "string",
+          "description": "The secret of the GitLab OAuth application. Stored encrypted and never returned.",
+          "secret": true
+        },
+        "orgName": {
+          "type": "string",
+          "description": "The organization name",
+          "replaceOnChanges": true,
+          "willReplaceOnChanges": true
+        },
+        "url": {
+          "type": "string",
+          "description": "The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use http or https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root."
+        }
+      },
+      "requiredInputs": [
+        "name",
+        "oauthClientId",
+        "oauthClientSecret",
+        "orgName",
+        "url"
+      ]
+    },
     "pulumiservice:api/integrations:GitLabIntegration": {
       "description": "Updates an existing GitLab integration's settings, such as PR comment preferences and AI summary options.",
       "properties": {

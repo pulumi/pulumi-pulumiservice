@@ -55,6 +55,7 @@
         "api/integrations/customVCSRepository.ts",
         "api/integrations/gitHubEnterpriseIntegration.ts",
         "api/integrations/gitHubIntegration.ts",
+        "api/integrations/gitLabInstance.ts",
         "api/integrations/gitLabIntegration.ts",
         "api/integrations/index.ts",
         "api/neo/index.ts",

@@ -155,6 +155,7 @@ _utilities.register(
    "pulumiservice:api/integrations:CustomVCSRepository": "CustomVCSRepository",
    "pulumiservice:api/integrations:GitHubEnterpriseIntegration": "GitHubEnterpriseIntegration",
    "pulumiservice:api/integrations:GitHubIntegration": "GitHubIntegration",
+   "pulumiservice:api/integrations:GitLabInstance": "GitLabInstance",
    "pulumiservice:api/integrations:GitLabIntegration": "GitLabIntegration"
   }
  },
