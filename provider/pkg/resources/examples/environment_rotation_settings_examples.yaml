@@ -1,0 +1,63 @@
+description: |-
+  Rotate an environment's secrets as a service principal
+
+  The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment's rotations select it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the selection.
+resources:
+  environment:
+    type: pulumiservice:Environment
+    properties:
+      organization: my-org
+      project: my-project
+      name: my-environment
+      yaml:
+        fn::stringAsset: |-
+          values:
+            myKey: myValue
+  rotator:
+    type: pulumiservice:ServicePrincipal
+    properties:
+      organizationName: my-org
+      name: secret-rotator
+  rotatorAccess:
+    type: pulumiservice:OrganizationMemberEntityAccess
+    properties:
+      organizationName: my-org
+      username: ${rotator.login}
+      entityType: environment
+      entityName: ${environment.project}/${environment.name}
+      permission: environment-write
+  rotationSettings:
+    type: pulumiservice:EnvironmentRotationSettings
+    properties:
+      organization: ${environment.organization}
+      project: ${environment.project}
+      environment: ${environment.name}
+      servicePrincipal:
+        login: ${rotator.login}
+    options:
+      dependsOn:
+        - ${rotatorAccess}
+  weeklyRotation:
+    type: pulumiservice:EnvironmentRotationSchedule
+    properties:
+      organization: ${environment.organization}
+      project: ${environment.project}
+      environment: ${environment.name}
+      scheduleCron: "0 0 * * 0"
+    options:
+      dependsOn:
+        - ${rotationSettings}
+---
+description: |-
+  Rotate an environment's secrets as a team
+
+  The rotations run as the team's service principal, with the team's roles. Grant the team `environment-write` on the environment first.
+resources:
+  rotationSettings:
+    type: pulumiservice:EnvironmentRotationSettings
+    properties:
+      organization: my-org
+      project: my-project
+      environment: my-environment
+      servicePrincipal:
+        teamName: platform

@@ -374,7 +374,7 @@ When investigating CI test failures:
 **ALWAYS audit existing test coverage before creating new tests or examples:**
 
 1. **Check for composite examples first**: Some examples intentionally test multiple related resources together:
-   - `yaml-schedules` tests DeploymentSchedule, DriftSchedule, TtlSchedule, and EnvironmentRotationSchedule
+   - `yaml-schedules` tests DeploymentSchedule, DriftSchedule, TtlSchedule, EnvironmentRotationSchedule, and EnvironmentRotationSettings
    - `yaml-environments` tests Environment, EnvironmentVersionTag, and TeamEnvironmentPermission
    - `yaml-deployment-settings*` tests different DeploymentSettings configurations
    - Don't create duplicate examples for resources already covered in composite examples

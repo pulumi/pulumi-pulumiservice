@@ -34,6 +34,7 @@ __all__ = [
     'DeploymentSettingsVcs',
     'EligibleApprover',
     'EnvironmentIdentifier',
+    'EnvironmentRotationServicePrincipal',
     'GCPOIDCConfiguration',
     'InsightsAccountState',
     'OperationContextOIDC',
@@ -1270,6 +1271,54 @@ class EnvironmentIdentifier(dict):
         The project name.
         """
         return pulumi.get(self, "project")
+
+
+@pulumi.output_type
+class EnvironmentRotationServicePrincipal(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "teamName":
+            suggest = "team_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EnvironmentRotationServicePrincipal. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EnvironmentRotationServicePrincipal.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EnvironmentRotationServicePrincipal.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 login: Optional[_builtins.str] = None,
+                 team_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str login: The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+        :param _builtins.str team_name: The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        """
+        if login is not None:
+            pulumi.set(__self__, "login", login)
+        if team_name is not None:
+            pulumi.set(__self__, "team_name", team_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def login(self) -> Optional[_builtins.str]:
+        """
+        The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+        """
+        return pulumi.get(self, "login")
+
+    @_builtins.property
+    @pulumi.getter(name="teamName")
+    def team_name(self) -> Optional[_builtins.str]:
+        """
+        The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        """
+        return pulumi.get(self, "team_name")
 
 
 @pulumi.output_type
