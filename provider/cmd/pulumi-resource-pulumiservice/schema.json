@@ -1126,57 +1126,57 @@
       "enum": [
         {
           "name": "InsightsAccountDelete",
-          "description": "Delete Insights account",
+          "description": "Delete Discovery account",
           "value": "insights_account:delete"
         },
         {
           "name": "InsightsAccountRead",
-          "description": "Read Insights account",
+          "description": "Read Discovery account",
           "value": "insights_account:read"
         },
         {
           "name": "InsightsAccountScan",
-          "description": "Scan Insights account",
+          "description": "Scan Discovery account",
           "value": "insights_account:scan"
         },
         {
           "name": "InsightsAccountUpdate",
-          "description": "Update Insights account",
+          "description": "Update Discovery account",
           "value": "insights_account:update"
         },
         {
           "name": "InsightsAccountAccessRead",
-          "description": "Read Insights account access",
+          "description": "Read Discovery account access",
           "value": "insights_account_access:read"
         },
         {
           "name": "InsightsAccountAccessUpdate",
-          "description": "Update Insights account access",
+          "description": "Update Discovery account access",
           "value": "insights_account_access:update"
         },
         {
           "name": "InsightsAccountScanCancel",
-          "description": "Cancel Insights account scan",
+          "description": "Cancel Discovery account scan",
           "value": "insights_account_scan:cancel"
         },
         {
           "name": "InsightsAccountScanPause",
-          "description": "Pause Insights account scan",
+          "description": "Pause Discovery account scan",
           "value": "insights_account_scan:pause"
         },
         {
           "name": "InsightsAccountScanRead",
-          "description": "Read Insights account scan",
+          "description": "Read Discovery account scan",
           "value": "insights_account_scan:read"
         },
         {
           "name": "InsightsAccountScanResume",
-          "description": "Resume Insights account scan",
+          "description": "Resume Discovery account scan",
           "value": "insights_account_scan:resume"
         },
         {
           "name": "InsightsAccountScanUpdate",
-          "description": "Update Insights account scan",
+          "description": "Update Discovery account scan",
           "value": "insights_account_scan:update"
         }
       ]
@@ -1211,7 +1211,7 @@
         },
         {
           "name": "EnvironmentOpen",
-          "description": "Open and decrypt environment",
+          "description": "Open an environment, resolving its values and secrets",
           "value": "environment:open"
         },
         {
@@ -1221,12 +1221,12 @@
         },
         {
           "name": "EnvironmentRotate",
-          "description": "Rotates secrets in an environment",
+          "description": "Rotate secrets in an environment",
           "value": "environment:rotate"
         },
         {
           "name": "EnvironmentRotateHistory",
-          "description": "List secret rotation history of an environment",
+          "description": "List an environment's secret rotation history",
           "value": "environment:rotate_history"
         },
         {
@@ -1246,32 +1246,32 @@
         },
         {
           "name": "EnvironmentScheduleCreate",
-          "description": "Creates a new environment schedule",
+          "description": "Create environment schedule",
           "value": "environment_schedule:create"
         },
         {
           "name": "EnvironmentScheduleDelete",
-          "description": "Deletes an environment schedule",
+          "description": "Delete environment schedule",
           "value": "environment_schedule:delete"
         },
         {
           "name": "EnvironmentSchedulePause",
-          "description": "Pauses an environment schedule",
+          "description": "Pause environment schedule",
           "value": "environment_schedule:pause"
         },
         {
           "name": "EnvironmentScheduleRead",
-          "description": "Reads an environment schedule",
+          "description": "Read environment schedule",
           "value": "environment_schedule:read"
         },
         {
           "name": "EnvironmentScheduleResume",
-          "description": "Resumes an environment schedule",
+          "description": "Resume environment schedule",
           "value": "environment_schedule:resume"
         },
         {
           "name": "EnvironmentScheduleUpdate",
-          "description": "Updates an environment schedule",
+          "description": "Update environment schedule",
           "value": "environment_schedule:update"
         },
         {
@@ -1286,42 +1286,42 @@
         },
         {
           "name": "EnvironmentTagCreate",
-          "description": "Adds a new tag to an environment",
+          "description": "Add a tag to an environment",
           "value": "environment_tag:create"
         },
         {
           "name": "EnvironmentTagDelete",
-          "description": "Removes a tag from an environment",
+          "description": "Remove a tag from an environment",
           "value": "environment_tag:delete"
         },
         {
           "name": "EnvironmentTagRead",
-          "description": "Reads the value of an environments tag",
+          "description": "Read an environment's tags",
           "value": "environment_tag:read"
         },
         {
           "name": "EnvironmentTagUpdate",
-          "description": "Modifies the value of an environments tag",
+          "description": "Change the value of an environment tag",
           "value": "environment_tag:update"
         },
         {
           "name": "EnvironmentVersionCreate",
-          "description": "Creates a new version tag",
+          "description": "Create version tag",
           "value": "environment_version:create"
         },
         {
           "name": "EnvironmentVersionDelete",
-          "description": "Deletes a version tag",
+          "description": "Delete version tag",
           "value": "environment_version:delete"
         },
         {
           "name": "EnvironmentVersionOpen",
-          "description": "Open and decrypt a version tag",
+          "description": "Open a version tag, resolving its values and secrets",
           "value": "environment_version:open"
         },
         {
           "name": "EnvironmentVersionRead",
-          "description": "Reads a version tag",
+          "description": "Read version tag",
           "value": "environment_version:read"
         },
         {
@@ -1331,7 +1331,7 @@
         },
         {
           "name": "EnvironmentVersionUpdate",
-          "description": "Updates a version tag",
+          "description": "Update version tag",
           "value": "environment_version:update"
         },
         {
@@ -1381,17 +1381,17 @@
         },
         {
           "name": "AgentDefinitionsCreate",
-          "description": "Create Custom Agents",
+          "description": "Create custom agents",
           "value": "agent_definitions:create"
         },
         {
           "name": "AgentDefinitionsDelete",
-          "description": "Delete Custom Agents",
+          "description": "Delete custom agents",
           "value": "agent_definitions:delete"
         },
         {
           "name": "AgentDefinitionsUpdate",
-          "description": "Update Custom Agents",
+          "description": "Update custom agents",
           "value": "agent_definitions:update"
         },
         {
@@ -1491,7 +1491,7 @@
         },
         {
           "name": "EnvironmentTagsList",
-          "description": "List the tags across all environments",
+          "description": "List tags across all environments",
           "value": "environment_tags:list"
         },
         {
@@ -1501,17 +1501,17 @@
         },
         {
           "name": "InsightsAccountCreate",
-          "description": "Create Insights account",
+          "description": "Create Discovery account",
           "value": "insights_account:create"
         },
         {
           "name": "IntegrationsRead",
-          "description": "Read integrations",
+          "description": "Read the organization's version control integrations and the repositories and branches they can access",
           "value": "integrations:read"
         },
         {
           "name": "IntegrationsUpdate",
-          "description": "Update integrations",
+          "description": "Install the Pulumi app on a self-hosted version control instance",
           "value": "integrations:update"
         },
         {
@@ -1551,12 +1551,12 @@
         },
         {
           "name": "OrgIntegrationsRead",
-          "description": "Read organization integrations",
+          "description": "Read organization-level integration settings, such as Neo model providers",
           "value": "org_integrations:read"
         },
         {
           "name": "OrgIntegrationsUpdate",
-          "description": "Update organization integrations",
+          "description": "Set up, change, and remove the organization's integrations, such as version control and Neo integrations",
           "value": "org_integrations:update"
         },
         {
@@ -1586,7 +1586,7 @@
         },
         {
           "name": "OrgMemberAccessRead",
-          "description": "Read organization member access",
+          "description": "Read which stacks, environments, and other entities a member can access",
           "value": "org_member_access:read"
         },
         {
@@ -1621,7 +1621,7 @@
         },
         {
           "name": "OrganizationChangeBackend",
-          "description": "Change organization backend",
+          "description": "Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML",
           "value": "organization:change_backend"
         },
         {
@@ -1670,53 +1670,68 @@
           "value": "organization_webhook:update"
         },
         {
+          "name": "PolicyExceptionsCreate",
+          "description": "Create or request policy exceptions",
+          "value": "policy_exceptions:create"
+        },
+        {
+          "name": "PolicyExceptionsDelete",
+          "description": "Remove policy exceptions",
+          "value": "policy_exceptions:delete"
+        },
+        {
+          "name": "PolicyExceptionsRead",
+          "description": "Read policy exceptions",
+          "value": "policy_exceptions:read"
+        },
+        {
           "name": "PolicyGroupsCreate",
-          "description": "Create Insights policy groups",
+          "description": "Create policy groups",
           "value": "policy_groups:create"
         },
         {
           "name": "PolicyGroupsDelete",
-          "description": "Delete Insights policy groups",
+          "description": "Delete policy groups",
           "value": "policy_groups:delete"
         },
         {
           "name": "PolicyGroupsRead",
-          "description": "Read Insights policy groups",
+          "description": "Read policy groups",
           "value": "policy_groups:read"
         },
         {
           "name": "PolicyGroupsUpdate",
-          "description": "Update Insights policy groups",
+          "description": "Update policy groups",
           "value": "policy_groups:update"
         },
         {
           "name": "PolicyPackCreate",
-          "description": "Create Insights policy pack",
+          "description": "Create policy packs",
           "value": "policy_pack:create"
         },
         {
           "name": "PolicyPackDelete",
-          "description": "Delete Insights policy pack",
+          "description": "Delete policy packs",
           "value": "policy_pack:delete"
         },
         {
           "name": "PolicyPackRead",
-          "description": "Read Insights policy pack",
+          "description": "Read policy packs",
           "value": "policy_pack:read"
         },
         {
           "name": "PolicyPackUpdate",
-          "description": "Update Insights policy pack",
+          "description": "Update policy packs",
           "value": "policy_pack:update"
         },
         {
           "name": "PolicyResultsRead",
-          "description": "Read Insights policy results",
+          "description": "Read policy results",
           "value": "policy_results:read"
         },
         {
           "name": "PolicyResultsUpdate",
-          "description": "Update Insights policy results",
+          "description": "Update policy results",
           "value": "policy_results:update"
         },
         {
@@ -1790,6 +1805,11 @@
           "value": "scim:update"
         },
         {
+          "name": "ServicePrincipalCreate",
+          "description": "Create service principal",
+          "value": "service_principal:create"
+        },
+        {
           "name": "StackCreate",
           "description": "Create stack",
           "value": "stack:create"
@@ -1806,7 +1826,7 @@
         },
         {
           "name": "TagsRead",
-          "description": "Read project tags",
+          "description": "List the tags used across the organization's projects and stacks",
           "value": "tags:read"
         },
         {
@@ -1920,6 +1940,46 @@
       "type": "string",
       "enum": [
         {
+          "name": "PipelineApprove",
+          "description": "Continue a manual gate, and approve or reject approvals that name no approvers",
+          "value": "pipeline:approve"
+        },
+        {
+          "name": "PipelineCancel",
+          "description": "Cancel a pipeline run",
+          "value": "pipeline:cancel"
+        },
+        {
+          "name": "PipelineDispatch",
+          "description": "Start a pipeline run",
+          "value": "pipeline:dispatch"
+        },
+        {
+          "name": "PipelineForcePromote",
+          "description": "Deploy a ready release to a pipeline stage without waiting for its gate",
+          "value": "pipeline:force_promote"
+        },
+        {
+          "name": "PipelinePause",
+          "description": "Pause and resume a pipeline stage",
+          "value": "pipeline:pause"
+        },
+        {
+          "name": "PipelineRedeploy",
+          "description": "Deploy the current release of a pipeline stage again",
+          "value": "pipeline:redeploy"
+        },
+        {
+          "name": "PipelineRetry",
+          "description": "Retry a failed pipeline run",
+          "value": "pipeline:retry"
+        },
+        {
+          "name": "PipelineRollback",
+          "description": "Roll a pipeline stage back to an earlier release",
+          "value": "pipeline:rollback"
+        },
+        {
           "name": "StackCancelUpdate",
           "description": "Cancel stack update",
           "value": "stack:cancel_update"
@@ -1951,7 +2011,7 @@
         },
         {
           "name": "StackImport",
-          "description": "Import stack",
+          "description": "Replace a stack's state with an imported deployment",
           "value": "stack:import"
         },
         {
@@ -1971,17 +2031,17 @@
         },
         {
           "name": "StackWrite",
-          "description": "Write stack",
+          "description": "Run updates, refreshes, and destroys on a stack, and change its configuration",
           "value": "stack:write"
         },
         {
           "name": "StackAccessRead",
-          "description": "Read stack teams",
+          "description": "Read which teams can access a stack",
           "value": "stack_access:read"
         },
         {
           "name": "StackAccessUpdate",
-          "description": "Update stack teams",
+          "description": "Change which teams and users can access a stack, and reassign its owner",
           "value": "stack_access:update"
         },
         {

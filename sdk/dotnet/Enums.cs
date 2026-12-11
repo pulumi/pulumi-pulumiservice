@@ -304,47 +304,47 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
-        /// Delete Insights account
+        /// Delete Discovery account
         /// </summary>
         public static RbacAccountScope InsightsAccountDelete { get; } = new RbacAccountScope("insights_account:delete");
         /// <summary>
-        /// Read Insights account
+        /// Read Discovery account
         /// </summary>
         public static RbacAccountScope InsightsAccountRead { get; } = new RbacAccountScope("insights_account:read");
         /// <summary>
-        /// Scan Insights account
+        /// Scan Discovery account
         /// </summary>
         public static RbacAccountScope InsightsAccountScan { get; } = new RbacAccountScope("insights_account:scan");
         /// <summary>
-        /// Update Insights account
+        /// Update Discovery account
         /// </summary>
         public static RbacAccountScope InsightsAccountUpdate { get; } = new RbacAccountScope("insights_account:update");
         /// <summary>
-        /// Read Insights account access
+        /// Read Discovery account access
         /// </summary>
         public static RbacAccountScope InsightsAccountAccessRead { get; } = new RbacAccountScope("insights_account_access:read");
         /// <summary>
-        /// Update Insights account access
+        /// Update Discovery account access
         /// </summary>
         public static RbacAccountScope InsightsAccountAccessUpdate { get; } = new RbacAccountScope("insights_account_access:update");
         /// <summary>
-        /// Cancel Insights account scan
+        /// Cancel Discovery account scan
         /// </summary>
         public static RbacAccountScope InsightsAccountScanCancel { get; } = new RbacAccountScope("insights_account_scan:cancel");
         /// <summary>
-        /// Pause Insights account scan
+        /// Pause Discovery account scan
         /// </summary>
         public static RbacAccountScope InsightsAccountScanPause { get; } = new RbacAccountScope("insights_account_scan:pause");
         /// <summary>
-        /// Read Insights account scan
+        /// Read Discovery account scan
         /// </summary>
         public static RbacAccountScope InsightsAccountScanRead { get; } = new RbacAccountScope("insights_account_scan:read");
         /// <summary>
-        /// Resume Insights account scan
+        /// Resume Discovery account scan
         /// </summary>
         public static RbacAccountScope InsightsAccountScanResume { get; } = new RbacAccountScope("insights_account_scan:resume");
         /// <summary>
-        /// Update Insights account scan
+        /// Update Discovery account scan
         /// </summary>
         public static RbacAccountScope InsightsAccountScanUpdate { get; } = new RbacAccountScope("insights_account_scan:update");
 
@@ -394,7 +394,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacEnvironmentScope EnvironmentDelete { get; } = new RbacEnvironmentScope("environment:delete");
         /// <summary>
-        /// Open and decrypt environment
+        /// Open an environment, resolving its values and secrets
         /// </summary>
         public static RbacEnvironmentScope EnvironmentOpen { get; } = new RbacEnvironmentScope("environment:open");
         /// <summary>
@@ -402,11 +402,11 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacEnvironmentScope EnvironmentRead { get; } = new RbacEnvironmentScope("environment:read");
         /// <summary>
-        /// Rotates secrets in an environment
+        /// Rotate secrets in an environment
         /// </summary>
         public static RbacEnvironmentScope EnvironmentRotate { get; } = new RbacEnvironmentScope("environment:rotate");
         /// <summary>
-        /// List secret rotation history of an environment
+        /// List an environment's secret rotation history
         /// </summary>
         public static RbacEnvironmentScope EnvironmentRotateHistory { get; } = new RbacEnvironmentScope("environment:rotate_history");
         /// <summary>
@@ -422,27 +422,27 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacEnvironmentScope EnvironmentAccessUpdate { get; } = new RbacEnvironmentScope("environment_access:update");
         /// <summary>
-        /// Creates a new environment schedule
+        /// Create environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentScheduleCreate { get; } = new RbacEnvironmentScope("environment_schedule:create");
         /// <summary>
-        /// Deletes an environment schedule
+        /// Delete environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentScheduleDelete { get; } = new RbacEnvironmentScope("environment_schedule:delete");
         /// <summary>
-        /// Pauses an environment schedule
+        /// Pause environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentSchedulePause { get; } = new RbacEnvironmentScope("environment_schedule:pause");
         /// <summary>
-        /// Reads an environment schedule
+        /// Read environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentScheduleRead { get; } = new RbacEnvironmentScope("environment_schedule:read");
         /// <summary>
-        /// Resumes an environment schedule
+        /// Resume environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentScheduleResume { get; } = new RbacEnvironmentScope("environment_schedule:resume");
         /// <summary>
-        /// Updates an environment schedule
+        /// Update environment schedule
         /// </summary>
         public static RbacEnvironmentScope EnvironmentScheduleUpdate { get; } = new RbacEnvironmentScope("environment_schedule:update");
         /// <summary>
@@ -454,35 +454,35 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacEnvironmentScope EnvironmentSettingsUpdate { get; } = new RbacEnvironmentScope("environment_settings:update");
         /// <summary>
-        /// Adds a new tag to an environment
+        /// Add a tag to an environment
         /// </summary>
         public static RbacEnvironmentScope EnvironmentTagCreate { get; } = new RbacEnvironmentScope("environment_tag:create");
         /// <summary>
-        /// Removes a tag from an environment
+        /// Remove a tag from an environment
         /// </summary>
         public static RbacEnvironmentScope EnvironmentTagDelete { get; } = new RbacEnvironmentScope("environment_tag:delete");
         /// <summary>
-        /// Reads the value of an environments tag
+        /// Read an environment's tags
         /// </summary>
         public static RbacEnvironmentScope EnvironmentTagRead { get; } = new RbacEnvironmentScope("environment_tag:read");
         /// <summary>
-        /// Modifies the value of an environments tag
+        /// Change the value of an environment tag
         /// </summary>
         public static RbacEnvironmentScope EnvironmentTagUpdate { get; } = new RbacEnvironmentScope("environment_tag:update");
         /// <summary>
-        /// Creates a new version tag
+        /// Create version tag
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionCreate { get; } = new RbacEnvironmentScope("environment_version:create");
         /// <summary>
-        /// Deletes a version tag
+        /// Delete version tag
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionDelete { get; } = new RbacEnvironmentScope("environment_version:delete");
         /// <summary>
-        /// Open and decrypt a version tag
+        /// Open a version tag, resolving its values and secrets
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionOpen { get; } = new RbacEnvironmentScope("environment_version:open");
         /// <summary>
-        /// Reads a version tag
+        /// Read version tag
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionRead { get; } = new RbacEnvironmentScope("environment_version:read");
         /// <summary>
@@ -490,7 +490,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionRetract { get; } = new RbacEnvironmentScope("environment_version:retract");
         /// <summary>
-        /// Updates a version tag
+        /// Update version tag
         /// </summary>
         public static RbacEnvironmentScope EnvironmentVersionUpdate { get; } = new RbacEnvironmentScope("environment_version:update");
         /// <summary>
@@ -552,15 +552,15 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope AgentAutomationsUpdate { get; } = new RbacOrganizationScope("agent_automations:update");
         /// <summary>
-        /// Create Custom Agents
+        /// Create custom agents
         /// </summary>
         public static RbacOrganizationScope AgentDefinitionsCreate { get; } = new RbacOrganizationScope("agent_definitions:create");
         /// <summary>
-        /// Delete Custom Agents
+        /// Delete custom agents
         /// </summary>
         public static RbacOrganizationScope AgentDefinitionsDelete { get; } = new RbacOrganizationScope("agent_definitions:delete");
         /// <summary>
-        /// Update Custom Agents
+        /// Update custom agents
         /// </summary>
         public static RbacOrganizationScope AgentDefinitionsUpdate { get; } = new RbacOrganizationScope("agent_definitions:update");
         /// <summary>
@@ -640,7 +640,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope EnvironmentRestoreDeleted { get; } = new RbacOrganizationScope("environment:restore_deleted");
         /// <summary>
-        /// List the tags across all environments
+        /// List tags across all environments
         /// </summary>
         public static RbacOrganizationScope EnvironmentTagsList { get; } = new RbacOrganizationScope("environment_tags:list");
         /// <summary>
@@ -648,15 +648,15 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope GithubTeamCreate { get; } = new RbacOrganizationScope("github_team:create");
         /// <summary>
-        /// Create Insights account
+        /// Create Discovery account
         /// </summary>
         public static RbacOrganizationScope InsightsAccountCreate { get; } = new RbacOrganizationScope("insights_account:create");
         /// <summary>
-        /// Read integrations
+        /// Read the organization's version control integrations and the repositories and branches they can access
         /// </summary>
         public static RbacOrganizationScope IntegrationsRead { get; } = new RbacOrganizationScope("integrations:read");
         /// <summary>
-        /// Update integrations
+        /// Install the Pulumi app on a self-hosted version control instance
         /// </summary>
         public static RbacOrganizationScope IntegrationsUpdate { get; } = new RbacOrganizationScope("integrations:update");
         /// <summary>
@@ -688,11 +688,11 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OidcIssuersUpdate { get; } = new RbacOrganizationScope("oidc_issuers:update");
         /// <summary>
-        /// Read organization integrations
+        /// Read organization-level integration settings, such as Neo model providers
         /// </summary>
         public static RbacOrganizationScope OrgIntegrationsRead { get; } = new RbacOrganizationScope("org_integrations:read");
         /// <summary>
-        /// Update organization integrations
+        /// Set up, change, and remove the organization's integrations, such as version control and Neo integrations
         /// </summary>
         public static RbacOrganizationScope OrgIntegrationsUpdate { get; } = new RbacOrganizationScope("org_integrations:update");
         /// <summary>
@@ -716,7 +716,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OrgMemberUpdate { get; } = new RbacOrganizationScope("org_member:update");
         /// <summary>
-        /// Read organization member access
+        /// Read which stacks, environments, and other entities a member can access
         /// </summary>
         public static RbacOrganizationScope OrgMemberAccessRead { get; } = new RbacOrganizationScope("org_member_access:read");
         /// <summary>
@@ -744,7 +744,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OrganizationBilling { get; } = new RbacOrganizationScope("organization:billing");
         /// <summary>
-        /// Change organization backend
+        /// Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
         /// </summary>
         public static RbacOrganizationScope OrganizationChangeBackend { get; } = new RbacOrganizationScope("organization:change_backend");
         /// <summary>
@@ -784,43 +784,55 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope OrganizationWebhookUpdate { get; } = new RbacOrganizationScope("organization_webhook:update");
         /// <summary>
-        /// Create Insights policy groups
+        /// Create or request policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsCreate { get; } = new RbacOrganizationScope("policy_exceptions:create");
+        /// <summary>
+        /// Remove policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsDelete { get; } = new RbacOrganizationScope("policy_exceptions:delete");
+        /// <summary>
+        /// Read policy exceptions
+        /// </summary>
+        public static RbacOrganizationScope PolicyExceptionsRead { get; } = new RbacOrganizationScope("policy_exceptions:read");
+        /// <summary>
+        /// Create policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsCreate { get; } = new RbacOrganizationScope("policy_groups:create");
         /// <summary>
-        /// Delete Insights policy groups
+        /// Delete policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsDelete { get; } = new RbacOrganizationScope("policy_groups:delete");
         /// <summary>
-        /// Read Insights policy groups
+        /// Read policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsRead { get; } = new RbacOrganizationScope("policy_groups:read");
         /// <summary>
-        /// Update Insights policy groups
+        /// Update policy groups
         /// </summary>
         public static RbacOrganizationScope PolicyGroupsUpdate { get; } = new RbacOrganizationScope("policy_groups:update");
         /// <summary>
-        /// Create Insights policy pack
+        /// Create policy packs
         /// </summary>
         public static RbacOrganizationScope PolicyPackCreate { get; } = new RbacOrganizationScope("policy_pack:create");
         /// <summary>
-        /// Delete Insights policy pack
+        /// Delete policy packs
         /// </summary>
         public static RbacOrganizationScope PolicyPackDelete { get; } = new RbacOrganizationScope("policy_pack:delete");
         /// <summary>
-        /// Read Insights policy pack
+        /// Read policy packs
         /// </summary>
         public static RbacOrganizationScope PolicyPackRead { get; } = new RbacOrganizationScope("policy_pack:read");
         /// <summary>
-        /// Update Insights policy pack
+        /// Update policy packs
         /// </summary>
         public static RbacOrganizationScope PolicyPackUpdate { get; } = new RbacOrganizationScope("policy_pack:update");
         /// <summary>
-        /// Read Insights policy results
+        /// Read policy results
         /// </summary>
         public static RbacOrganizationScope PolicyResultsRead { get; } = new RbacOrganizationScope("policy_results:read");
         /// <summary>
-        /// Update Insights policy results
+        /// Update policy results
         /// </summary>
         public static RbacOrganizationScope PolicyResultsUpdate { get; } = new RbacOrganizationScope("policy_results:update");
         /// <summary>
@@ -880,6 +892,10 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope ScimUpdate { get; } = new RbacOrganizationScope("scim:update");
         /// <summary>
+        /// Create service principal
+        /// </summary>
+        public static RbacOrganizationScope ServicePrincipalCreate { get; } = new RbacOrganizationScope("service_principal:create");
+        /// <summary>
         /// Create stack
         /// </summary>
         public static RbacOrganizationScope StackCreate { get; } = new RbacOrganizationScope("stack:create");
@@ -892,7 +908,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacOrganizationScope StackRestoreDeleted { get; } = new RbacOrganizationScope("stack:restore_deleted");
         /// <summary>
-        /// Read project tags
+        /// List the tags used across the organization's projects and stacks
         /// </summary>
         public static RbacOrganizationScope TagsRead { get; } = new RbacOrganizationScope("tags:read");
         /// <summary>
@@ -1028,6 +1044,38 @@ namespace Pulumi.PulumiService
         }
 
         /// <summary>
+        /// Continue a manual gate, and approve or reject approvals that name no approvers
+        /// </summary>
+        public static RbacStackScope PipelineApprove { get; } = new RbacStackScope("pipeline:approve");
+        /// <summary>
+        /// Cancel a pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineCancel { get; } = new RbacStackScope("pipeline:cancel");
+        /// <summary>
+        /// Start a pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineDispatch { get; } = new RbacStackScope("pipeline:dispatch");
+        /// <summary>
+        /// Deploy a ready release to a pipeline stage without waiting for its gate
+        /// </summary>
+        public static RbacStackScope PipelineForcePromote { get; } = new RbacStackScope("pipeline:force_promote");
+        /// <summary>
+        /// Pause and resume a pipeline stage
+        /// </summary>
+        public static RbacStackScope PipelinePause { get; } = new RbacStackScope("pipeline:pause");
+        /// <summary>
+        /// Deploy the current release of a pipeline stage again
+        /// </summary>
+        public static RbacStackScope PipelineRedeploy { get; } = new RbacStackScope("pipeline:redeploy");
+        /// <summary>
+        /// Retry a failed pipeline run
+        /// </summary>
+        public static RbacStackScope PipelineRetry { get; } = new RbacStackScope("pipeline:retry");
+        /// <summary>
+        /// Roll a pipeline stage back to an earlier release
+        /// </summary>
+        public static RbacStackScope PipelineRollback { get; } = new RbacStackScope("pipeline:rollback");
+        /// <summary>
         /// Cancel stack update
         /// </summary>
         public static RbacStackScope StackCancelUpdate { get; } = new RbacStackScope("stack:cancel_update");
@@ -1052,7 +1100,7 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacStackScope StackExport { get; } = new RbacStackScope("stack:export");
         /// <summary>
-        /// Import stack
+        /// Replace a stack's state with an imported deployment
         /// </summary>
         public static RbacStackScope StackImport { get; } = new RbacStackScope("stack:import");
         /// <summary>
@@ -1068,15 +1116,15 @@ namespace Pulumi.PulumiService
         /// </summary>
         public static RbacStackScope StackTransfer { get; } = new RbacStackScope("stack:transfer");
         /// <summary>
-        /// Write stack
+        /// Run updates, refreshes, and destroys on a stack, and change its configuration
         /// </summary>
         public static RbacStackScope StackWrite { get; } = new RbacStackScope("stack:write");
         /// <summary>
-        /// Read stack teams
+        /// Read which teams can access a stack
         /// </summary>
         public static RbacStackScope StackAccessRead { get; } = new RbacStackScope("stack_access:read");
         /// <summary>
-        /// Update stack teams
+        /// Change which teams and users can access a stack, and reassign its owner
         /// </summary>
         public static RbacStackScope StackAccessUpdate { get; } = new RbacStackScope("stack_access:update");
         /// <summary>

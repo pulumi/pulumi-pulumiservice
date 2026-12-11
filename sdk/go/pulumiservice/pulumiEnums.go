@@ -1263,27 +1263,27 @@ func (in *pulumiOperationPtr) ToPulumiOperationPtrOutputWithContext(ctx context.
 type RbacAccountScope string
 
 const (
-	// Delete Insights account
+	// Delete Discovery account
 	RbacAccountScopeInsightsAccountDelete = RbacAccountScope("insights_account:delete")
-	// Read Insights account
+	// Read Discovery account
 	RbacAccountScopeInsightsAccountRead = RbacAccountScope("insights_account:read")
-	// Scan Insights account
+	// Scan Discovery account
 	RbacAccountScopeInsightsAccountScan = RbacAccountScope("insights_account:scan")
-	// Update Insights account
+	// Update Discovery account
 	RbacAccountScopeInsightsAccountUpdate = RbacAccountScope("insights_account:update")
-	// Read Insights account access
+	// Read Discovery account access
 	RbacAccountScopeInsightsAccountAccessRead = RbacAccountScope("insights_account_access:read")
-	// Update Insights account access
+	// Update Discovery account access
 	RbacAccountScopeInsightsAccountAccessUpdate = RbacAccountScope("insights_account_access:update")
-	// Cancel Insights account scan
+	// Cancel Discovery account scan
 	RbacAccountScopeInsightsAccountScanCancel = RbacAccountScope("insights_account_scan:cancel")
-	// Pause Insights account scan
+	// Pause Discovery account scan
 	RbacAccountScopeInsightsAccountScanPause = RbacAccountScope("insights_account_scan:pause")
-	// Read Insights account scan
+	// Read Discovery account scan
 	RbacAccountScopeInsightsAccountScanRead = RbacAccountScope("insights_account_scan:read")
-	// Resume Insights account scan
+	// Resume Discovery account scan
 	RbacAccountScopeInsightsAccountScanResume = RbacAccountScope("insights_account_scan:resume")
-	// Update Insights account scan
+	// Update Discovery account scan
 	RbacAccountScopeInsightsAccountScanUpdate = RbacAccountScope("insights_account_scan:update")
 )
 
@@ -1512,13 +1512,13 @@ const (
 	RbacEnvironmentScopeEnvironmentClone = RbacEnvironmentScope("environment:clone")
 	// Delete environment
 	RbacEnvironmentScopeEnvironmentDelete = RbacEnvironmentScope("environment:delete")
-	// Open and decrypt environment
+	// Open an environment, resolving its values and secrets
 	RbacEnvironmentScopeEnvironmentOpen = RbacEnvironmentScope("environment:open")
 	// Read environment
 	RbacEnvironmentScopeEnvironmentRead = RbacEnvironmentScope("environment:read")
-	// Rotates secrets in an environment
+	// Rotate secrets in an environment
 	RbacEnvironmentScopeEnvironmentRotate = RbacEnvironmentScope("environment:rotate")
-	// List secret rotation history of an environment
+	// List an environment's secret rotation history
 	RbacEnvironmentScopeEnvironmentRotateHistory = RbacEnvironmentScope("environment:rotate_history")
 	// Write environment
 	RbacEnvironmentScopeEnvironmentWrite = RbacEnvironmentScope("environment:write")
@@ -1526,41 +1526,41 @@ const (
 	RbacEnvironmentScopeEnvironmentAccessRead = RbacEnvironmentScope("environment_access:read")
 	// Update environment access
 	RbacEnvironmentScopeEnvironmentAccessUpdate = RbacEnvironmentScope("environment_access:update")
-	// Creates a new environment schedule
+	// Create environment schedule
 	RbacEnvironmentScopeEnvironmentScheduleCreate = RbacEnvironmentScope("environment_schedule:create")
-	// Deletes an environment schedule
+	// Delete environment schedule
 	RbacEnvironmentScopeEnvironmentScheduleDelete = RbacEnvironmentScope("environment_schedule:delete")
-	// Pauses an environment schedule
+	// Pause environment schedule
 	RbacEnvironmentScopeEnvironmentSchedulePause = RbacEnvironmentScope("environment_schedule:pause")
-	// Reads an environment schedule
+	// Read environment schedule
 	RbacEnvironmentScopeEnvironmentScheduleRead = RbacEnvironmentScope("environment_schedule:read")
-	// Resumes an environment schedule
+	// Resume environment schedule
 	RbacEnvironmentScopeEnvironmentScheduleResume = RbacEnvironmentScope("environment_schedule:resume")
-	// Updates an environment schedule
+	// Update environment schedule
 	RbacEnvironmentScopeEnvironmentScheduleUpdate = RbacEnvironmentScope("environment_schedule:update")
 	// Read environment settings
 	RbacEnvironmentScopeEnvironmentSettingsRead = RbacEnvironmentScope("environment_settings:read")
 	// Update environment settings
 	RbacEnvironmentScopeEnvironmentSettingsUpdate = RbacEnvironmentScope("environment_settings:update")
-	// Adds a new tag to an environment
+	// Add a tag to an environment
 	RbacEnvironmentScopeEnvironmentTagCreate = RbacEnvironmentScope("environment_tag:create")
-	// Removes a tag from an environment
+	// Remove a tag from an environment
 	RbacEnvironmentScopeEnvironmentTagDelete = RbacEnvironmentScope("environment_tag:delete")
-	// Reads the value of an environments tag
+	// Read an environment's tags
 	RbacEnvironmentScopeEnvironmentTagRead = RbacEnvironmentScope("environment_tag:read")
-	// Modifies the value of an environments tag
+	// Change the value of an environment tag
 	RbacEnvironmentScopeEnvironmentTagUpdate = RbacEnvironmentScope("environment_tag:update")
-	// Creates a new version tag
+	// Create version tag
 	RbacEnvironmentScopeEnvironmentVersionCreate = RbacEnvironmentScope("environment_version:create")
-	// Deletes a version tag
+	// Delete version tag
 	RbacEnvironmentScopeEnvironmentVersionDelete = RbacEnvironmentScope("environment_version:delete")
-	// Open and decrypt a version tag
+	// Open a version tag, resolving its values and secrets
 	RbacEnvironmentScopeEnvironmentVersionOpen = RbacEnvironmentScope("environment_version:open")
-	// Reads a version tag
+	// Read version tag
 	RbacEnvironmentScopeEnvironmentVersionRead = RbacEnvironmentScope("environment_version:read")
 	// Retracts a specific version of the given environment
 	RbacEnvironmentScopeEnvironmentVersionRetract = RbacEnvironmentScope("environment_version:retract")
-	// Updates a version tag
+	// Update version tag
 	RbacEnvironmentScopeEnvironmentVersionUpdate = RbacEnvironmentScope("environment_version:update")
 	// Create environment webhook
 	RbacEnvironmentScopeEnvironmentWebhookCreate = RbacEnvironmentScope("environment_webhook:create")
@@ -1818,11 +1818,11 @@ const (
 	RbacOrganizationScopeAgentAutomationsRead = RbacOrganizationScope("agent_automations:read")
 	// Update org-owned Neo automations
 	RbacOrganizationScopeAgentAutomationsUpdate = RbacOrganizationScope("agent_automations:update")
-	// Create Custom Agents
+	// Create custom agents
 	RbacOrganizationScopeAgentDefinitionsCreate = RbacOrganizationScope("agent_definitions:create")
-	// Delete Custom Agents
+	// Delete custom agents
 	RbacOrganizationScopeAgentDefinitionsDelete = RbacOrganizationScope("agent_definitions:delete")
-	// Update Custom Agents
+	// Update custom agents
 	RbacOrganizationScopeAgentDefinitionsUpdate = RbacOrganizationScope("agent_definitions:update")
 	// Create agent pool
 	RbacOrganizationScopeAgentPoolCreate = RbacOrganizationScope("agent_pool:create")
@@ -1862,15 +1862,15 @@ const (
 	RbacOrganizationScopeEnvironmentListDeleted = RbacOrganizationScope("environment:list_deleted")
 	// Restore deleted environment
 	RbacOrganizationScopeEnvironmentRestoreDeleted = RbacOrganizationScope("environment:restore_deleted")
-	// List the tags across all environments
+	// List tags across all environments
 	RbacOrganizationScopeEnvironmentTagsList = RbacOrganizationScope("environment_tags:list")
 	// Create GitHub team
 	RbacOrganizationScopeGithubTeamCreate = RbacOrganizationScope("github_team:create")
-	// Create Insights account
+	// Create Discovery account
 	RbacOrganizationScopeInsightsAccountCreate = RbacOrganizationScope("insights_account:create")
-	// Read integrations
+	// Read the organization's version control integrations and the repositories and branches they can access
 	RbacOrganizationScopeIntegrationsRead = RbacOrganizationScope("integrations:read")
-	// Update integrations
+	// Install the Pulumi app on a self-hosted version control instance
 	RbacOrganizationScopeIntegrationsUpdate = RbacOrganizationScope("integrations:update")
 	// Create invites
 	RbacOrganizationScopeInvitesCreate = RbacOrganizationScope("invites:create")
@@ -1886,9 +1886,9 @@ const (
 	RbacOrganizationScopeOidcIssuersRegenerateThumbprints = RbacOrganizationScope("oidc_issuers:regenerate_thumbprints")
 	// Update OIDC issuers
 	RbacOrganizationScopeOidcIssuersUpdate = RbacOrganizationScope("oidc_issuers:update")
-	// Read organization integrations
+	// Read organization-level integration settings, such as Neo model providers
 	RbacOrganizationScopeOrgIntegrationsRead = RbacOrganizationScope("org_integrations:read")
-	// Update organization integrations
+	// Set up, change, and remove the organization's integrations, such as version control and Neo integrations
 	RbacOrganizationScopeOrgIntegrationsUpdate = RbacOrganizationScope("org_integrations:update")
 	// Add organization member
 	RbacOrganizationScopeOrgMemberAdd = RbacOrganizationScope("org_member:add")
@@ -1900,7 +1900,7 @@ const (
 	RbacOrganizationScopeOrgMemberSetAdmin = RbacOrganizationScope("org_member:set_admin")
 	// Update organization member
 	RbacOrganizationScopeOrgMemberUpdate = RbacOrganizationScope("org_member:update")
-	// Read organization member access
+	// Read which stacks, environments, and other entities a member can access
 	RbacOrganizationScopeOrgMemberAccessRead = RbacOrganizationScope("org_member_access:read")
 	// Read organization requests
 	RbacOrganizationScopeOrgRequestsRead = RbacOrganizationScope("org_requests:read")
@@ -1914,7 +1914,7 @@ const (
 	RbacOrganizationScopeOrgTokenRead = RbacOrganizationScope("org_token:read")
 	// Manage organization billing
 	RbacOrganizationScopeOrganizationBilling = RbacOrganizationScope("organization:billing")
-	// Change organization backend
+	// Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
 	RbacOrganizationScopeOrganizationChangeBackend = RbacOrganizationScope("organization:change_backend")
 	// Delete organization
 	RbacOrganizationScopeOrganizationDelete = RbacOrganizationScope("organization:delete")
@@ -1934,25 +1934,31 @@ const (
 	RbacOrganizationScopeOrganizationWebhookRead = RbacOrganizationScope("organization_webhook:read")
 	// Update organization webhook
 	RbacOrganizationScopeOrganizationWebhookUpdate = RbacOrganizationScope("organization_webhook:update")
-	// Create Insights policy groups
+	// Create or request policy exceptions
+	RbacOrganizationScopePolicyExceptionsCreate = RbacOrganizationScope("policy_exceptions:create")
+	// Remove policy exceptions
+	RbacOrganizationScopePolicyExceptionsDelete = RbacOrganizationScope("policy_exceptions:delete")
+	// Read policy exceptions
+	RbacOrganizationScopePolicyExceptionsRead = RbacOrganizationScope("policy_exceptions:read")
+	// Create policy groups
 	RbacOrganizationScopePolicyGroupsCreate = RbacOrganizationScope("policy_groups:create")
-	// Delete Insights policy groups
+	// Delete policy groups
 	RbacOrganizationScopePolicyGroupsDelete = RbacOrganizationScope("policy_groups:delete")
-	// Read Insights policy groups
+	// Read policy groups
 	RbacOrganizationScopePolicyGroupsRead = RbacOrganizationScope("policy_groups:read")
-	// Update Insights policy groups
+	// Update policy groups
 	RbacOrganizationScopePolicyGroupsUpdate = RbacOrganizationScope("policy_groups:update")
-	// Create Insights policy pack
+	// Create policy packs
 	RbacOrganizationScopePolicyPackCreate = RbacOrganizationScope("policy_pack:create")
-	// Delete Insights policy pack
+	// Delete policy packs
 	RbacOrganizationScopePolicyPackDelete = RbacOrganizationScope("policy_pack:delete")
-	// Read Insights policy pack
+	// Read policy packs
 	RbacOrganizationScopePolicyPackRead = RbacOrganizationScope("policy_pack:read")
-	// Update Insights policy pack
+	// Update policy packs
 	RbacOrganizationScopePolicyPackUpdate = RbacOrganizationScope("policy_pack:update")
-	// Read Insights policy results
+	// Read policy results
 	RbacOrganizationScopePolicyResultsRead = RbacOrganizationScope("policy_results:read")
-	// Update Insights policy results
+	// Update policy results
 	RbacOrganizationScopePolicyResultsUpdate = RbacOrganizationScope("policy_results:update")
 	// Decrypt project
 	RbacOrganizationScopeProjectDecrypt = RbacOrganizationScope("project:decrypt")
@@ -1982,13 +1988,15 @@ const (
 	RbacOrganizationScopeScimRead = RbacOrganizationScope("scim:read")
 	// Update SCIM
 	RbacOrganizationScopeScimUpdate = RbacOrganizationScope("scim:update")
+	// Create service principal
+	RbacOrganizationScopeServicePrincipalCreate = RbacOrganizationScope("service_principal:create")
 	// Create stack
 	RbacOrganizationScopeStackCreate = RbacOrganizationScope("stack:create")
 	// List deleted stacks
 	RbacOrganizationScopeStackListDeleted = RbacOrganizationScope("stack:list_deleted")
 	// Restore deleted stack
 	RbacOrganizationScopeStackRestoreDeleted = RbacOrganizationScope("stack:restore_deleted")
-	// Read project tags
+	// List the tags used across the organization's projects and stacks
 	RbacOrganizationScopeTagsRead = RbacOrganizationScope("tags:read")
 	// Create team
 	RbacOrganizationScopeTeamCreate = RbacOrganizationScope("team:create")
@@ -2202,6 +2210,9 @@ func (o RbacOrganizationScopePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	RbacOrganizationScopeOrganizationWebhookDelete
 //	RbacOrganizationScopeOrganizationWebhookRead
 //	RbacOrganizationScopeOrganizationWebhookUpdate
+//	RbacOrganizationScopePolicyExceptionsCreate
+//	RbacOrganizationScopePolicyExceptionsDelete
+//	RbacOrganizationScopePolicyExceptionsRead
 //	RbacOrganizationScopePolicyGroupsCreate
 //	RbacOrganizationScopePolicyGroupsDelete
 //	RbacOrganizationScopePolicyGroupsRead
@@ -2226,6 +2237,7 @@ func (o RbacOrganizationScopePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	RbacOrganizationScopeScimDelete
 //	RbacOrganizationScopeScimRead
 //	RbacOrganizationScopeScimUpdate
+//	RbacOrganizationScopeServicePrincipalCreate
 //	RbacOrganizationScopeStackCreate
 //	RbacOrganizationScopeStackListDeleted
 //	RbacOrganizationScopeStackRestoreDeleted
@@ -2507,6 +2519,22 @@ func (in *rbacPermissionPtr) ToRbacPermissionPtrOutputWithContext(ctx context.Co
 type RbacStackScope string
 
 const (
+	// Continue a manual gate, and approve or reject approvals that name no approvers
+	RbacStackScopePipelineApprove = RbacStackScope("pipeline:approve")
+	// Cancel a pipeline run
+	RbacStackScopePipelineCancel = RbacStackScope("pipeline:cancel")
+	// Start a pipeline run
+	RbacStackScopePipelineDispatch = RbacStackScope("pipeline:dispatch")
+	// Deploy a ready release to a pipeline stage without waiting for its gate
+	RbacStackScopePipelineForcePromote = RbacStackScope("pipeline:force_promote")
+	// Pause and resume a pipeline stage
+	RbacStackScopePipelinePause = RbacStackScope("pipeline:pause")
+	// Deploy the current release of a pipeline stage again
+	RbacStackScopePipelineRedeploy = RbacStackScope("pipeline:redeploy")
+	// Retry a failed pipeline run
+	RbacStackScopePipelineRetry = RbacStackScope("pipeline:retry")
+	// Roll a pipeline stage back to an earlier release
+	RbacStackScopePipelineRollback = RbacStackScope("pipeline:rollback")
 	// Cancel stack update
 	RbacStackScopeStackCancelUpdate = RbacStackScope("stack:cancel_update")
 	// Create stack
@@ -2519,7 +2547,7 @@ const (
 	RbacStackScopeStackEncrypt = RbacStackScope("stack:encrypt")
 	// Export stack
 	RbacStackScopeStackExport = RbacStackScope("stack:export")
-	// Import stack
+	// Replace a stack's state with an imported deployment
 	RbacStackScopeStackImport = RbacStackScope("stack:import")
 	// Read stack
 	RbacStackScopeStackRead = RbacStackScope("stack:read")
@@ -2527,11 +2555,11 @@ const (
 	RbacStackScopeStackRename = RbacStackScope("stack:rename")
 	// Transfer stack
 	RbacStackScopeStackTransfer = RbacStackScope("stack:transfer")
-	// Write stack
+	// Run updates, refreshes, and destroys on a stack, and change its configuration
 	RbacStackScopeStackWrite = RbacStackScope("stack:write")
-	// Read stack teams
+	// Read which teams can access a stack
 	RbacStackScopeStackAccessRead = RbacStackScope("stack_access:read")
-	// Update stack teams
+	// Change which teams and users can access a stack, and reassign its owner
 	RbacStackScopeStackAccessUpdate = RbacStackScope("stack_access:update")
 	// Create deployment
 	RbacStackScopeStackDeploymentCreate = RbacStackScope("stack_deployment:create")
@@ -2689,6 +2717,14 @@ func (o RbacStackScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Contex
 // RbacStackScopeInput is an input type that accepts values of the RbacStackScope enum
 // A concrete instance of `RbacStackScopeInput` can be one of the following:
 //
+//	RbacStackScopePipelineApprove
+//	RbacStackScopePipelineCancel
+//	RbacStackScopePipelineDispatch
+//	RbacStackScopePipelineForcePromote
+//	RbacStackScopePipelinePause
+//	RbacStackScopePipelineRedeploy
+//	RbacStackScopePipelineRetry
+//	RbacStackScopePipelineRollback
 //	RbacStackScopeStackCancelUpdate
 //	RbacStackScopeStackCreate
 //	RbacStackScopeStackDecrypt
@@ -4236,8 +4272,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacOrganizationScopeArrayInput)(nil)).Elem(), RbacOrganizationScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacPermissionInput)(nil)).Elem(), RbacPermission("environment:read"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacPermissionPtrInput)(nil)).Elem(), RbacPermission("environment:read"))
-	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeInput)(nil)).Elem(), RbacStackScope("stack:cancel_update"))
-	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopePtrInput)(nil)).Elem(), RbacStackScope("stack:cancel_update"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeInput)(nil)).Elem(), RbacStackScope("pipeline:approve"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopePtrInput)(nil)).Elem(), RbacStackScope("pipeline:approve"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RbacStackScopeArrayInput)(nil)).Elem(), RbacStackScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScanScheduleInput)(nil)).Elem(), ScanSchedule("none"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ScanSchedulePtrInput)(nil)).Elem(), ScanSchedule("none"))
