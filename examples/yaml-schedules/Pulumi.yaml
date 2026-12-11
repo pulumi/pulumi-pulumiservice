@@ -78,11 +78,14 @@ resources:
     options:
       dependsOn:
         - ${settings}
-  # Schedule that runs environment secret rotation every Sunday midnight
-  environment-rotation-schedule-${rand.result}:
-    type: pulumiservice:EnvironmentRotationSchedule
-    properties:
-      organization: ${environment.organization}
-      project: ${environment.project}
-      environment: ${environment.name}
-      scheduleCron: "0 0 * * 0"
+  # Commented out until https://github.com/pulumi/pulumi-pulumiservice/issues/1567 is fixed: Pulumi Cloud
+  # now requires the environment to select a rotation service principal, which the provider can't set yet.
+  # Restore this resource as part of the fix.
+  # # Schedule that runs environment secret rotation every Sunday midnight
+  # environment-rotation-schedule-${rand.result}:
+  #   type: pulumiservice:EnvironmentRotationSchedule
+  #   properties:
+  #     organization: ${environment.organization}
+  #     project: ${environment.project}
+  #     environment: ${environment.name}
+  #     scheduleCron: "0 0 * * 0"
