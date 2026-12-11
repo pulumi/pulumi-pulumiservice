@@ -35,6 +35,11 @@ export type GitHubIntegration = import("./gitHubIntegration").GitHubIntegration;
 export const GitHubIntegration: typeof import("./gitHubIntegration").GitHubIntegration = null as any;
 utilities.lazyLoad(exports, ["GitHubIntegration"], () => require("./gitHubIntegration"));
 
+export { GitLabInstanceArgs } from "./gitLabInstance";
+export type GitLabInstance = import("./gitLabInstance").GitLabInstance;
+export const GitLabInstance: typeof import("./gitLabInstance").GitLabInstance = null as any;
+utilities.lazyLoad(exports, ["GitLabInstance"], () => require("./gitLabInstance"));
+
 export { GitLabIntegrationArgs } from "./gitLabIntegration";
 export type GitLabIntegration = import("./gitLabIntegration").GitLabIntegration;
 export const GitLabIntegration: typeof import("./gitLabIntegration").GitLabIntegration = null as any;
@@ -57,6 +62,8 @@ const _module = {
                 return new GitHubEnterpriseIntegration(name, <any>undefined, { urn })
             case "pulumiservice:api/integrations:GitHubIntegration":
                 return new GitHubIntegration(name, <any>undefined, { urn })
+            case "pulumiservice:api/integrations:GitLabInstance":
+                return new GitLabInstance(name, <any>undefined, { urn })
             case "pulumiservice:api/integrations:GitLabIntegration":
                 return new GitLabIntegration(name, <any>undefined, { urn })
             default:

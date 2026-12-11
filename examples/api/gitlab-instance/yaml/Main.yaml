@@ -1,0 +1,16 @@
+# GitLabInstance registers a self-managed GitLab instance with an
+# organization, using an OAuth application created on that instance.
+# Connect GitLab groups on the instance in the Pulumi Cloud console, then
+# manage each connection with GitLabIntegration.
+resources:
+  instance:
+    type: pulumiservice:api/integrations:GitLabInstance
+    properties:
+      orgName: ${organizationName}
+      name: api-gitlab-instance-${instanceSuffix}
+      url: ${gitlabUrl}
+      oauthClientId: ${oauthClientId}
+      oauthClientSecret: ${oauthClientSecret}
+outputs:
+  instanceId: ${instance.instanceId}
+  callbackUrl: ${instance.callbackUrl}

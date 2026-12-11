@@ -177,6 +177,34 @@ public class GitLabIntegration extends com.pulumi.resources.CustomResource {
         return this.installed;
     }
     /**
+     * The identifier of the GitLab instance the integration is on.
+     * 
+     */
+    @Export(name="instanceId", refs={String.class}, tree="[0]")
+    private Output<String> instanceId;
+
+    /**
+     * @return The identifier of the GitLab instance the integration is on.
+     * 
+     */
+    public Output<String> instanceId() {
+        return this.instanceId;
+    }
+    /**
+     * The web URL of the GitLab instance the integration is on.
+     * 
+     */
+    @Export(name="instanceUrl", refs={String.class}, tree="[0]")
+    private Output<String> instanceUrl;
+
+    /**
+     * @return The web URL of the GitLab instance the integration is on.
+     * 
+     */
+    public Output<String> instanceUrl() {
+        return this.instanceUrl;
+    }
+    /**
      * Whether the integration is currently valid (tokens, hooks, etc.).
      * 
      */

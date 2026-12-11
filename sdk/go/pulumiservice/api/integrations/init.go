@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GitHubEnterpriseIntegration{}
 	case "pulumiservice:api/integrations:GitHubIntegration":
 		r = &GitHubIntegration{}
+	case "pulumiservice:api/integrations:GitLabInstance":
+		r = &GitLabInstance{}
 	case "pulumiservice:api/integrations:GitLabIntegration":
 		r = &GitLabIntegration{}
 	default:
