@@ -12,12 +12,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+// Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
 type EnvironmentSettings struct {
 	pulumi.CustomResourceState
 
 	// Whether the environment is protected from deletion.
 	DeletionProtected pulumi.BoolOutput `pulumi:"deletionProtected"`
+	// The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+	SecretRotation pulumi.AnyOutput `pulumi:"secretRotation"`
 }
 
 // NewEnvironmentSettings registers a new resource with the given unique name, arguments, and options.
@@ -36,6 +38,13 @@ func NewEnvironmentSettings(ctx *pulumi.Context,
 	if args.ProjectName == nil {
 		return nil, errors.New("invalid value for required argument 'ProjectName'")
 	}
+	if args.SecretRotation != nil {
+		args.SecretRotation = pulumi.ToSecret(args.SecretRotation).(pulumi.Input)
+	}
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"secretRotation",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource EnvironmentSettings
 	err := ctx.RegisterResource("pulumiservice:api/esc:EnvironmentSettings", name, args, &resource, opts...)
@@ -83,6 +92,8 @@ type environmentSettingsArgs struct {
 	OrgName string `pulumi:"orgName"`
 	// The project name
 	ProjectName string `pulumi:"projectName"`
+	// Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+	SecretRotation interface{} `pulumi:"secretRotation"`
 }
 
 // The set of arguments for constructing a EnvironmentSettings resource.
@@ -95,6 +106,8 @@ type EnvironmentSettingsArgs struct {
 	OrgName pulumi.StringInput
 	// The project name
 	ProjectName pulumi.StringInput
+	// Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+	SecretRotation pulumi.Input
 }
 
 func (EnvironmentSettingsArgs) ElementType() reflect.Type {
@@ -187,6 +200,11 @@ func (o EnvironmentSettingsOutput) ToEnvironmentSettingsOutputWithContext(ctx co
 // Whether the environment is protected from deletion.
 func (o EnvironmentSettingsOutput) DeletionProtected() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EnvironmentSettings) pulumi.BoolOutput { return v.DeletionProtected }).(pulumi.BoolOutput)
+}
+
+// The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+func (o EnvironmentSettingsOutput) SecretRotation() pulumi.AnyOutput {
+	return o.ApplyT(func(v *EnvironmentSettings) pulumi.AnyOutput { return v.SecretRotation }).(pulumi.AnyOutput)
 }
 
 type EnvironmentSettingsArrayOutput struct{ *pulumi.OutputState }

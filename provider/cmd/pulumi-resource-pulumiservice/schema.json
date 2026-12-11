@@ -3575,11 +3575,16 @@
       ]
     },
     "pulumiservice:api/esc:EnvironmentSettings": {
-      "description": "Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.",
+      "description": "Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.",
       "properties": {
         "deletionProtected": {
           "type": "boolean",
           "description": "Whether the environment is protected from deletion."
+        },
+        "secretRotation": {
+          "$ref": "pulumi.json#/Any",
+          "description": "The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.",
+          "secret": true
         }
       },
       "type": "object",
@@ -3608,6 +3613,11 @@
           "description": "The project name",
           "replaceOnChanges": true,
           "willReplaceOnChanges": true
+        },
+        "secretRotation": {
+          "$ref": "pulumi.json#/Any",
+          "description": "Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.",
+          "secret": true
         }
       },
       "requiredInputs": [
@@ -4738,6 +4748,14 @@
           "type": "boolean",
           "description": "Whether the integration has been fully installed."
         },
+        "instanceId": {
+          "type": "string",
+          "description": "The identifier of the GitLab instance the integration is on."
+        },
+        "instanceUrl": {
+          "type": "string",
+          "description": "The web URL of the GitLab instance the integration is on."
+        },
         "valid": {
           "type": "boolean",
           "description": "Whether the integration is currently valid (tokens, hooks, etc.)."
@@ -4750,6 +4768,8 @@
         "disablePRComments",
         "gitLabGroupId",
         "installed",
+        "instanceId",
+        "instanceUrl",
         "valid"
       ],
       "inputProperties": {

@@ -294,7 +294,10 @@
               "environment-open",
               "insights-account-read",
               "insights-account-write",
-              "insights-account-admin"
+              "insights-account-admin",
+              "org-settings-billing",
+              "org-settings-standard",
+              "org-settings-read-only"
             ],
             "type": "string",
             "x-order": 3,
@@ -316,7 +319,10 @@
                 "EnvironmentOpen",
                 "InsightsAccountRead",
                 "InsightsAccountWrite",
-                "InsightsAccountAdmin"
+                "InsightsAccountAdmin",
+                "OrgSettingsBilling",
+                "OrgSettingsStandard",
+                "OrgSettingsReadOnly"
               ],
               "enumNoValidation": true,
               "enumTypeName": "DefaultIdentifier"
@@ -4124,6 +4130,11 @@
             "type": "string",
             "x-order": 5
           },
+          "sourceContext": {
+            "$ref": "#/components/schemas/AppDiagnosticSourceContext",
+            "description": "SourceContext describes the program call associated with the diagnostic.",
+            "x-order": 8
+          },
           "streamID": {
             "description": "The stream identifier",
             "format": "int64",
@@ -4141,6 +4152,30 @@
           "message",
           "severity"
         ],
+        "type": "object"
+      },
+      "AppDiagnosticSourceContext": {
+        "description": "DiagnosticSourceContext describes the program call associated with a diagnostic.",
+        "properties": {
+          "rendered": {
+            "description": "Rendered is the human-readable context with Pulumi color markup.",
+            "type": "string",
+            "x-order": 3
+          },
+          "sourcePosition": {
+            "description": "SourcePosition is the source position of the program call.",
+            "type": "string",
+            "x-order": 1
+          },
+          "stackTrace": {
+            "description": "StackTrace is the stack trace of the program call.",
+            "items": {
+              "$ref": "#/components/schemas/AppStackFrameV1"
+            },
+            "type": "array",
+            "x-order": 2
+          }
+        },
         "type": "object"
       },
       "AppEncryptValueRequest": {
@@ -5232,17 +5267,17 @@
           "configSchema": {
             "$ref": "#/components/schemas/AppPolicyConfigSchema",
             "description": "The JSON schema for the Policy's configuration.",
-            "x-order": 6
+            "x-order": 7
           },
           "description": {
             "description": "Description is used to provide more context about the purpose of the policy.",
             "type": "string",
-            "x-order": 3
+            "x-order": 4
           },
           "displayName": {
             "description": "The display name",
             "type": "string",
-            "x-order": 2
+            "x-order": 3
           },
           "enforcementLevel": {
             "description": "The enforcement level",
@@ -5253,7 +5288,7 @@
               "disabled"
             ],
             "type": "string",
-            "x-order": 4,
+            "x-order": 5,
             "x-pulumi-model-property": {
               "enumComments": "EnforcementLevel indicates how a policy should be enforced",
               "enumFieldComments": [
@@ -5269,12 +5304,20 @@
           "framework": {
             "$ref": "#/components/schemas/AppPolicyComplianceFramework",
             "description": "The compliance framework that this policy belongs to.",
-            "x-order": 8
+            "x-order": 9
+          },
+          "id": {
+            "description": "Identifies the same check across a publisher's Policy Packs.",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9-_.]*$",
+            "type": "string",
+            "x-order": 2
           },
           "message": {
             "description": "Message is the message that will be displayed to end users when they violate this policy.",
             "type": "string",
-            "x-order": 5
+            "x-order": 6
           },
           "name": {
             "description": "Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.",
@@ -5284,7 +5327,7 @@
           "remediationSteps": {
             "description": "A description of the steps to take to remediate a policy violation.",
             "type": "string",
-            "x-order": 10
+            "x-order": 11
           },
           "severity": {
             "description": "The severity of the policy.",
@@ -5296,7 +5339,7 @@
               "critical"
             ],
             "type": "string",
-            "x-order": 7,
+            "x-order": 8,
             "x-pulumi-model-property": {
               "enumComments": "Indicates the severity of a policy.",
               "enumFieldNames": [
@@ -5316,12 +5359,12 @@
               "type": "string"
             },
             "type": "array",
-            "x-order": 9
+            "x-order": 10
           },
           "url": {
             "description": "A URL to more information about the policy.",
             "type": "string",
-            "x-order": 11
+            "x-order": 12
           }
         },
         "required": [
@@ -6514,6 +6557,25 @@
         },
         "type": "object"
       },
+      "AppSnapshotManualEditMetadataV1": {
+        "description": "SnapshotManualEditMetadataV1 contains metadata about a manual edit of a snapshot, such as\n`pulumi state delete`, recording the command that made it.",
+        "properties": {
+          "command": {
+            "description": "The CLI command that edited the snapshot, for example `pulumi state delete`.",
+            "type": "string",
+            "x-order": 1
+          },
+          "flags": {
+            "description": "The names of the flags passed to the command, without their values.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-order": 2
+          }
+        },
+        "type": "object"
+      },
       "AppSnapshotMetadataV1": {
         "description": "SnapshotMetadataV1 contains metadata about a deployment snapshot.",
         "properties": {
@@ -6521,6 +6583,11 @@
             "$ref": "#/components/schemas/AppSnapshotIntegrityErrorMetadataV1",
             "description": "Metadata associated with any integrity error affecting the snapshot.",
             "x-order": 1
+          },
+          "manual_edit": {
+            "$ref": "#/components/schemas/AppSnapshotManualEditMetadataV1",
+            "description": "Metadata about the command that last edited the snapshot outside of a deployment, if any.",
+            "x-order": 2
           }
         },
         "type": "object"
@@ -6674,6 +6741,21 @@
       "AppStackFrameV1": {
         "description": "StackFrameV1 captures information about a stack frame.",
         "properties": {
+          "boundary": {
+            "$ref": "#/components/schemas/AppStackTraceBoundaryV1",
+            "description": "Boundary marks the start of a separately captured stack within the combined trace.",
+            "x-order": 4
+          },
+          "module": {
+            "description": "Module identifies a language-level module, such as a Python or Go module or a Node.js package.",
+            "type": "string",
+            "x-order": 2
+          },
+          "origin": {
+            "description": "Origin identifies a frame from Pulumi or the language runtime. An empty value means it is unclassified.",
+            "type": "string",
+            "x-order": 3
+          },
           "sourcePosition": {
             "description": "SourcePosition contains the source position associated with the stack frame.",
             "type": "string",
@@ -6766,6 +6848,35 @@
           "orgName",
           "projectName",
           "stackName"
+        ],
+        "type": "object"
+      },
+      "AppStackTraceBoundaryV1": {
+        "description": "StackTraceBoundaryV1 identifies the operation whose execution produced a captured stack section.",
+        "properties": {
+          "callSite": {
+            "description": "CallSite is the source location in this capture where the request originated.",
+            "type": "string",
+            "x-order": 1
+          },
+          "kind": {
+            "description": "Kind identifies the execution context of the capture.",
+            "type": "string",
+            "x-order": 2
+          },
+          "resourceName": {
+            "description": "ResourceName is the name of that component.",
+            "type": "string",
+            "x-order": 4
+          },
+          "resourceType": {
+            "description": "ResourceType identifies the type of the component whose Construct was executing.",
+            "type": "string",
+            "x-order": 3
+          }
+        },
+        "required": [
+          "kind"
         ],
         "type": "object"
       },
@@ -14262,10 +14373,11 @@
             "x-order": 1
           },
           "kind": {
-            "description": "The kind of the condition: `approval`, `decision`, or `manual`.",
+            "description": "The kind of the condition: `approval`, `decision`, `http`, or `manual`.",
             "enum": [
               "approval",
               "decision",
+              "http",
               "manual"
             ],
             "type": "string",
@@ -14275,6 +14387,7 @@
               "enumFieldComments": [
                 "The condition needs approvals.",
                 "The condition evaluates a deployment decision.",
+                "The condition polls an HTTP endpoint.",
                 "The condition needs a person to continue it."
               ],
               "enumNoValidation": true,
@@ -14346,10 +14459,11 @@
             "x-order": 1
           },
           "kind": {
-            "description": "The kind of the condition: `approval`, `decision`, or `manual`.",
+            "description": "The kind of the condition: `approval`, `decision`, `http`, or `manual`.",
             "enum": [
               "approval",
               "decision",
+              "http",
               "manual"
             ],
             "type": "string",
@@ -14359,6 +14473,7 @@
               "enumFieldComments": [
                 "The condition needs approvals.",
                 "The condition evaluates a deployment decision.",
+                "The condition polls an HTTP endpoint.",
                 "The condition needs a person to continue it."
               ],
               "enumNoValidation": true,
@@ -15557,6 +15672,7 @@
               "bitbucket",
               "azure_devops",
               "entire",
+              "origin",
               "custom",
               "pipeline"
             ],
@@ -15569,6 +15685,7 @@
                 "A Bitbucket repository.",
                 "An Azure DevOps repository.",
                 "An Entire repository.",
+                "A Cursor Origin repository.",
                 "A custom source.",
                 "An upstream pipeline."
               ],
@@ -15578,6 +15695,7 @@
                 "Bitbucket",
                 "AzureDevOps",
                 "Entire",
+                "Origin",
                 "Custom",
                 "Pipeline"
               ],
@@ -15665,6 +15783,7 @@
               "any",
               "approval",
               "decision",
+              "http",
               "manual"
             ],
             "type": "string",
@@ -15676,6 +15795,7 @@
                 "At least one child must be satisfied.",
                 "The node needs approvals.",
                 "The node evaluates a deployment decision.",
+                "The node polls an HTTP endpoint.",
                 "The node needs a person to continue it."
               ],
               "enumNoValidation": true,
@@ -16123,6 +16243,7 @@
               "bitbucket",
               "azure_devops",
               "entire",
+              "origin",
               "custom",
               "pipeline"
             ],
@@ -16136,6 +16257,7 @@
                 "A Bitbucket repository.",
                 "An Azure DevOps repository.",
                 "An Entire repository.",
+                "A Cursor Origin repository.",
                 "A custom source.",
                 "An upstream pipeline."
               ],
@@ -16145,6 +16267,7 @@
                 "Bitbucket",
                 "AzureDevOps",
                 "Entire",
+                "Origin",
                 "Custom",
                 "Pipeline"
               ],
@@ -16531,6 +16654,7 @@
             "enum": [
               "approval",
               "decision",
+              "http",
               "manual",
               "queue",
               "stage",
@@ -16548,6 +16672,7 @@
               "enumFieldComments": [
                 "An approval.",
                 "A decision evaluation.",
+                "An HTTP endpoint to report success.",
                 "A person to continue it.",
                 "A place in the queue.",
                 "An earlier stage.",
@@ -16561,6 +16686,7 @@
               "enumFieldNames": [
                 "Approval",
                 "Decision",
+                "Http",
                 "Manual",
                 "Queue",
                 "Stage",
@@ -18789,6 +18915,17 @@
         ],
         "type": "object"
       },
+      "EnvironmentSecretRotationSettings": {
+        "description": "The settings of an environment's secret rotations.",
+        "properties": {
+          "servicePrincipal": {
+            "$ref": "#/components/schemas/AssignmentPrincipal",
+            "description": "The service principal the environment's secret rotations run as, scheduled or triggered: a user-defined service principal, or a team whose service principal runs with the team's roles. Absent when none is selected: rotations can then neither be triggered nor scheduled, and an existing schedule keeps running as the organization, which a restricted organization refuses. On the Free plan, rotations always run as the organization's one admin.",
+            "x-order": 1
+          }
+        },
+        "type": "object"
+      },
       "EnvironmentSettings": {
         "description": "EnvironmentSettings contains settings that control the behavior of an environment.",
         "properties": {
@@ -18796,6 +18933,11 @@
             "description": "Whether the environment is protected from deletion.",
             "type": "boolean",
             "x-order": 1
+          },
+          "secretRotation": {
+            "$ref": "#/components/schemas/EnvironmentSecretRotationSettings",
+            "description": "The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.",
+            "x-order": 2
           }
         },
         "required": [
@@ -21445,6 +21587,16 @@
             "type": "boolean",
             "x-order": 6
           },
+          "instanceId": {
+            "description": "The identifier of the GitLab instance the integration is on.",
+            "type": "string",
+            "x-order": 14
+          },
+          "instanceUrl": {
+            "description": "The web URL of the GitLab instance the integration is on.",
+            "type": "string",
+            "x-order": 15
+          },
           "valid": {
             "description": "Whether the integration is currently valid (tokens, hooks, etc.).",
             "type": "boolean",
@@ -21458,6 +21610,8 @@
           "gitLabGroupId",
           "id",
           "installed",
+          "instanceId",
+          "instanceUrl",
           "valid"
         ],
         "type": "object"
@@ -21491,6 +21645,11 @@
             "format": "int32",
             "type": "integer",
             "x-order": 1
+          },
+          "instanceId": {
+            "description": "The identifier of the GitLab instance the group is on. Defaults to the GitLab instance provided by the Pulumi installation.",
+            "type": "string",
+            "x-order": 3
           },
           "useUserGitLabAuth": {
             "description": "Whether to use the current user's GitLab OAuth token instead of a group access token for authentication.",
@@ -26556,12 +26715,12 @@
           "accessTokenExpiryPolicyEnabled": {
             "description": "Whether the per-org access token expiry policy (admin-configurable maximum lifetime for personal, organization, and team access tokens) is enabled.",
             "type": "boolean",
-            "x-order": 82
+            "x-order": 85
           },
           "agentIntegrationCatalogEnabled": {
             "description": "Whether the agent integration catalog is enabled.",
             "type": "boolean",
-            "x-order": 56
+            "x-order": 57
           },
           "agentPoolRegistrationEnabled": {
             "description": "Whether agent pool registration is enabled for self-hosted deployments.",
@@ -26571,22 +26730,27 @@
           "agentScheduledTasksEnabled": {
             "description": "Whether agent automations are enabled.",
             "type": "boolean",
-            "x-order": 57
+            "x-order": 59
+          },
+          "agentTaskArchiveEnabled": {
+            "description": "Whether archiving Neo agent tasks is enabled.",
+            "type": "boolean",
+            "x-order": 46
           },
           "agentTriggeredTasksEnabled": {
             "description": "Whether event-triggered Neo tasks are enabled.",
             "type": "boolean",
-            "x-order": 60
+            "x-order": 62
           },
           "agentsAsTeamMembersEnabled": {
             "description": "Whether the Pulumi Agents workspace navigation is enabled.",
             "type": "boolean",
-            "x-order": 92
+            "x-order": 95
           },
           "agentsByomEnabled": {
             "description": "Whether Neo can run on OpenAI-format and customer-owned Amazon Bedrock model providers.",
             "type": "boolean",
-            "x-order": 84
+            "x-order": 87
           },
           "aiAgentsEnabled": {
             "description": "Whether AI agents (Pulumi Copilot) are enabled.",
@@ -26602,7 +26766,7 @@
             "deprecated": true,
             "description": "Deprecated. The legacy per-stack code-access-for-AI-reviews setting has been removed; no longer populated (always false).",
             "type": "boolean",
-            "x-order": 61
+            "x-order": 63
           },
           "aleEnabled": {
             "description": "Whether audit log export (ALE) is enabled.",
@@ -26627,7 +26791,7 @@
           "bitbucketVCSEnabled": {
             "description": "Whether Bitbucket VCS integration is enabled.",
             "type": "boolean",
-            "x-order": 64
+            "x-order": 67
           },
           "bringYourOwnKeyEnabled": {
             "description": "Whether bring-your-own-key encryption is enabled.",
@@ -26637,7 +26801,7 @@
           "cliIntegrationCatalogEnabled": {
             "description": "Whether the CLI integration catalog is enabled.",
             "type": "boolean",
-            "x-order": 67
+            "x-order": 70
           },
           "crossGuardEnabled": {
             "description": "Whether CrossGuard policy enforcement is enabled.",
@@ -26647,27 +26811,27 @@
           "cursorOriginVCSEnabled": {
             "description": "Whether the Cursor Origin VCS integration is available to the organization.",
             "type": "boolean",
-            "x-order": 102
+            "x-order": 105
           },
           "customModelProviderEnabled": {
             "description": "Whether Neo can run on custom model providers.",
             "type": "boolean",
-            "x-order": 85
+            "x-order": 88
           },
           "customPolicyGroupsEnabled": {
             "description": "Whether the organization may create custom (non-default) policy groups. False on SKUs limited to the default policy groups (Essentials) unless an admin set a per-organization override; groups an organization already has stay manageable either way.",
             "type": "boolean",
-            "x-order": 89
+            "x-order": 92
           },
           "customPolicyPacksEnabled": {
             "description": "Whether the organization may publish new custom (org-authored) policy packs. False on SKUs limited to registry policy packs (Essentials) unless the organization holds a per-organization override: one granted when it was grandfathered in with the packs it already had, or one an admin set as a contracted exception. Either carries a cap on the number of packs. New versions of packs the organization already has can be published either way.",
             "type": "boolean",
-            "x-order": 90
+            "x-order": 93
           },
           "customRoleCondition": {
             "description": "Whether custom role conditions are enabled.",
             "type": "boolean",
-            "x-order": 47
+            "x-order": 48
           },
           "customRolesEnabled": {
             "description": "Whether custom RBAC roles are enabled.",
@@ -26682,7 +26846,7 @@
           "customVCSEnabled": {
             "description": "Whether custom VCS integrations are enabled.",
             "type": "boolean",
-            "x-order": 63
+            "x-order": 65
           },
           "dashboardOnboardingUIEnabled": {
             "deprecated": true,
@@ -26693,12 +26857,12 @@
           "deliveryBillingEnabled": {
             "description": "Whether the organization is billed for Delivery, and so sees its Delivery usage on the billing page.",
             "type": "boolean",
-            "x-order": 101
+            "x-order": 104
           },
           "deliveryEnabled": {
             "description": "Whether Delivery is available to the organization.",
             "type": "boolean",
-            "x-order": 100
+            "x-order": 103
           },
           "dependencyCachingEnabled": {
             "description": "Whether dependency caching for deployments is enabled.",
@@ -26713,12 +26877,12 @@
           "deploymentOidcSettingsEnabled": {
             "description": "Whether the Deployments OIDC settings UI is shown.",
             "type": "boolean",
-            "x-order": 79
+            "x-order": 82
           },
           "discoveredStacksEnabled": {
             "description": "Whether discovered stacks are enabled.",
             "type": "boolean",
-            "x-order": 55
+            "x-order": 56
           },
           "driftDetectionEnabled": {
             "description": "Whether drift detection is enabled.",
@@ -26728,22 +26892,22 @@
           "driftRemediationEnabled": {
             "description": "Whether drift remediation (auto-remediate via pulumi up --refresh) is enabled.",
             "type": "boolean",
-            "x-order": 70
+            "x-order": 73
           },
           "enterpriseSelfServeEnabled": {
             "description": "Whether the organization can buy the Enterprise plan self-serve at its monthly price. When false, Enterprise is available self-serve only as a trial and is bought through sales.",
             "type": "boolean",
-            "x-order": 104
+            "x-order": 107
           },
           "entireVCSEnabled": {
             "description": "Whether the Entire VCS integration is available to the organization.",
             "type": "boolean",
-            "x-order": 103
+            "x-order": 106
           },
           "entityUserAssignmentsEnabled": {
             "description": "Whether individual users can be assigned permission sets on stacks, environments and Insights accounts.",
             "type": "boolean",
-            "x-order": 93
+            "x-order": 96
           },
           "environmentRevisionTagsEnabled": {
             "description": "Whether environment revision tags are enabled.",
@@ -26794,23 +26958,23 @@
           "expandedPolicyEnforcementLevelsEnabled": {
             "description": "Whether expanded policy enforcement levels (including the Remediate level) are enabled.",
             "type": "boolean",
-            "x-order": 71
+            "x-order": 74
           },
           "fixDriftWithNeoEnabled": {
             "description": "Whether fixing drift with Neo is enabled.",
             "type": "boolean",
-            "x-order": 66
+            "x-order": 69
           },
           "getStartedOnboardEnabled": {
             "deprecated": true,
             "description": "Deprecated. The getting-started onboarding flow is enabled for everyone; no longer populated (always false).",
             "type": "boolean",
-            "x-order": 53
+            "x-order": 54
           },
           "ghAppDetailedDiffEnabled": {
             "description": "Whether the GitHub App detailed diff view is enabled.",
             "type": "boolean",
-            "x-order": 49
+            "x-order": 50
           },
           "gitHubEnterpriseCloudDataResidencyEnabled": {
             "description": "Whether GitHub Enterprise Cloud with data residency (ghe.com) integration is enabled.",
@@ -26828,6 +26992,11 @@
             "type": "boolean",
             "x-order": 18
           },
+          "gitLabSelfManagedInstancesEnabled": {
+            "description": "Whether the organization can register self-managed GitLab instances.",
+            "type": "boolean",
+            "x-order": 66
+          },
           "hasTerraformModules": {
             "description": "Whether the organization has any Terraform modules in the registry. Data-driven (not plan-gated): drives the Terraform Modules console nav entry so customers can manage existing modules even on plans without publishing.",
             "type": "boolean",
@@ -26841,7 +27010,7 @@
           "insightsAutoPolicyPacksEnabled": {
             "description": "Whether the Insights auto policy packs experience (including the bulk account discover wizard) is enabled.",
             "type": "boolean",
-            "x-order": 65
+            "x-order": 68
           },
           "insightsMonetizationEnabled": {
             "description": "Whether Insights monetization features are enabled.",
@@ -26861,83 +27030,83 @@
           "linkExpressCheckoutEnabled": {
             "description": "Whether one-click Link express checkout is enabled for adding a payment method.",
             "type": "boolean",
-            "x-order": 87
+            "x-order": 90
           },
           "machineTokensEnabled": {
             "description": "Whether machine tokens (organization access tokens) are enabled.",
             "type": "boolean",
-            "x-order": 72
+            "x-order": 75
           },
           "multiChangeRequestsEnabled": {
             "deprecated": true,
             "description": "Deprecated. Always true: an environment holds one open draft per author.",
             "type": "boolean",
-            "x-order": 88
+            "x-order": 91
           },
           "neoAgentTaskRbacEnforcementEnabled": {
             "deprecated": true,
             "description": "Deprecated. Always true.",
             "type": "boolean",
-            "x-order": 86
+            "x-order": 89
           },
           "neoByokEnabled": {
             "description": "Whether Neo BYOK (bring-your-own-key) model provider configuration is enabled.",
             "type": "boolean",
-            "x-order": 83
+            "x-order": 86
           },
           "neoCodeReviewsEnabled": {
             "description": "Whether agentic Neo Code Reviews (a single agentic review per pull request, replacing the legacy per-stack AI preview summaries) are enabled.",
             "type": "boolean",
-            "x-order": 62
+            "x-order": 64
           },
           "neoCustomAgentsEnabled": {
             "description": "Whether Custom Agents are enabled.",
             "type": "boolean",
-            "x-order": 58
+            "x-order": 60
           },
           "neoCustomRolesEnabled": {
             "description": "Whether starting Neo tasks with an assumed RBAC role is enabled.",
             "type": "boolean",
-            "x-order": 52
+            "x-order": 53
           },
           "neoPlanModeEnabled": {
             "deprecated": true,
             "description": "Deprecated. Always true.",
             "type": "boolean",
-            "x-order": 51
+            "x-order": 52
           },
           "neoReadOnlyEnabled": {
             "deprecated": true,
             "description": "Deprecated. Always true.",
             "type": "boolean",
-            "x-order": 54
+            "x-order": 55
           },
           "neoSecurityEnabled": {
             "description": "Whether Neo Security (cloud security posture scanning) is enabled.",
             "type": "boolean",
-            "x-order": 59
+            "x-order": 61
           },
           "neoServerSideApprovalsEnabled": {
             "deprecated": true,
             "description": "Deprecated. Always true.",
             "type": "boolean",
-            "x-order": 50
+            "x-order": 51
           },
           "neoTaskSharingEnabled": {
             "description": "Whether Copilot task sharing is enabled.",
             "type": "boolean",
-            "x-order": 48
+            "x-order": 49
           },
           "neoTokenMeteringEnabled": {
             "deprecated": true,
             "description": "Deprecated. Matches aiAgentsEnabled.",
             "type": "boolean",
-            "x-order": 76
+            "x-order": 79
           },
           "neoUsageLimitsEnabled": {
             "description": "Whether org-configurable Neo usage limits (monthly dollar caps) are enabled.",
             "type": "boolean",
-            "x-order": 80
+            "x-order": 83
           },
           "nlpSearchEnabled": {
             "description": "Whether natural language search is enabled.",
@@ -26947,7 +27116,12 @@
           "notificationCenterEnabled": {
             "description": "Whether the notification center (in-dashboard notification bell and inbox) is enabled.",
             "type": "boolean",
-            "x-order": 78
+            "x-order": 81
+          },
+          "notionAgentIntegrationEnabled": {
+            "description": "Whether the hosted Notion MCP integration is offered in the agent integration catalog.",
+            "type": "boolean",
+            "x-order": 58
           },
           "pangeaAccountsScanPageEnabled": {
             "description": "Whether the Pangea accounts scan page is enabled.",
@@ -26957,12 +27131,12 @@
           "permissionModeEnabled": {
             "description": "Whether admins can switch the organization between the permissive and the restricted permission mode. Always false for an organization created restricted, which can never switch.",
             "type": "boolean",
-            "x-order": 96
+            "x-order": 99
           },
           "policyExceptionsEnabled": {
             "description": "Whether policy exceptions are enabled.",
             "type": "boolean",
-            "x-order": 94
+            "x-order": 97
           },
           "policyIssueManagementEnabled": {
             "description": "Whether policy issue management is enabled.",
@@ -26977,12 +27151,12 @@
           "policyPostureReportEnabled": {
             "description": "Whether the monthly Infrastructure posture report is available to the organization.",
             "type": "boolean",
-            "x-order": 97
+            "x-order": 100
           },
           "preventativePoliciesEnabled": {
             "description": "Whether the organization may add new policy packs to its preventative policy groups. False on SKUs without preventative policies (Essentials) unless an admin set a per-organization override. Packs a group already applies keep enforcing and can be removed either way, and can move to another version or configuration unless an admin disabled preventative policies for the organization.",
             "type": "boolean",
-            "x-order": 91
+            "x-order": 94
           },
           "propertySearchUIEnabled": {
             "deprecated": true,
@@ -27008,7 +27182,7 @@
           "samlSsoEnabled": {
             "description": "Whether SAML SSO configuration is enabled.",
             "type": "boolean",
-            "x-order": 73
+            "x-order": 76
           },
           "scimEnabled": {
             "description": "Whether SCIM provisioning is enabled.",
@@ -27028,53 +27202,53 @@
           "serviceBackedConfigEnabled": {
             "description": "Whether service-backed stack config is enabled.",
             "type": "boolean",
-            "x-order": 68
+            "x-order": 71
           },
           "servicePrincipalTokensEnabled": {
             "description": "Whether access tokens can be created for user-defined service principals.",
             "type": "boolean",
-            "x-order": 99
+            "x-order": 102
           },
           "staticDefaultRolesEnabled": {
             "description": "Whether the organization uses the static default roles: members get their access from a stored default role (Reader, Builder, Maintainer or a custom role) instead of the computed Member role. Derived from the organization's data, not from its plan.",
             "type": "boolean",
-            "x-order": 95
+            "x-order": 98
           },
           "tagBasedDeploymentTriggersEnabled": {
             "description": "Whether tag-based deployment triggers are enabled.",
             "type": "boolean",
-            "x-order": 77
+            "x-order": 80
           },
           "teamMemberRoleManagementEnabled": {
             "description": "Whether team member role management (assigning custom roles per team member) is enabled.",
             "type": "boolean",
-            "x-order": 74
+            "x-order": 77
           },
           "teamsEnabled": {
             "description": "Whether team management (creating and assigning teams) is enabled.",
             "type": "boolean",
-            "x-order": 75
+            "x-order": 78
           },
           "themingEnabled": {
             "description": "Whether UI theming is enabled.",
             "type": "boolean",
-            "x-order": 46
+            "x-order": 47
           },
           "universalSearchEnabled": {
             "description": "Whether universal search is enabled.",
             "type": "boolean",
-            "x-order": 69
+            "x-order": 72
           },
           "unlinkedGitHubAppRecoveryEnabled": {
             "deprecated": true,
             "description": "Deprecated. Unlinked GitHub App installation recovery is now always enabled; no longer populated.",
             "type": "boolean",
-            "x-order": 81
+            "x-order": 84
           },
           "userDefinedServicePrincipalsEnabled": {
             "description": "Whether user-defined service principals can be created and managed.",
             "type": "boolean",
-            "x-order": 98
+            "x-order": 101
           },
           "usersCustomRolesEnabled": {
             "description": "Whether assigning custom RBAC roles to individual users is enabled.",
@@ -27091,6 +27265,7 @@
           "agentIntegrationCatalogEnabled",
           "agentPoolRegistrationEnabled",
           "agentScheduledTasksEnabled",
+          "agentTaskArchiveEnabled",
           "agentTriggeredTasksEnabled",
           "aiAgentsEnabled",
           "aiAgentsReadOnly",
@@ -27125,6 +27300,7 @@
           "ghAppDetailedDiffEnabled",
           "gitHubEnterpriseCloudDataResidencyEnabled",
           "gitHubEnterpriseIntegrationEnabled",
+          "gitLabSelfManagedInstancesEnabled",
           "iacCloudImportEnabled",
           "insightsAutoPolicyPacksEnabled",
           "insightsMonetizationEnabled",
@@ -27136,6 +27312,7 @@
           "neoSecurityEnabled",
           "neoTaskSharingEnabled",
           "nlpSearchEnabled",
+          "notionAgentIntegrationEnabled",
           "pangeaAccountsScanPageEnabled",
           "policyExceptionsEnabled",
           "policyIssueManagementEnabled",
@@ -28303,6 +28480,17 @@
         },
         "type": "object"
       },
+      "PatchEnvironmentSecretRotationSettingsRequest": {
+        "description": "Request body for partially updating the settings of an environment's secret rotations.",
+        "properties": {
+          "servicePrincipal": {
+            "$ref": "#/components/schemas/ServicePrincipalRequest",
+            "description": "The service principal the environment's secret rotations run as: a user-defined service principal by its user ID or login, or a team by its name. Null selects none, which is refused while the environment has a rotation schedule; absent leaves it unchanged. Selecting one requires environment_access:update on the environment and every permission the service principal holds. The service principal must already hold environment:rotate on the environment (the Environment Write permission set includes it) and Environment Open on every environment it imports.",
+            "x-order": 1
+          }
+        },
+        "type": "object"
+      },
       "PatchEnvironmentSettingsRequest": {
         "description": "Request body for partially updating environment settings.",
         "properties": {
@@ -28310,6 +28498,11 @@
             "description": "DeletionProtected indicates whether deletion protection should be enabled for this environment. Null means no change.",
             "type": "boolean",
             "x-order": 1
+          },
+          "secretRotation": {
+            "$ref": "#/components/schemas/PatchEnvironmentSecretRotationSettingsRequest",
+            "description": "Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.",
+            "x-order": 2
           }
         },
         "type": "object"
@@ -33795,7 +33988,7 @@
             "description": "The timestamp when the rotation completed.",
             "format": "date-time",
             "type": "string",
-            "x-order": 7
+            "x-order": 9
           },
           "created": {
             "description": "The timestamp when this rotation event was created.",
@@ -33811,7 +34004,7 @@
           "errorMessage": {
             "description": "An error message if the rotation failed.",
             "type": "string",
-            "x-order": 10
+            "x-order": 12
           },
           "id": {
             "description": "The unique identifier for this rotation event.",
@@ -33830,26 +34023,36 @@
             "type": "integer",
             "x-order": 4
           },
+          "ranAs": {
+            "$ref": "#/components/schemas/AssignmentPrincipal",
+            "description": "The user or team the rotation ran as. Absent when it ran as the organization's robot, which a deleted user's rotations are reassigned to.",
+            "x-order": 7
+          },
           "rotations": {
             "description": "The individual secret rotations within this event.",
             "items": {
               "$ref": "#/components/schemas/SecretRotation"
             },
             "type": "array",
-            "x-order": 11
+            "x-order": 13
           },
           "scheduledActionID": {
             "description": "The ID of the scheduled action that triggered this rotation, if any.",
             "type": "string",
-            "x-order": 9
+            "x-order": 11
           },
           "status": {
             "description": "The current status of the rotation event.",
             "type": "string",
+            "x-order": 10
+          },
+          "triggeredBy": {
+            "$ref": "#/components/schemas/SecretRotationTrigger",
+            "description": "Who triggered a rotation that ran as a service principal. Absent for scheduled rotations, and for rotations that ran as whoever triggered them.",
             "x-order": 8
           },
           "userID": {
-            "description": "The ID of the user who initiated the rotation.",
+            "description": "The ID of the user the rotation ran as: the service principal the environment's settings select, or, for a rotation that ran as before, whoever triggered it (the organization's robot for a scheduled rotation).",
             "type": "string",
             "x-order": 6
           }
@@ -33863,6 +34066,27 @@
           "status",
           "userID"
         ],
+        "type": "object"
+      },
+      "SecretRotationTrigger": {
+        "description": "Who triggered a secret rotation that ran as a service principal: a person, a team through a team token, or an organization token. Exactly one of user, team and organizationToken is set.",
+        "properties": {
+          "organizationToken": {
+            "description": "The name of the organization token that triggered the rotation.",
+            "type": "string",
+            "x-order": 3
+          },
+          "team": {
+            "$ref": "#/components/schemas/AssignmentTeam",
+            "description": "The team whose team token triggered the rotation.",
+            "x-order": 2
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserInfo",
+            "description": "The person who triggered the rotation.",
+            "x-order": 1
+          }
+        },
         "type": "object"
       },
       "SecretValue": {
@@ -34088,6 +34312,22 @@
           "name",
           "type"
         ],
+        "type": "object"
+      },
+      "ServicePrincipalRequest": {
+        "description": "Selects a service principal to run something as: a user-defined service principal by its user ID or login, or a team, whose service principal runs with the team's roles.",
+        "properties": {
+          "teamName": {
+            "description": "The name of a team, to run as the team's service principal with the team's roles. Mutually exclusive with userId.",
+            "type": "string",
+            "x-order": 2
+          },
+          "userId": {
+            "description": "The ID or login of a user-defined service principal. Mutually exclusive with teamName.",
+            "type": "string",
+            "x-order": 1
+          }
+        },
         "type": "object"
       },
       "ServiceProperty": {
@@ -34850,6 +35090,77 @@
             "x-order": 4
           }
         },
+        "type": "object"
+      },
+      "StartOrganizationTrialResponse": {
+        "description": "The trial that was started for an organization.",
+        "properties": {
+          "product": {
+            "description": "The edition the organization is trialing.",
+            "enum": [
+              "team-per-stack",
+              "community",
+              "individual",
+              "team-starter",
+              "team-pro",
+              "enterprise",
+              "team-growth",
+              "enterprise-growth",
+              "business-critical",
+              "free",
+              "essentials",
+              "pro",
+              "business-enterprise"
+            ],
+            "type": "string",
+            "x-order": 1,
+            "x-pulumi-model-property": {
+              "enumComments": "SaasOffer is an enum describing the type of products offered from the Pulumi Service.",
+              "enumFieldComments": [
+                "SaasOfferTeamPerStack Team Edition, billed per-stack.",
+                "SaasOfferCommunity Community Edition.",
+                "SaasOfferIndividual TBD individual edition.",
+                "SaasOfferTeamStarter Team Edition, billed per-member.",
+                "SaasOfferTeamPro Team Edition, billed per-member.",
+                "SaasOfferEnterprise Enterprise Edition, billed per-member.",
+                "SaasOfferTeamGrowth acts like Team Starter, but is billed by consumption.",
+                "SaasOfferEnterpriseGrowth acts like the Pulumi Enterprise edition,\nbut is billed by consumption.",
+                "SaasOfferBusinessCritical is the business critical edition, billed by consumption.",
+                "The Pulumi Free tier for individual organizations with access to core features.",
+                "SaasOfferEssentials is the Pulumi Essentials edition, billed by consumption.",
+                "SaasOfferPro is the Pulumi Pro edition, billed by consumption.",
+                "SaasOfferBusinessEnterprise is the Pulumi Enterprise edition, billed by consumption. Distinct from the legacy per-member 'enterprise' offer."
+              ],
+              "enumFieldNames": [
+                "TeamPerStack",
+                "Community",
+                "Individual",
+                "TeamStarter",
+                "TeamPro",
+                "Enterprise",
+                "TeamGrowth",
+                "EnterpriseGrowth",
+                "BusinessCritical",
+                "Free",
+                "Essentials",
+                "Pro",
+                "BusinessEnterprise"
+              ],
+              "enumNoValidation": true,
+              "enumTypeName": "SaasOffer"
+            }
+          },
+          "trialEnd": {
+            "description": "The time the trial ends.",
+            "format": "date-time",
+            "type": "string",
+            "x-order": 2
+          }
+        },
+        "required": [
+          "product",
+          "trialEnd"
+        ],
         "type": "object"
       },
       "StartPackagePublishRequest": {
@@ -36084,7 +36395,7 @@
         "type": "object"
       },
       "TokenInfo": {
-        "description": "TokenInfo contains metadata about an access token.",
+        "description": "TokenInfo describes the machine access token (an organization, team or service principal token) a request was made with. Its organization, team and service principal values are display names, meant for showing to people; they are not identifiers, so do not use them in API paths or stack references.",
         "properties": {
           "name": {
             "description": "The name of the access token.",
@@ -36092,12 +36403,17 @@
             "x-order": 1
           },
           "organization": {
-            "description": "The organization the token is scoped to, if any.",
+            "description": "The display name of the organization the token belongs to, meant for showing to people and not an identifier to use in API paths or stack references. Set for organization, team and service principal tokens.",
             "type": "string",
             "x-order": 2
           },
+          "servicePrincipal": {
+            "description": "The display name of the service principal the token belongs to, meant for showing to people and not an identifier to use in API paths. Set only for service principal tokens; null otherwise.",
+            "type": "string",
+            "x-order": 4
+          },
           "team": {
-            "description": "The team the token is scoped to, if any.",
+            "description": "The display name of the team the token belongs to, meant for showing to people and not an identifier to use in API paths. Set only for team tokens; null otherwise.",
             "type": "string",
             "x-order": 3
           }
@@ -36105,6 +36421,7 @@
         "required": [
           "name",
           "organization",
+          "servicePrincipal",
           "team"
         ],
         "type": "object"
@@ -37990,7 +38307,7 @@
           },
           "tokenInfo": {
             "$ref": "#/components/schemas/TokenInfo",
-            "description": "TokenInfo is contains metadata, set only for machine tokens & to be used only in the CLI",
+            "description": "Describes the organization, team or service principal token the request was made with, in display names. Absent for personal access tokens and console sessions.",
             "x-order": 11
           }
         },
@@ -38215,7 +38532,7 @@
             "x-order": 5
           },
           "host": {
-            "description": "The hostname for self-hosted providers such as GitHub Enterprise. Empty for cloud-hosted providers.",
+            "description": "The hostname for self-hosted providers such as GitHub Enterprise, and the host of a registered GitLab instance. Empty for cloud-hosted providers and the built-in GitLab instance.",
             "type": "string",
             "x-order": 6
           },
@@ -42327,6 +42644,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "The GitLab instance identifier. Defaults to the GitLab instance provided by the Pulumi installation.",
+            "in": "query",
+            "name": "instanceId",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -43527,6 +43852,16 @@
       "get": {
         "description": "Streams the Linux/AMD64 Pulumi Deployments executor binary to the requester. The executor is the component that runs inside a deployment container and executes the Pulumi operations. Intended for Pulumi-managed deployment runners; requires valid credentials.",
         "operationId": "GetPulumiDeployExecutor",
+        "parameters": [
+          {
+            "description": "Where to download the binary from: s3 redirects to a short-lived download URL when one is available; otherwise the binary is streamed",
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -43537,6 +43872,9 @@
               }
             },
             "description": "OK"
+          },
+          "307": {
+            "description": "Redirect to a short-lived download URL for the binary"
           }
         },
         "summary": "GetPulumiDeployExecutor",
@@ -46637,7 +46975,7 @@
     },
     "/api/esc/environments/{orgName}/{projectName}/{envName}/rotate": {
       "post": {
-        "description": "Triggers secret rotation for a Pulumi ESC environment. This evaluates all fn::rotate declarations in the environment definition and rotates the corresponding secrets in their external systems (e.g., rotating database passwords, API keys, or cloud credentials). Requires the secret rotation feature to be enabled for the organization. Returns 409 if the environment has been modified since it was last read.",
+        "description": "Triggers secret rotation for a Pulumi ESC environment. This evaluates all fn::rotate declarations in the environment definition and rotates the corresponding secrets in their external systems (e.g., rotating database passwords, API keys, or cloud credentials). Requires the secret rotation feature to be enabled for the organization. In organizations whose rotations run as service principals, the rotation runs as the service principal the environment's settings select and the caller only triggers it; without one, it returns 400. Returns 409 if the environment has been modified since it was last read.",
         "operationId": "RotateEnvironment",
         "parameters": [
           {
@@ -47310,7 +47648,7 @@
         ]
       },
       "patch": {
-        "description": "Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.",
+        "description": "Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.",
         "operationId": "PatchEnvironmentSettings",
         "parameters": [
           {
@@ -50219,6 +50557,51 @@
         "tags": [
           "Organizations"
         ]
+      }
+    },
+    "/api/orgs/{orgName}/billing/subscription/trial": {
+      "post": {
+        "description": "Starts a free trial of the Business Enterprise edition for an organization on the Free plan and returns the edition being trialed and when the trial ends. No payment method is required, and the trial ends on its own at the end of the trial period.",
+        "operationId": "StartOrganizationTrial",
+        "parameters": [
+          {
+            "description": "The organization name",
+            "in": "path",
+            "name": "orgName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartOrganizationTrialResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Trials are not available to the organization."
+          },
+          "402": {
+            "description": "The organization has unpaid invoices."
+          },
+          "409": {
+            "description": "The organization is already on a trial, is not on the Free plan, is locked, or is on a retrial."
+          }
+        },
+        "summary": "StartOrganizationTrial",
+        "tags": [
+          "Organizations"
+        ],
+        "x-pulumi-route-property": {
+          "Visibility": "Preview"
+        }
       }
     },
     "/api/orgs/{orgName}/bulk-transfer/stacks": {
@@ -59304,6 +59687,14 @@
             }
           },
           {
+            "description": "Whether to list archived tasks instead of active tasks.",
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Token for retrieving the next page of results",
             "in": "query",
             "name": "continuationToken",
@@ -59415,6 +59806,14 @@
             "name": "agentDefinitionId",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "When true, returns only archived tasks, including the tasks created for agent gate runs. When false or omitted, returns only active tasks.",
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -59814,6 +60213,61 @@
           }
         },
         "summary": "RespondToTask",
+        "tags": [
+          "AI Agents",
+          "Neo"
+        ],
+        "x-pulumi-route-property": {
+          "Visibility": "Preview"
+        }
+      }
+    },
+    "/api/preview/agents/{orgName}/tasks/{taskID}/archive": {
+      "post": {
+        "description": "Archives an idle agent task so it no longer appears with active tasks. Task owners, callers with task-management permission, and users authorized to operate the Custom Agent that owns the task can archive it. Running and read-only tasks cannot be archived.",
+        "operationId": "ArchiveTask",
+        "parameters": [
+          {
+            "description": "The organization name",
+            "in": "path",
+            "name": "orgName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The agent task identifier",
+            "in": "path",
+            "name": "taskID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTask"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "task is not idle or is read-only"
+          },
+          "403": {
+            "description": "caller is not the task owner and lacks task-management permission"
+          },
+          "404": {
+            "description": "task not found or inaccessible"
+          }
+        },
+        "summary": "ArchiveTask",
         "tags": [
           "AI Agents",
           "Neo"
@@ -80688,6 +81142,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to list archived tasks instead of active tasks.",
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "type": "boolean"
             }
           },
           {

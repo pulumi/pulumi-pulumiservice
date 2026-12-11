@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 /**
- * Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+ * Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
  */
 export class EnvironmentSettings extends pulumi.CustomResource {
     /**
@@ -48,6 +48,10 @@ export class EnvironmentSettings extends pulumi.CustomResource {
      * Whether the environment is protected from deletion.
      */
     declare public readonly deletionProtected: pulumi.Output<boolean>;
+    /**
+     * The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+     */
+    declare public readonly secretRotation: pulumi.Output<any | undefined>;
 
     /**
      * Create a EnvironmentSettings resource with the given unique name, arguments, and options.
@@ -73,10 +77,14 @@ export class EnvironmentSettings extends pulumi.CustomResource {
             resourceInputs["envName"] = args?.envName;
             resourceInputs["orgName"] = args?.orgName;
             resourceInputs["projectName"] = args?.projectName;
+            resourceInputs["secretRotation"] = args?.secretRotation ? pulumi.secret(args.secretRotation) : undefined;
         } else {
             resourceInputs["deletionProtected"] = undefined /*out*/;
+            resourceInputs["secretRotation"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["secretRotation"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(EnvironmentSettings.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -101,4 +109,8 @@ export interface EnvironmentSettingsArgs {
      * The project name
      */
     projectName: pulumi.Input<string>;
+    /**
+     * Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+     */
+    secretRotation?: any | undefined;
 }

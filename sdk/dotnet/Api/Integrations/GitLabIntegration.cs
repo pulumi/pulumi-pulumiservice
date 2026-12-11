@@ -82,6 +82,18 @@ namespace Pulumi.PulumiService.Api.Integrations
         public Output<bool> Installed { get; private set; } = null!;
 
         /// <summary>
+        /// The identifier of the GitLab instance the integration is on.
+        /// </summary>
+        [Output("instanceId")]
+        public Output<string> InstanceId { get; private set; } = null!;
+
+        /// <summary>
+        /// The web URL of the GitLab instance the integration is on.
+        /// </summary>
+        [Output("instanceUrl")]
+        public Output<string> InstanceUrl { get; private set; } = null!;
+
+        /// <summary>
         /// Whether the integration is currently valid (tokens, hooks, etc.).
         /// </summary>
         [Output("valid")]

@@ -10,10 +10,13 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.pulumiservice.Utilities;
 import com.pulumi.pulumiservice.api_esc.EnvironmentSettingsArgs;
 import java.lang.Boolean;
+import java.lang.Object;
+import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+ * Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment&#39;s secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
  * 
  */
 @ResourceType(type="pulumiservice:api/esc:EnvironmentSettings")
@@ -31,6 +34,20 @@ public class EnvironmentSettings extends com.pulumi.resources.CustomResource {
      */
     public Output<Boolean> deletionProtected() {
         return this.deletionProtected;
+    }
+    /**
+     * The settings of the environment&#39;s secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+     * 
+     */
+    @Export(name="secretRotation", refs={Object.class}, tree="[0]")
+    private Output</* @Nullable */ Object> secretRotation;
+
+    /**
+     * @return The settings of the environment&#39;s secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+     * 
+     */
+    public Output<Optional<Object>> secretRotation() {
+        return Codegen.optional(this.secretRotation);
     }
 
     /**
@@ -72,6 +89,9 @@ public class EnvironmentSettings extends com.pulumi.resources.CustomResource {
     private static com.pulumi.resources.CustomResourceOptions makeResourceOptions(@Nullable com.pulumi.resources.CustomResourceOptions options, @Nullable Output<java.lang.String> id) {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
+            .additionalSecretOutputs(List.of(
+                "secretRotation"
+            ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);
     }

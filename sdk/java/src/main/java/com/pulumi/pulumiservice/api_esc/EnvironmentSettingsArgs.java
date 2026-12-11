@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
+import java.lang.Object;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -77,6 +78,21 @@ public final class EnvironmentSettingsArgs extends com.pulumi.resources.Resource
         return this.projectName;
     }
 
+    /**
+     * Changes to the settings of the environment&#39;s secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+     * 
+     */
+    @Import(name="secretRotation")
+    private @Nullable Output<Object> secretRotation;
+
+    /**
+     * @return Changes to the settings of the environment&#39;s secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+     * 
+     */
+    public Optional<Output<Object>> secretRotation() {
+        return Optional.ofNullable(this.secretRotation);
+    }
+
     private EnvironmentSettingsArgs() {}
 
     private EnvironmentSettingsArgs(EnvironmentSettingsArgs $) {
@@ -84,6 +100,7 @@ public final class EnvironmentSettingsArgs extends com.pulumi.resources.Resource
         this.envName = $.envName;
         this.orgName = $.orgName;
         this.projectName = $.projectName;
+        this.secretRotation = $.secretRotation;
     }
 
     public static Builder builder() {
@@ -186,6 +203,27 @@ public final class EnvironmentSettingsArgs extends com.pulumi.resources.Resource
          */
         public Builder projectName(String projectName) {
             return projectName(Output.of(projectName));
+        }
+
+        /**
+         * @param secretRotation Changes to the settings of the environment&#39;s secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretRotation(@Nullable Output<Object> secretRotation) {
+            $.secretRotation = secretRotation;
+            return this;
+        }
+
+        /**
+         * @param secretRotation Changes to the settings of the environment&#39;s secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretRotation(Object secretRotation) {
+            return secretRotation(Output.of(secretRotation));
         }
 
         public EnvironmentSettingsArgs build() {
