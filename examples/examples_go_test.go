@@ -17,3 +17,10 @@ func TestGoSmokeExample(t *testing.T) {
 		opttest.GoModReplacement("github.com/pulumi/pulumi-pulumiservice/sdk", getCwd(t), "..", "sdk"),
 	)
 }
+
+func TestGoAPISmokeExample(t *testing.T) {
+	runAPISmokeTest(t, "go",
+		opttest.SkipInstall(),
+		opttest.GoModReplacement("github.com/pulumi/pulumi-pulumiservice/sdk", getCwd(t), "..", "sdk"),
+	)
+}

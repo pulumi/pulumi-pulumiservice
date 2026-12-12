@@ -36,11 +36,28 @@ Here's a quick list of helpful make commands:
 
 Ideally, every change should include unit tests, and every new resource a matching example in the `examples` folder.
 
-Write examples in Pulumi YAML (`examples/yaml-*`). Every SDK is generated from the same schema and wraps the same provider, so a resource tested in YAML doesn't need a copy in each language. Each other language has one smoke program (`examples/<lang>-smoke`) that creates an environment from a string asset, an org access token whose value is a secret output, and reads the environment back with an invoke. Add a non-YAML test only when a resource adds an input or output shape that those programs don't cover.
+Write examples in Pulumi YAML: `examples/yaml-*` for the `index` module and `examples/api/<name>/yaml/` for the `api` module. Every SDK is generated from the same schema and wraps the same provider, so a resource tested in YAML doesn't need a copy in each language. Each other language has two smoke programs instead:
+
+- `examples/<lang>-smoke` creates an environment from a string asset, an org access token whose value is a secret output, and reads the environment back with an invoke.
+- `examples/<lang>-api-smoke` creates an `api` module role, whose `details` input and output are `Any`-typed, and an agent pool from the nested `api/agents` module, whose token is a secret output.
+
+Add a non-YAML test only when a resource adds an input or output shape that those programs don't cover.
 
 Example tests use [`pulumitest`](https://github.com/pulumi/providertest/tree/main/pulumitest).
 
-You should also test changes manually using a Pulumi program that uses the updated SDKs. Here are some language-specific hints:
+### `api` examples
+
+`TestApi` in `examples/examples_api_test.go` runs every `api` example. Register each example directory in its `apiCases` table, or `TestEveryApiResourceHasExample` fails. That test also fails for an `api` resource that no example declares, unless `resourceExampleWaivers` in `provider/pkg/cloud/example_coverage_test.go` lists it with a reason.
+
+By default, `TestApi` runs an example through `up`, a preview and a refresh that must both find no changes, and `destroy`. Set `UpdateOverrides` to run a second `up` with changed config, which exercises the resource's update. Set `PreviewOnly` when a real create is blocked or unsafe in the shared test org, with a comment that says why. To list the `api` resources that only run a preview, run `go test ./pkg/cloud -run TestEveryApiResourceHasExample -v` in `provider/`.
+
+To run the `api` examples, or one of them:
+
+```bash
+cd examples
+PULUMI_TEST_OWNER=<your-org> go test -tags api -run TestApi -v -timeout 30m .
+PULUMI_TEST_OWNER=<your-org> go test -tags api -run 'TestApi/webhooks$' -v .
+```
 
 ### Shared test org
 
@@ -58,6 +75,8 @@ The `api` test suite starts with a sweeper (`examples/sweep_api_test.go`) that d
 Webhooks, teams, policy groups and template sources have no timestamp, so the sweeper deletes them only when `PULUMITEST_SWEEP_UNDATED=1` is set, regardless of age. Use it for manual cleanup only, when nothing else is running against the org. Set `PULUMITEST_SKIP_SWEEP=1` to skip the sweeper entirely.
 
 The sweeper targets `PULUMI_TEST_OWNER`. If you run `go test -tags api` locally against your own org, it deletes anything there whose name matches a test prefix, including resources you made by hand. Set `PULUMITEST_SKIP_SWEEP=1` if that org has anything you want to keep.
+
+You should also test changes manually using a Pulumi program that uses the updated SDKs. Here are some language-specific hints:
 
 ### .NET
 

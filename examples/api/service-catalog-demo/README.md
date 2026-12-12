@@ -19,15 +19,7 @@ One `pulumi up` against any org provisions:
 ## Run
 
 ```bash
-# Yaml (no install step):
 cd yaml
-pulumi stack init demo
-pulumi up
-
-# TypeScript (uses the local SDK build):
-cd ../typescript
-yarn install
-yarn link "@pulumi/pulumiservice"   # one-time, after `make install_nodejs_sdk`
 pulumi stack init demo
 pulumi up
 ```
