@@ -6,10 +6,10 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/pgavlin/fx/v2 v2.0.12
 	github.com/pulumi/esc v0.26.0
-	github.com/pulumi/providertest v0.8.0
+	github.com/pulumi/providertest v0.9.0
 	github.com/pulumi/pulumi-cloud-sdk/go v1.20261203.0
-	github.com/pulumi/pulumi/pkg/v3 v3.279.0
-	github.com/pulumi/pulumi/sdk/v3 v3.279.0
+	github.com/pulumi/pulumi/pkg/v3 v3.280.0
+	github.com/pulumi/pulumi/sdk/v3 v3.280.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e
 	google.golang.org/protobuf v1.36.12
@@ -79,7 +79,7 @@ require (
 	github.com/blang/semver v3.5.1+incompatible
 	github.com/charmbracelet/bubbles v1.0.0 // indirect
 	github.com/charmbracelet/bubbletea v1.3.10 // indirect
-	github.com/charmbracelet/lipgloss v1.1.0 // indirect
+	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834 // indirect
 	github.com/cloudflare/circl v1.6.3 // indirect
 	github.com/deckarep/golang-set/v2 v2.9.0 // indirect
 	github.com/djherbis/times v1.5.0 // indirect
