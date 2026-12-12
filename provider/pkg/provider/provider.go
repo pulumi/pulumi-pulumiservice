@@ -88,6 +88,7 @@ func MakeProvider(host *provider.HostClient, name, version string) (pulumirpc.Re
 			infer.Resource(&resources.DriftSchedule{}),
 			infer.Resource(&resources.Environment{}),
 			infer.Resource(&resources.EnvironmentRotationSchedule{}),
+			infer.Resource(&resources.EnvironmentRotationSettings{}),
 			infer.Resource(&resources.EnvironmentVersionTag{}),
 			infer.Resource(&resources.InsightsAccount{}),
 			infer.Resource(&resources.OidcIssuer{}),

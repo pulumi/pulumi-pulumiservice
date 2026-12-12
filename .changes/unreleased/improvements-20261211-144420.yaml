@@ -1,0 +1,5 @@
+kind: improvements
+body: Added the `EnvironmentRotationSettings` resource, which selects the service principal or team an environment's secret rotations run as. Pulumi Cloud is starting to require one before it accepts an `EnvironmentRotationSchedule`.
+time: 2026-12-11T14:44:20.948071+01:00
+custom:
+    Issue: "1567"

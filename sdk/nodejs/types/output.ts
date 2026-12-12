@@ -391,6 +391,17 @@ export interface EnvironmentIdentifier {
     project: string;
 }
 
+export interface EnvironmentRotationServicePrincipal {
+    /**
+     * The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+     */
+    login?: string;
+    /**
+     * The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+     */
+    teamName?: string;
+}
+
 /**
  * GCP configuration for Deployments OIDC. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
  */

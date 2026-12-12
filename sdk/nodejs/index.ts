@@ -80,6 +80,11 @@ export type EnvironmentRotationSchedule = import("./environmentRotationSchedule"
 export const EnvironmentRotationSchedule: typeof import("./environmentRotationSchedule").EnvironmentRotationSchedule = null as any;
 utilities.lazyLoad(exports, ["EnvironmentRotationSchedule"], () => require("./environmentRotationSchedule"));
 
+export { EnvironmentRotationSettingsArgs } from "./environmentRotationSettings";
+export type EnvironmentRotationSettings = import("./environmentRotationSettings").EnvironmentRotationSettings;
+export const EnvironmentRotationSettings: typeof import("./environmentRotationSettings").EnvironmentRotationSettings = null as any;
+utilities.lazyLoad(exports, ["EnvironmentRotationSettings"], () => require("./environmentRotationSettings"));
+
 export { EnvironmentVersionTagArgs } from "./environmentVersionTag";
 export type EnvironmentVersionTag = import("./environmentVersionTag").EnvironmentVersionTag;
 export const EnvironmentVersionTag: typeof import("./environmentVersionTag").EnvironmentVersionTag = null as any;
@@ -290,6 +295,8 @@ const _module = {
                 return new Environment(name, <any>undefined, { urn })
             case "pulumiservice:index:EnvironmentRotationSchedule":
                 return new EnvironmentRotationSchedule(name, <any>undefined, { urn })
+            case "pulumiservice:index:EnvironmentRotationSettings":
+                return new EnvironmentRotationSettings(name, <any>undefined, { urn })
             case "pulumiservice:index:EnvironmentVersionTag":
                 return new EnvironmentVersionTag(name, <any>undefined, { urn })
             case "pulumiservice:index:InsightsAccount":

@@ -3021,6 +3021,67 @@ func (o EnvironmentIdentifierOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v EnvironmentIdentifier) string { return v.Project }).(pulumi.StringOutput)
 }
 
+type EnvironmentRotationServicePrincipal struct {
+	// The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+	Login *string `pulumi:"login"`
+	// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+	TeamName *string `pulumi:"teamName"`
+}
+
+// EnvironmentRotationServicePrincipalInput is an input type that accepts EnvironmentRotationServicePrincipalArgs and EnvironmentRotationServicePrincipalOutput values.
+// You can construct a concrete instance of `EnvironmentRotationServicePrincipalInput` via:
+//
+//	EnvironmentRotationServicePrincipalArgs{...}
+type EnvironmentRotationServicePrincipalInput interface {
+	pulumi.Input
+
+	ToEnvironmentRotationServicePrincipalOutput() EnvironmentRotationServicePrincipalOutput
+	ToEnvironmentRotationServicePrincipalOutputWithContext(context.Context) EnvironmentRotationServicePrincipalOutput
+}
+
+type EnvironmentRotationServicePrincipalArgs struct {
+	// The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+	Login pulumi.StringPtrInput `pulumi:"login"`
+	// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+	TeamName pulumi.StringPtrInput `pulumi:"teamName"`
+}
+
+func (EnvironmentRotationServicePrincipalArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentRotationServicePrincipal)(nil)).Elem()
+}
+
+func (i EnvironmentRotationServicePrincipalArgs) ToEnvironmentRotationServicePrincipalOutput() EnvironmentRotationServicePrincipalOutput {
+	return i.ToEnvironmentRotationServicePrincipalOutputWithContext(context.Background())
+}
+
+func (i EnvironmentRotationServicePrincipalArgs) ToEnvironmentRotationServicePrincipalOutputWithContext(ctx context.Context) EnvironmentRotationServicePrincipalOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentRotationServicePrincipalOutput)
+}
+
+type EnvironmentRotationServicePrincipalOutput struct{ *pulumi.OutputState }
+
+func (EnvironmentRotationServicePrincipalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentRotationServicePrincipal)(nil)).Elem()
+}
+
+func (o EnvironmentRotationServicePrincipalOutput) ToEnvironmentRotationServicePrincipalOutput() EnvironmentRotationServicePrincipalOutput {
+	return o
+}
+
+func (o EnvironmentRotationServicePrincipalOutput) ToEnvironmentRotationServicePrincipalOutputWithContext(ctx context.Context) EnvironmentRotationServicePrincipalOutput {
+	return o
+}
+
+// The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
+func (o EnvironmentRotationServicePrincipalOutput) Login() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EnvironmentRotationServicePrincipal) *string { return v.Login }).(pulumi.StringPtrOutput)
+}
+
+// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+func (o EnvironmentRotationServicePrincipalOutput) TeamName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EnvironmentRotationServicePrincipal) *string { return v.TeamName }).(pulumi.StringPtrOutput)
+}
+
 // GCP configuration for Deployments OIDC. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
 type GCPOIDCConfiguration struct {
 	// The GCP project number, a numeric value such as `123456789012`. This is not the project ID (such as `my-project`). To look up the number, run `gcloud projects describe <project-id> --format='value(projectNumber)'`.
@@ -5778,6 +5839,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EligibleApproverInput)(nil)).Elem(), EligibleApproverArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EligibleApproverArrayInput)(nil)).Elem(), EligibleApproverArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentIdentifierInput)(nil)).Elem(), EnvironmentIdentifierArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentRotationServicePrincipalInput)(nil)).Elem(), EnvironmentRotationServicePrincipalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GCPOIDCConfigurationInput)(nil)).Elem(), GCPOIDCConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GCPOIDCConfigurationPtrInput)(nil)).Elem(), GCPOIDCConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OperationContextOIDCInput)(nil)).Elem(), OperationContextOIDCArgs{})
@@ -5840,6 +5902,7 @@ func init() {
 	pulumi.RegisterOutputType(EligibleApproverOutput{})
 	pulumi.RegisterOutputType(EligibleApproverArrayOutput{})
 	pulumi.RegisterOutputType(EnvironmentIdentifierOutput{})
+	pulumi.RegisterOutputType(EnvironmentRotationServicePrincipalOutput{})
 	pulumi.RegisterOutputType(GCPOIDCConfigurationOutput{})
 	pulumi.RegisterOutputType(GCPOIDCConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(InsightsAccountStateTypeOutput{})
