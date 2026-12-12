@@ -19,3 +19,7 @@ func TestJavaSmokeExample(t *testing.T) {
 		opttest.SkipInstall(),
 	)
 }
+
+func TestJavaAPISmokeExample(t *testing.T) {
+	runAPISmokeTest(t, "java", opttest.SkipInstall())
+}

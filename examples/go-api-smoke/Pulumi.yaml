@@ -1,0 +1,9 @@
+name: go-api-smoke
+runtime: go
+description: Checks that the Go SDK handles an api resource from a nested module, an Any-typed input and output, and a secret output.
+config:
+  organizationName:
+    type: string
+    default: service-provider-test-org
+  digits:
+    type: string

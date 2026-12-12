@@ -88,5 +88,5 @@ jobs:
           cd examples
           go test -tags all -run '^(TestYamlTemplateSourcesExample|TestYamlRbacExample)$' \
             -parallel 1 -v -count=1 -timeout 40m .
-          go test -tags api -run 'TestApi/template-sources/yaml' \
+          go test -tags api -run 'TestApi/template-sources$' \
             -v -count=1 -timeout 20m .
