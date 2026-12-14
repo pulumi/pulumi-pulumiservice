@@ -83,7 +83,9 @@ func (i *OrgAccessTokenInput) Annotate(a infer.Annotator) {
 	a.Describe(
 		&i.Admin,
 		"Whether the token has the Admin role. Defaults to `false`. Mutually exclusive with `roleId`: "+
-			"set `admin: true` or `roleId`, not both.",
+			"set `admin: true` or `roleId`, not both. Organizations on the restricted permission mode, "+
+			"which includes every new organization, don't accept `admin: true`: set `roleId` to the "+
+			"organization's Admin role there. See "+permissionModesDocsURL+" for details.",
 	)
 	a.SetDefault(&i.Admin, false)
 	a.Describe(
@@ -98,7 +100,9 @@ func (i *OrgAccessTokenInput) Annotate(a infer.Annotator) {
 			"name. Mutually exclusive with `admin: true`: set one or the other, not both. Pulumi Cloud "+
 			"accepts both, but some of its permission checks still treat such a token as an Admin "+
 			"whatever its role, so the provider rejects the combination. When neither is set, the token "+
-			"gets the Member role.",
+			"has no role: it can work with the organization's stacks, environments and cloud accounts, "+
+			"but it can't administer the organization. Organizations on the restricted permission mode, "+
+			"which includes every new organization, require a role. See "+permissionModesDocsURL+" for details.",
 	)
 }
 
@@ -281,6 +285,8 @@ const (
 // token name is too long (max length 40 characters)`. The OpenAPI spec
 // doesn't state the limit.
 const tokenNameMaxLen = 40
+
+const permissionModesDocsURL = "https://www.pulumi.com/docs/administration/concepts/rbac/permission-modes/"
 
 // tokenNameDescription documents `name` on OrgAccessToken and TeamAccessToken,
 // which share a namespace and the same rules.
