@@ -181,6 +181,8 @@ class GitLabIntegration(pulumi.CustomResource):
             __props__.__dict__["group_name"] = None
             __props__.__dict__["group_path"] = None
             __props__.__dict__["installed"] = None
+            __props__.__dict__["instance_id"] = None
+            __props__.__dict__["instance_url"] = None
             __props__.__dict__["valid"] = None
         super(GitLabIntegration, __self__).__init__(
             'pulumiservice:api/integrations:GitLabIntegration',
@@ -215,6 +217,8 @@ class GitLabIntegration(pulumi.CustomResource):
         __props__.__dict__["group_name"] = None
         __props__.__dict__["group_path"] = None
         __props__.__dict__["installed"] = None
+        __props__.__dict__["instance_id"] = None
+        __props__.__dict__["instance_url"] = None
         __props__.__dict__["valid"] = None
         return GitLabIntegration(resource_name, opts=opts, __props__=__props__)
 
@@ -311,6 +315,22 @@ class GitLabIntegration(pulumi.CustomResource):
         Whether the integration has been fully installed.
         """
         return pulumi.get(self, "installed")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The identifier of the GitLab instance the integration is on.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceUrl")
+    def instance_url(self) -> pulumi.Output[_builtins.str]:
+        """
+        The web URL of the GitLab instance the integration is on.
+        """
+        return pulumi.get(self, "instance_url")
 
     @_builtins.property
     @pulumi.getter

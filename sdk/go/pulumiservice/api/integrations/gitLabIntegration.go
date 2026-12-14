@@ -38,6 +38,10 @@ type GitLabIntegration struct {
 	GroupPath pulumi.StringPtrOutput `pulumi:"groupPath"`
 	// Whether the integration has been fully installed.
 	Installed pulumi.BoolOutput `pulumi:"installed"`
+	// The identifier of the GitLab instance the integration is on.
+	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
+	// The web URL of the GitLab instance the integration is on.
+	InstanceUrl pulumi.StringOutput `pulumi:"instanceUrl"`
 	// Whether the integration is currently valid (tokens, hooks, etc.).
 	Valid pulumi.BoolOutput `pulumi:"valid"`
 }
@@ -260,6 +264,16 @@ func (o GitLabIntegrationOutput) GroupPath() pulumi.StringPtrOutput {
 // Whether the integration has been fully installed.
 func (o GitLabIntegrationOutput) Installed() pulumi.BoolOutput {
 	return o.ApplyT(func(v *GitLabIntegration) pulumi.BoolOutput { return v.Installed }).(pulumi.BoolOutput)
+}
+
+// The identifier of the GitLab instance the integration is on.
+func (o GitLabIntegrationOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *GitLabIntegration) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// The web URL of the GitLab instance the integration is on.
+func (o GitLabIntegrationOutput) InstanceUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v *GitLabIntegration) pulumi.StringOutput { return v.InstanceUrl }).(pulumi.StringOutput)
 }
 
 // Whether the integration is currently valid (tokens, hooks, etc.).

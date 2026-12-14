@@ -1,0 +1,3 @@
+kind: improvements
+body: 'Added the `api/integrations:GitLabInstance` resource, which registers a self-managed GitLab instance with an organization. `GitLabIntegration` now outputs `instanceId` and `instanceUrl`'
+time: 2026-12-11T12:52:18.000000-06:00
