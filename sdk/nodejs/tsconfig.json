@@ -96,6 +96,7 @@
         "driftSchedule.ts",
         "environment.ts",
         "environmentRotationSchedule.ts",
+        "environmentRotationSettings.ts",
         "environmentVersionTag.ts",
         "getCurrentUser.ts",
         "getEnvironment.ts",
