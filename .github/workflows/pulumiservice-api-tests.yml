@@ -1,4 +1,4 @@
-# API-surface acceptance tests — full e2e of every example × every language.
+# api module acceptance tests — full e2e of every example × every language.
 #
 # Runs `go test -tags api -run TestApi ./examples` against the staging
 # Pulumi backend. The TestApi suite creates real resources on the
