@@ -12,16 +12,16 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The settings of an environment's secret rotations: the service principal they run as, scheduled or triggered by hand. Pulumi Cloud refuses to create, change or resume an `EnvironmentRotationSchedule` until the environment selects one, except on the Free plan, where rotations run as the organization's one admin.
+// The settings of an environment's secret rotations: the service principal that runs them, whether scheduled or triggered by hand. Pulumi Cloud refuses to create, change or resume an `EnvironmentRotationSchedule` until the environment names one, except on the Free plan, where the organization's one admin runs them.
 //
 // The service principal must already hold `environment:rotate` on the environment (the `environment-write` permission set includes it) and Environment Open on every environment it imports, and you need every permission it holds. Grant them with `OrganizationMemberEntityAccess`, or `TeamEnvironmentPermission` for a team, and make this resource depend on the grants.
 //
-// Destroying this resource clears the selection. Pulumi Cloud refuses that while the environment has a rotation schedule, so make the schedule depend on this resource. It also refuses to delete a service principal that an environment's rotations run as.
+// Destroying this resource clears the service principal. Pulumi Cloud refuses that while the environment has a rotation schedule, so make the schedule depend on this resource. It also refuses to delete a service principal that runs an environment's rotations.
 //
 // ## Example Usage
 // ### Rotate an environment's secrets as a service principal
 //
-// The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment's rotations select it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the selection.
+// The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment names it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the service principal.
 //
 // ```go
 // package main
@@ -98,7 +98,7 @@ import (
 // ```
 // ### Rotate an environment's secrets as a team
 //
-// The rotations run as the team's service principal, with the team's roles. Grant the team `environment-write` on the environment first.
+// The team's service principal runs the rotations, with the team's roles. Grant the team `environment-write` on the environment first.
 //
 // ```go
 // package main
@@ -147,7 +147,7 @@ type EnvironmentRotationSettings struct {
 	Organization pulumi.StringOutput `pulumi:"organization"`
 	// Project name.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The service principal the environment's secret rotations run as, with the access it holds.
+	// The service principal that runs the environment's secret rotations, with the access it holds.
 	ServicePrincipal EnvironmentRotationServicePrincipalOutput `pulumi:"servicePrincipal"`
 }
 
@@ -221,7 +221,7 @@ type environmentRotationSettingsArgs struct {
 	Organization string `pulumi:"organization"`
 	// Project name.
 	Project string `pulumi:"project"`
-	// The service principal the environment's secret rotations run as, with the access it holds.
+	// The service principal that runs the environment's secret rotations, with the access it holds.
 	ServicePrincipal EnvironmentRotationServicePrincipal `pulumi:"servicePrincipal"`
 }
 
@@ -233,7 +233,7 @@ type EnvironmentRotationSettingsArgs struct {
 	Organization pulumi.StringInput
 	// Project name.
 	Project pulumi.StringInput
-	// The service principal the environment's secret rotations run as, with the access it holds.
+	// The service principal that runs the environment's secret rotations, with the access it holds.
 	ServicePrincipal EnvironmentRotationServicePrincipalInput
 }
 
@@ -339,7 +339,7 @@ func (o EnvironmentRotationSettingsOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvironmentRotationSettings) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The service principal the environment's secret rotations run as, with the access it holds.
+// The service principal that runs the environment's secret rotations, with the access it holds.
 func (o EnvironmentRotationSettingsOutput) ServicePrincipal() EnvironmentRotationServicePrincipalOutput {
 	return o.ApplyT(func(v *EnvironmentRotationSettings) EnvironmentRotationServicePrincipalOutput {
 		return v.ServicePrincipal

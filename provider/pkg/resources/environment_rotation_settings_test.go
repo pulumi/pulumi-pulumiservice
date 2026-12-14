@@ -241,7 +241,7 @@ func TestEnvironmentRotationSettingsRead(t *testing.T) {
 			want:     EnvironmentRotationServicePrincipal{TeamName: testRunAsTeam},
 		},
 		"none selected": {settings: withSelection(nil)},
-		// Organizations whose rotations can't run as a service principal get no secretRotation.
+		// Organizations that can't name a service principal for rotations get no secretRotation.
 		"no rotation settings": {settings: &pulumiapi.EnvironmentSettings{}},
 	} {
 		t.Run(name, func(t *testing.T) {

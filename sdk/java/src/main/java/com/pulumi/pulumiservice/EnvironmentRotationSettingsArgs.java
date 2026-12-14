@@ -61,14 +61,14 @@ public final class EnvironmentRotationSettingsArgs extends com.pulumi.resources.
     }
 
     /**
-     * The service principal the environment&#39;s secret rotations run as, with the access it holds.
+     * The service principal that runs the environment&#39;s secret rotations, with the access it holds.
      * 
      */
     @Import(name="servicePrincipal", required=true)
     private Output<EnvironmentRotationServicePrincipalArgs> servicePrincipal;
 
     /**
-     * @return The service principal the environment&#39;s secret rotations run as, with the access it holds.
+     * @return The service principal that runs the environment&#39;s secret rotations, with the access it holds.
      * 
      */
     public Output<EnvironmentRotationServicePrincipalArgs> servicePrincipal() {
@@ -166,7 +166,7 @@ public final class EnvironmentRotationSettingsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param servicePrincipal The service principal the environment&#39;s secret rotations run as, with the access it holds.
+         * @param servicePrincipal The service principal that runs the environment&#39;s secret rotations, with the access it holds.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class EnvironmentRotationSettingsArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param servicePrincipal The service principal the environment&#39;s secret rotations run as, with the access it holds.
+         * @param servicePrincipal The service principal that runs the environment&#39;s secret rotations, with the access it holds.
          * 
          * @return builder
          * 

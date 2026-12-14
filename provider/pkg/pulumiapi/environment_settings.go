@@ -18,7 +18,6 @@ import (
 	"context"
 	"fmt"
 	"net/http"
-	"path"
 
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype"
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype/jsonvalue"
@@ -38,29 +37,24 @@ type EnvironmentSettings = apitype.EnvironmentSettings
 // or login, or a team.
 type ServicePrincipalRequest = apitype.ServicePrincipalRequest
 
-func environmentSettingsPath(env EnvironmentIdentifier) string {
-	return path.Join("esc", "environments", env.OrgName, env.ProjectName, env.EnvName, "settings")
-}
-
 // GetEnvironmentSettings returns env's settings, or nil when the environment
 // doesn't exist.
 func (c *Client) GetEnvironmentSettings(
 	ctx context.Context, env EnvironmentIdentifier,
 ) (*EnvironmentSettings, error) {
-	var settings EnvironmentSettings
-	if err := c.do(ctx, http.MethodGet, environmentSettingsPath(env), nil, &settings); err != nil {
+	settings, err := c.SDK.GetEnvironmentSettings(ctx, env.OrgName, env.ProjectName, env.EnvName)
+	if err != nil {
 		if GetErrorStatusCode(err) == http.StatusNotFound {
 			return nil, nil
 		}
-		return nil, fmt.Errorf("failed to get settings of environment %s/%s/%s: %w",
-			env.OrgName, env.ProjectName, env.EnvName, err)
+		return nil, fmt.Errorf("failed to get settings of environment %s: %w", env, err)
 	}
-	return &settings, nil
+	return settings, nil
 }
 
-// SetEnvironmentRotationServicePrincipal selects the service principal env's
-// secret rotations run as. A nil sp clears the selection. It leaves the
-// environment's other settings unchanged.
+// SetEnvironmentRotationServicePrincipal sets the service principal that runs
+// env's secret rotations. A nil sp clears it. It leaves the environment's other
+// settings unchanged.
 func (c *Client) SetEnvironmentRotationServicePrincipal(
 	ctx context.Context, env EnvironmentIdentifier, sp *ServicePrincipalRequest,
 ) error {
@@ -71,9 +65,8 @@ func (c *Client) SetEnvironmentRotationServicePrincipal(
 	req := apitype.PatchEnvironmentSettingsRequest{
 		SecretRotation: &apitype.PatchEnvironmentSecretRotationSettingsRequest{ServicePrincipal: selection},
 	}
-	if err := c.do(ctx, http.MethodPatch, environmentSettingsPath(env), req, nil); err != nil {
-		return fmt.Errorf("failed to set the rotation service principal of environment %s/%s/%s: %w",
-			env.OrgName, env.ProjectName, env.EnvName, err)
+	if err := c.SDK.PatchEnvironmentSettings(ctx, env.OrgName, env.ProjectName, env.EnvName, req); err != nil {
+		return fmt.Errorf("failed to set the rotation service principal of environment %s: %w", env, err)
 	}
 	return nil
 }

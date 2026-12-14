@@ -18,7 +18,7 @@ namespace Pulumi.PulumiService.Outputs
         /// </summary>
         public readonly string? Login;
         /// <summary>
-        /// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        /// The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
         /// </summary>
         public readonly string? TeamName;
 

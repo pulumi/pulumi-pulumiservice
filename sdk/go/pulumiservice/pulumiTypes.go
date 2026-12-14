@@ -3024,7 +3024,7 @@ func (o EnvironmentIdentifierOutput) Project() pulumi.StringOutput {
 type EnvironmentRotationServicePrincipal struct {
 	// The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
 	Login *string `pulumi:"login"`
-	// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+	// The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
 	TeamName *string `pulumi:"teamName"`
 }
 
@@ -3042,7 +3042,7 @@ type EnvironmentRotationServicePrincipalInput interface {
 type EnvironmentRotationServicePrincipalArgs struct {
 	// The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
 	Login pulumi.StringPtrInput `pulumi:"login"`
-	// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+	// The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
 	TeamName pulumi.StringPtrInput `pulumi:"teamName"`
 }
 
@@ -3077,7 +3077,7 @@ func (o EnvironmentRotationServicePrincipalOutput) Login() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v EnvironmentRotationServicePrincipal) *string { return v.Login }).(pulumi.StringPtrOutput)
 }
 
-// The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+// The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
 func (o EnvironmentRotationServicePrincipalOutput) TeamName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EnvironmentRotationServicePrincipal) *string { return v.TeamName }).(pulumi.StringPtrOutput)
 }

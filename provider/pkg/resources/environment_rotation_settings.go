@@ -53,17 +53,17 @@ var (
 
 func (*EnvironmentRotationSettings) Annotate(a infer.Annotator) {
 	a.Describe(&EnvironmentRotationSettings{},
-		"The settings of an environment's secret rotations: the service principal they run as, scheduled or "+
-			"triggered by hand. Pulumi Cloud refuses to create, change or resume an "+
-			"`EnvironmentRotationSchedule` until the environment selects one, except on the Free plan, where "+
-			"rotations run as the organization's one admin.\n\n"+
+		"The settings of an environment's secret rotations: the service principal that runs them, whether "+
+			"scheduled or triggered by hand. Pulumi Cloud refuses to create, change or resume an "+
+			"`EnvironmentRotationSchedule` until the environment names one, except on the Free plan, where the "+
+			"organization's one admin runs them.\n\n"+
 			"The service principal must already hold `environment:rotate` on the environment (the "+
 			"`environment-write` permission set includes it) and Environment Open on every environment it "+
 			"imports, and you need every permission it holds. Grant them with `OrganizationMemberEntityAccess`, "+
 			"or `TeamEnvironmentPermission` for a team, and make this resource depend on the grants.\n\n"+
-			"Destroying this resource clears the selection. Pulumi Cloud refuses that while the environment has a "+
-			"rotation schedule, so make the schedule depend on this resource. It also refuses to delete a "+
-			"service principal that an environment's rotations run as.\n\n"+
+			"Destroying this resource clears the service principal. Pulumi Cloud refuses that while the "+
+			"environment has a rotation schedule, so make the schedule depend on this resource. It also refuses "+
+			"to delete a service principal that runs an environment's rotations.\n\n"+
 			strings.TrimSpace(environmentRotationSettingsExamples)+
 			util.ImportDocs("pulumiservice:index:EnvironmentRotationSettings",
 				"{organization}/{project}/{environment}", "my-org/my-project/my-environment"))
@@ -81,8 +81,8 @@ func (i *EnvironmentRotationSettingsInput) Annotate(a infer.Annotator) {
 	a.Describe(&i.Organization, "Organization name.")
 	a.Describe(&i.Project, "Project name.")
 	a.Describe(&i.Environment, "Environment name.")
-	a.Describe(&i.ServicePrincipal, "The service principal the environment's secret rotations run as, with "+
-		"the access it holds.")
+	a.Describe(&i.ServicePrincipal, "The service principal that runs the environment's secret rotations, "+
+		"with the access it holds.")
 }
 
 type EnvironmentRotationServicePrincipal struct {
@@ -93,8 +93,8 @@ type EnvironmentRotationServicePrincipal struct {
 func (sp *EnvironmentRotationServicePrincipal) Annotate(a infer.Annotator) {
 	a.Describe(&sp.Login, "The login of a user-defined service principal, the `login` output of a "+
 		"`ServicePrincipal` resource. Conflicts with `teamName`.")
-	a.Describe(&sp.TeamName, "The name of a team, to run as the team's service principal with the team's "+
-		"roles. Conflicts with `login`.")
+	a.Describe(&sp.TeamName, "The name of a team, whose service principal runs the rotations with the "+
+		"team's roles. Conflicts with `login`.")
 	a.SetToken("index", "EnvironmentRotationServicePrincipal")
 }
 
@@ -141,7 +141,7 @@ func (*EnvironmentRotationSettings) Create(
 		return infer.CreateResponse[EnvironmentRotationSettingsState]{}, err
 	}
 	return infer.CreateResponse[EnvironmentRotationSettingsState]{
-		ID:     environmentRotationSettingsID(env),
+		ID:     env.String(),
 		Output: out,
 	}, nil
 }
@@ -228,10 +228,6 @@ func setRotationServicePrincipal(
 		req.TeamName = new(sp.TeamName)
 	}
 	return config.GetClient(ctx).SetEnvironmentRotationServicePrincipal(ctx, env, req)
-}
-
-func environmentRotationSettingsID(env pulumiapi.EnvironmentIdentifier) string {
-	return env.OrgName + "/" + env.ProjectName + "/" + env.EnvName
 }
 
 func parseEnvironmentRotationSettingsID(id string) (pulumiapi.EnvironmentIdentifier, error) {

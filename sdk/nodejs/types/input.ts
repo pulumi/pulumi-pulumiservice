@@ -397,7 +397,7 @@ export interface EnvironmentRotationServicePrincipalArgs {
      */
     login?: pulumi.Input<string | undefined>;
     /**
-     * The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+     * The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
      */
     teamName?: pulumi.Input<string | undefined>;
 }

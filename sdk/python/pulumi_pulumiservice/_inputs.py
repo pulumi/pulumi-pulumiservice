@@ -1605,7 +1605,7 @@ class EnvironmentRotationServicePrincipalArgsDict(TypedDict):
     """
     team_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+    The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
     """
 
 @pulumi.input_type
@@ -1615,7 +1615,7 @@ class EnvironmentRotationServicePrincipalArgs:
                  team_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] login: The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
-        :param pulumi.Input[_builtins.str] team_name: The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        :param pulumi.Input[_builtins.str] team_name: The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
         """
         if login is not None:
             pulumi.set(__self__, "login", login)
@@ -1638,7 +1638,7 @@ class EnvironmentRotationServicePrincipalArgs:
     @pulumi.getter(name="teamName")
     def team_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
         """
         return pulumi.get(self, "team_name")
 

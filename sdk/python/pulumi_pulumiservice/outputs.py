@@ -1297,7 +1297,7 @@ class EnvironmentRotationServicePrincipal(dict):
                  team_name: Optional[_builtins.str] = None):
         """
         :param _builtins.str login: The login of a user-defined service principal, the `login` output of a `ServicePrincipal` resource. Conflicts with `teamName`.
-        :param _builtins.str team_name: The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        :param _builtins.str team_name: The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
         """
         if login is not None:
             pulumi.set(__self__, "login", login)
@@ -1316,7 +1316,7 @@ class EnvironmentRotationServicePrincipal(dict):
     @pulumi.getter(name="teamName")
     def team_name(self) -> Optional[_builtins.str]:
         """
-        The name of a team, to run as the team's service principal with the team's roles. Conflicts with `login`.
+        The name of a team, whose service principal runs the rotations with the team's roles. Conflicts with `login`.
         """
         return pulumi.get(self, "team_name")
 

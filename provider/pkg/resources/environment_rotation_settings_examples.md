@@ -4,7 +4,7 @@
 {{% example %}}
 ### Rotate an environment's secrets as a service principal
 
-The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment's rotations select it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the selection.
+The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment names it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the service principal.
 
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
@@ -363,7 +363,7 @@ resources:
 {{% example %}}
 ### Rotate an environment's secrets as a team
 
-The rotations run as the team's service principal, with the team's roles. Grant the team `environment-write` on the environment first.
+The team's service principal runs the rotations, with the team's roles. Grant the team `environment-write` on the environment first.
 
 ```typescript
 import * as pulumi from "@pulumi/pulumi";

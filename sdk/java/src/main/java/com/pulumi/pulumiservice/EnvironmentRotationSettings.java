@@ -15,16 +15,16 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 /**
- * The settings of an environment&#39;s secret rotations: the service principal they run as, scheduled or triggered by hand. Pulumi Cloud refuses to create, change or resume an `EnvironmentRotationSchedule` until the environment selects one, except on the Free plan, where rotations run as the organization&#39;s one admin.
+ * The settings of an environment&#39;s secret rotations: the service principal that runs them, whether scheduled or triggered by hand. Pulumi Cloud refuses to create, change or resume an `EnvironmentRotationSchedule` until the environment names one, except on the Free plan, where the organization&#39;s one admin runs them.
  * 
  * The service principal must already hold `environment:rotate` on the environment (the `environment-write` permission set includes it) and Environment Open on every environment it imports, and you need every permission it holds. Grant them with `OrganizationMemberEntityAccess`, or `TeamEnvironmentPermission` for a team, and make this resource depend on the grants.
  * 
- * Destroying this resource clears the selection. Pulumi Cloud refuses that while the environment has a rotation schedule, so make the schedule depend on this resource. It also refuses to delete a service principal that an environment&#39;s rotations run as.
+ * Destroying this resource clears the service principal. Pulumi Cloud refuses that while the environment has a rotation schedule, so make the schedule depend on this resource. It also refuses to delete a service principal that runs an environment&#39;s rotations.
  * 
  * ## Example Usage
  * ### Rotate an environment&#39;s secrets as a service principal
  * 
- * The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment&#39;s rotations select it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the selection.
+ * The service principal gets `environment-write` on the environment, which includes `environment:rotate`, before the environment names it. The rotation schedule depends on the settings, so Pulumi Cloud accepts it, and so destroying the program deletes the schedule before clearing the service principal.
  * 
  * <pre>
  * {@code
@@ -111,7 +111,7 @@ import javax.annotation.Nullable;
  * </pre>
  * ### Rotate an environment&#39;s secrets as a team
  * 
- * The rotations run as the team&#39;s service principal, with the team&#39;s roles. Grant the team `environment-write` on the environment first.
+ * The team&#39;s service principal runs the rotations, with the team&#39;s roles. Grant the team `environment-write` on the environment first.
  * 
  * <pre>
  * {@code
@@ -204,14 +204,14 @@ public class EnvironmentRotationSettings extends com.pulumi.resources.CustomReso
         return this.project;
     }
     /**
-     * The service principal the environment&#39;s secret rotations run as, with the access it holds.
+     * The service principal that runs the environment&#39;s secret rotations, with the access it holds.
      * 
      */
     @Export(name="servicePrincipal", refs={EnvironmentRotationServicePrincipal.class}, tree="[0]")
     private Output<EnvironmentRotationServicePrincipal> servicePrincipal;
 
     /**
-     * @return The service principal the environment&#39;s secret rotations run as, with the access it holds.
+     * @return The service principal that runs the environment&#39;s secret rotations, with the access it holds.
      * 
      */
     public Output<EnvironmentRotationServicePrincipal> servicePrincipal() {

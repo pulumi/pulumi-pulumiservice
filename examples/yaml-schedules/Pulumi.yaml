@@ -78,9 +78,11 @@ resources:
     options:
       dependsOn:
         - ${settings}
-  # Service principal the environment's secret rotations run as. It needs
-  # environment:rotate on the environment, which environment-write includes,
-  # before the environment can select it.
+  # Pulumi Cloud refuses a rotation schedule until the environment names the
+  # service principal that runs its secret rotations. The service principal
+  # must hold environment:rotate on the environment (included in
+  # environment-write) before the environment can name it, so the settings
+  # depend on the grant, and the schedule depends on the settings.
   rotator:
     type: pulumiservice:ServicePrincipal
     properties:
@@ -105,8 +107,6 @@ resources:
     options:
       dependsOn:
         - ${rotator-access}
-  # Schedule that runs environment secret rotation every Sunday midnight.
-  # Pulumi Cloud refuses it until the environment selects a service principal.
   environment-rotation-schedule-${rand.result}:
     type: pulumiservice:EnvironmentRotationSchedule
     properties:

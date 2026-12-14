@@ -17,7 +17,7 @@ public final class EnvironmentRotationServicePrincipal {
      */
     private @Nullable String login;
     /**
-     * @return The name of a team, to run as the team&#39;s service principal with the team&#39;s roles. Conflicts with `login`.
+     * @return The name of a team, whose service principal runs the rotations with the team&#39;s roles. Conflicts with `login`.
      * 
      */
     private @Nullable String teamName;
@@ -31,7 +31,7 @@ public final class EnvironmentRotationServicePrincipal {
         return Optional.ofNullable(this.login);
     }
     /**
-     * @return The name of a team, to run as the team&#39;s service principal with the team&#39;s roles. Conflicts with `login`.
+     * @return The name of a team, whose service principal runs the rotations with the team&#39;s roles. Conflicts with `login`.
      * 
      */
     public Optional<String> teamName() {
