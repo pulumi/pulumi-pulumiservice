@@ -36,6 +36,11 @@ type EnvironmentIdentifier struct {
 	EnvName     string `json:"envName"`
 }
 
+// String returns the environment as organization/project/environment.
+func (e EnvironmentIdentifier) String() string {
+	return fmt.Sprintf("%s/%s/%s", e.OrgName, e.ProjectName, e.EnvName)
+}
+
 type CreateEnvironmentRotationScheduleRequest struct {
 	ScheduleCron          *string                                        `json:"scheduleCron,omitempty"`
 	ScheduleOnce          *time.Time                                     `json:"scheduleOnce,omitempty"`
