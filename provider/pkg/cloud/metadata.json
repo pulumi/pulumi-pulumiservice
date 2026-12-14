@@ -303,6 +303,20 @@
       "requireImport": true,
       "token": "pulumiservice:api/integrations:GitHubIntegration"
     },
+    "pulumiservice:api:GitLabInstance": {
+      "deleteBeforeReplace": true,
+      "idFormat": "{orgName}/{instanceId}",
+      "operations": {
+        "create": "CreateGitLabInstance",
+        "delete": "DeleteGitLabInstance",
+        "read": "GetGitLabInstance",
+        "update": "UpdateGitLabInstance"
+      },
+      "renames": {
+        "instanceId": "id"
+      },
+      "token": "pulumiservice:api/integrations:GitLabInstance"
+    },
     "pulumiservice:api:GitLabIntegration": {
       "idFormat": "{orgName}/{integrationId}",
       "operations": {

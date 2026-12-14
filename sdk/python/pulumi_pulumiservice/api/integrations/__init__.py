@@ -12,4 +12,5 @@ from .custom_vcs_integration import *
 from .custom_vcs_repository import *
 from .git_hub_enterprise_integration import *
 from .git_hub_integration import *
+from .git_lab_instance import *
 from .git_lab_integration import *
