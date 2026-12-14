@@ -305,6 +305,14 @@
     },
     "pulumiservice:api:GitLabInstance": {
       "deleteBeforeReplace": true,
+      "fields": {
+        "oauthClientId": {
+          "forceNew": true
+        },
+        "url": {
+          "forceNew": true
+        }
+      },
       "idFormat": "{orgName}/{instanceId}",
       "operations": {
         "create": "CreateGitLabInstance",

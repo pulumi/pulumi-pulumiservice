@@ -4772,7 +4772,9 @@
         },
         "oauthClientId": {
           "type": "string",
-          "description": "The application ID of a confidential GitLab OAuth application on the instance with the 'api' and 'read_user' scopes. Cannot be changed after registration."
+          "description": "The application ID of a confidential GitLab OAuth application on the instance with the 'api' and 'read_user' scopes. Cannot be changed after registration.",
+          "replaceOnChanges": true,
+          "willReplaceOnChanges": true
         },
         "oauthClientSecret": {
           "type": "string",
@@ -4787,7 +4789,9 @@
         },
         "url": {
           "type": "string",
-          "description": "The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root."
+          "description": "The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root.",
+          "replaceOnChanges": true,
+          "willReplaceOnChanges": true
         }
       },
       "requiredInputs": [
