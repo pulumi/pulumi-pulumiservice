@@ -59,7 +59,11 @@ func runAPISmokeTestAfterInstall(
 
 	assert.Equal(t, "test-api-smoke-"+lang+"-"+digits, up.Outputs["roleName"].Value)
 	details, ok := up.Outputs["roleDetails"].Value.(map[string]any)
-	if assert.Truef(t, ok, "roleDetails should be an object, got %#v", up.Outputs["roleDetails"].Value) {
+	// The Java SDK drops map keys that start with "__" when it deserializes a
+	// value, so __type never reaches the Java program's outputs
+	// (https://github.com/pulumi/pulumi-java/issues/2448). Remove this
+	// exception once that's fixed: https://github.com/pulumi/pulumi-pulumiservice/issues/1583.
+	if assert.Truef(t, ok, "roleDetails should be an object, got %#v", up.Outputs["roleDetails"].Value) && lang != "java" {
 		assert.Equal(t, "PermissionDescriptorAllow", details["__type"])
 	}
 	assertSecretOutput(t, up, "poolTokenValue")
