@@ -22,7 +22,8 @@ class EnvironmentSettingsArgs:
                  env_name: pulumi.Input[_builtins.str],
                  org_name: pulumi.Input[_builtins.str],
                  project_name: pulumi.Input[_builtins.str],
-                 deletion_protected: pulumi.Input[Optional[_builtins.bool]] = None):
+                 deletion_protected: pulumi.Input[Optional[_builtins.bool]] = None,
+                 secret_rotation: Optional[Any] = None):
         """
         The set of arguments for constructing a EnvironmentSettings resource.
 
@@ -30,12 +31,15 @@ class EnvironmentSettingsArgs:
         :param pulumi.Input[_builtins.str] org_name: The organization name
         :param pulumi.Input[_builtins.str] project_name: The project name
         :param pulumi.Input[_builtins.bool] deletion_protected: DeletionProtected indicates whether deletion protection should be enabled for this environment. Null means no change.
+        :param Any secret_rotation: Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
         """
         pulumi.set(__self__, "env_name", env_name)
         pulumi.set(__self__, "org_name", org_name)
         pulumi.set(__self__, "project_name", project_name)
         if deletion_protected is not None:
             pulumi.set(__self__, "deletion_protected", deletion_protected)
+        if secret_rotation is not None:
+            pulumi.set(__self__, "secret_rotation", secret_rotation)
 
     @_builtins.property
     @pulumi.getter(name="envName")
@@ -85,6 +89,18 @@ class EnvironmentSettingsArgs:
     def deletion_protected(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "deletion_protected", value)
 
+    @_builtins.property
+    @pulumi.getter(name="secretRotation")
+    def secret_rotation(self) -> Optional[Any]:
+        """
+        Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+        """
+        return pulumi.get(self, "secret_rotation")
+
+    @secret_rotation.setter
+    def secret_rotation(self, value: Optional[Any]):
+        pulumi.set(self, "secret_rotation", value)
+
 
 @pulumi.type_token("pulumiservice:api/esc:EnvironmentSettings")
 class EnvironmentSettings(pulumi.CustomResource):
@@ -96,9 +112,10 @@ class EnvironmentSettings(pulumi.CustomResource):
                  env_name: pulumi.Input[Optional[_builtins.str]] = None,
                  org_name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_rotation: Optional[Any] = None,
                  __props__=None):
         """
-        Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+        Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -106,6 +123,7 @@ class EnvironmentSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] env_name: The environment name
         :param pulumi.Input[_builtins.str] org_name: The organization name
         :param pulumi.Input[_builtins.str] project_name: The project name
+        :param Any secret_rotation: Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
         """
         ...
     @overload
@@ -114,7 +132,7 @@ class EnvironmentSettings(pulumi.CustomResource):
                  args: EnvironmentSettingsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+        Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
 
         :param str resource_name: The name of the resource.
         :param EnvironmentSettingsArgs args: The arguments to use to populate this resource's properties.
@@ -135,6 +153,7 @@ class EnvironmentSettings(pulumi.CustomResource):
                  env_name: pulumi.Input[Optional[_builtins.str]] = None,
                  org_name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_rotation: Optional[Any] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -154,6 +173,9 @@ class EnvironmentSettings(pulumi.CustomResource):
             if project_name is None and not opts.urn:
                 raise TypeError("Missing required property 'project_name'")
             __props__.__dict__["project_name"] = project_name
+            __props__.__dict__["secret_rotation"] = None if secret_rotation is None else pulumi.Output.secret(secret_rotation)
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["secretRotation"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(EnvironmentSettings, __self__).__init__(
             'pulumiservice:api/esc:EnvironmentSettings',
             resource_name,
@@ -177,6 +199,7 @@ class EnvironmentSettings(pulumi.CustomResource):
         __props__ = EnvironmentSettingsArgs.__new__(EnvironmentSettingsArgs)
 
         __props__.__dict__["deletion_protected"] = None
+        __props__.__dict__["secret_rotation"] = None
         return EnvironmentSettings(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -192,4 +215,12 @@ class EnvironmentSettings(pulumi.CustomResource):
         Whether the environment is protected from deletion.
         """
         return pulumi.get(self, "deletion_protected")
+
+    @_builtins.property
+    @pulumi.getter(name="secretRotation")
+    def secret_rotation(self) -> pulumi.Output[Optional[Any]]:
+        """
+        The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+        """
+        return pulumi.get(self, "secret_rotation")
 

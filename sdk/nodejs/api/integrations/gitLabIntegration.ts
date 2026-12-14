@@ -89,6 +89,14 @@ export class GitLabIntegration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly installed: pulumi.Output<boolean>;
     /**
+     * The identifier of the GitLab instance the integration is on.
+     */
+    declare public /*out*/ readonly instanceId: pulumi.Output<string>;
+    /**
+     * The web URL of the GitLab instance the integration is on.
+     */
+    declare public /*out*/ readonly instanceUrl: pulumi.Output<string>;
+    /**
      * Whether the integration is currently valid (tokens, hooks, etc.).
      */
     declare public /*out*/ readonly valid: pulumi.Output<boolean>;
@@ -123,6 +131,8 @@ export class GitLabIntegration extends pulumi.CustomResource {
             resourceInputs["groupName"] = undefined /*out*/;
             resourceInputs["groupPath"] = undefined /*out*/;
             resourceInputs["installed"] = undefined /*out*/;
+            resourceInputs["instanceId"] = undefined /*out*/;
+            resourceInputs["instanceUrl"] = undefined /*out*/;
             resourceInputs["valid"] = undefined /*out*/;
         } else {
             resourceInputs["authUser"] = undefined /*out*/;
@@ -136,6 +146,8 @@ export class GitLabIntegration extends pulumi.CustomResource {
             resourceInputs["groupName"] = undefined /*out*/;
             resourceInputs["groupPath"] = undefined /*out*/;
             resourceInputs["installed"] = undefined /*out*/;
+            resourceInputs["instanceId"] = undefined /*out*/;
+            resourceInputs["instanceUrl"] = undefined /*out*/;
             resourceInputs["valid"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
