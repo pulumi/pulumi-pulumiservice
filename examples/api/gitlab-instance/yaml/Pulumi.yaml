@@ -1,0 +1,18 @@
+name: pulumicloud-api-gitlab-instance
+runtime: yaml
+config:
+  organizationName:
+    type: string
+    default: service-provider-test-org
+  instanceSuffix:
+    type: string
+    default: dev
+  gitlabUrl:
+    type: string
+    default: https://gitlab.example.invalid
+  oauthClientId:
+    type: string
+    default: example-client-id
+  oauthClientSecret:
+    type: string
+    default: example-client-secret
