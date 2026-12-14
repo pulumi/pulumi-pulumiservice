@@ -173,8 +173,8 @@ func TestConfigure_ApiResourcesUseConfiguredCredentials(t *testing.T) {
 //  2. metadata-driven api layer (rest.BuildSchema spliced via withCloudApiSchema)
 //     — e.g. OrganizationWebhook at pulumiservice:api:*
 //
-// Both share the pulumiservice package name; v0 surface is implicit
-// at the package root (pulumiservice:index:*), api is an explicit module.
+// Both share the pulumiservice package name: the index module
+// (pulumiservice:index:*) is the package root, and api is a separate module.
 // Existing user code using pulumiservice:index:* keeps working unchanged.
 func TestProvider_LayeredSchema(t *testing.T) {
 	provider, err := MakeProvider(nil, "pulumiservice", "1.0.0")
@@ -193,7 +193,7 @@ func TestProvider_LayeredSchema(t *testing.T) {
 		token  string
 		source string
 	}{
-		{"pulumiservice:index:Team", "v0: modern infer (WithResources)"},
+		{"pulumiservice:index:Team", "index: infer (WithResources)"},
 		{"pulumiservice:api:OrganizationWebhook", "api: metadata-driven (withCloudApiSchema)"},
 	}
 	for _, c := range mustHave {
