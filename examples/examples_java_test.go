@@ -20,6 +20,11 @@ func TestJavaSmokeExample(t *testing.T) {
 	)
 }
 
-func TestJavaAPISmokeExample(t *testing.T) {
-	runAPISmokeTest(t, "java", opttest.SkipInstall())
-}
+// TestJavaAPISmokeExample is disabled because the Java SDK drops map keys that
+// start with "__" when it deserializes a value, so the role's details come back
+// without __type (https://github.com/pulumi/pulumi-java/issues/2448). Re-enable
+// it once that's fixed: https://github.com/pulumi/pulumi-pulumiservice/issues/1583.
+//
+// func TestJavaAPISmokeExample(t *testing.T) {
+// 	runAPISmokeTest(t, "java", opttest.SkipInstall())
+// }
