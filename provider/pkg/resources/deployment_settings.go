@@ -40,6 +40,7 @@ const (
 	gcOperationContext     = "operationContext"
 	gcEnvironmentVariables = "environmentVariables"
 	gcVcs                  = "vcs"
+	gcGitHub               = "github"
 	gcServicePrincipal     = "servicePrincipal"
 	gcLogin                = "login"
 )
