@@ -73,8 +73,8 @@ type TeamInput struct {
 const teamMembersDescription = "The Pulumi Cloud usernames of the team's members.\n" +
 	"Pulumi Cloud adds the user who creates the team as a member, " +
 	"usually the owner of the access token that runs `pulumi up`.\n" +
-	"List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, " +
-	"and the next update to `members` removes them."
+	"For a \"pulumi\" team, the provider removes that user right after creating the team " +
+	"unless they are listed here."
 
 func (t *TeamInput) Annotate(a infer.Annotator) {
 	a.Describe(&t.Members, teamMembersDescription)
@@ -125,6 +125,9 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 	for _, memberToAdd := range req.Inputs.Members {
 		err = client.AddMemberToTeam(ctx, req.Inputs.OrganizationName, util.OrZero(req.Inputs.Name), memberToAdd)
 		if err != nil {
+			if req.Inputs.Type == teamTypePulumi {
+				members = removeCreatorAfterFailedCreate(ctx, client, req.Inputs, team.Name, members)
+			}
 			return infer.CreateResponse[TeamState]{
 				ID: teamURN,
 				Output: TeamState{
@@ -154,7 +157,19 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 	}
 	// Sort the members so the order is deterministic
 	slices.Sort(members) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
-	warnUndeclaredMembers(ctx, util.OrZero(req.Inputs.Name), req.Inputs.Members, members)
+	if req.Inputs.Type == teamTypePulumi {
+		members, err = removeUndeclaredMembers(
+			ctx, client, req.Inputs.OrganizationName, team.Name, req.Inputs.Members, members,
+		)
+		if err != nil {
+			return infer.CreateResponse[TeamState]{
+				ID:     teamURN,
+				Output: TeamState{TeamCore: req.Inputs.TeamCore, Members: members},
+			}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
+		}
+	} else {
+		warnUndeclaredMembers(ctx, util.OrZero(req.Inputs.Name), req.Inputs.Members, members)
+	}
 
 	return infer.CreateResponse[TeamState]{
 		ID: teamURN,
@@ -170,6 +185,51 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 			},
 		},
 	}, nil
+}
+
+// removeUndeclaredMembers removes the members Pulumi Cloud added to a new team that the program didn't declare,
+// which is the team's creator, so the team matches `members` from the start. It returns the remaining members.
+func removeUndeclaredMembers(
+	ctx context.Context,
+	client config.Client,
+	orgName, teamName string,
+	declared, actual []string,
+) ([]string, error) {
+	remaining := make([]string, 0, len(actual))
+	for i, username := range actual {
+		if slices.Contains(declared, username) { //nolint:govet // inline analyzer limitation on generic slices.
+			remaining = append(remaining, username)
+			continue
+		}
+		if err := client.DeleteMemberFromTeam(ctx, orgName, teamName, username); err != nil {
+			return append(remaining, actual[i:]...), fmt.Errorf(
+				"removing %q, who Pulumi Cloud added to team %q because they created it: %w", username, teamName, err)
+		}
+	}
+	return remaining, nil
+}
+
+// removeCreatorAfterFailedCreate removes the undeclared creator from a team whose create failed partway, because
+// Update only removes members it finds in state. It's best effort: on failure it returns the members it was given.
+func removeCreatorAfterFailedCreate(
+	ctx context.Context,
+	client config.Client,
+	inputs TeamInput,
+	teamName string,
+	added []string,
+) []string {
+	team, err := client.GetTeam(ctx, inputs.OrganizationName, teamName)
+	if err != nil || team == nil {
+		return added
+	}
+	actual := make([]string, 0, len(team.Members))
+	for _, m := range team.Members {
+		actual = append(actual, m.GithubLogin)
+	}
+	slices.Sort(actual) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
+	// On error, remaining still lists the creator, so state matches the team and the next update removes them.
+	remaining, _ := removeUndeclaredMembers(ctx, client, inputs.OrganizationName, teamName, inputs.Members, actual)
+	return remaining
 }
 
 // warnUndeclaredMembers warns about members Pulumi Cloud added to a new team that the program didn't declare,

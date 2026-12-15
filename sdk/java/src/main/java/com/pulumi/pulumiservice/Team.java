@@ -76,7 +76,7 @@ public class Team extends com.pulumi.resources.CustomResource {
     /**
      * The Pulumi Cloud usernames of the team&#39;s members.
      * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-     * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+     * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here.
      * 
      */
     @Export(name="members", refs={List.class,String.class}, tree="[0,1]")
@@ -85,7 +85,7 @@ public class Team extends com.pulumi.resources.CustomResource {
     /**
      * @return The Pulumi Cloud usernames of the team&#39;s members.
      * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-     * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+     * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here.
      * 
      */
     public Output<List<String>> members() {

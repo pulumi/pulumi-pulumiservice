@@ -1,0 +1,5 @@
+kind: bug-fixes
+body: '`Team` now removes the user Pulumi Cloud adds to a new `pulumi` team because they created it, unless `members` lists them, so `pulumi refresh` no longer reports them as a change and a later update no longer removes them unexpectedly'
+time: 2026-12-15T22:00:00.000000-03:00
+custom:
+    Issue: "1349"

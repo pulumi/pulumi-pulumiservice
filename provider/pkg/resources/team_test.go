@@ -3,10 +3,12 @@ package resources
 import (
 	"bytes"
 	"context"
+	"errors"
 	"log/slog"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/pulumi/pulumi-go-provider/infer"
 
@@ -23,8 +25,10 @@ const (
 type TeamClientMock struct {
 	config.Client
 	getTeamFunc func(ctx context.Context, orgName string, teamName string) (*pulumiapi.Team, error)
-	createdTeam *pulumiapi.Team
-	addedUsers  []string
+	createdTeam  *pulumiapi.Team
+	addedUsers   []string
+	removedUsers []string
+	unknownUser  string
 }
 
 func (c *TeamClientMock) CreateTeam(
@@ -37,7 +41,15 @@ func (c *TeamClientMock) CreateTeam(
 }
 
 func (c *TeamClientMock) AddMemberToTeam(_ context.Context, _, _, userName string) error {
+	if userName == c.unknownUser {
+		return errors.New("User '" + userName + "' not found")
+	}
 	c.addedUsers = append(c.addedUsers, userName)
+	return nil
+}
+
+func (c *TeamClientMock) DeleteMemberFromTeam(_ context.Context, _, _, userName string) error {
+	c.removedUsers = append(c.removedUsers, userName)
 	return nil
 }
 
@@ -146,36 +158,23 @@ func TestTeam(t *testing.T) {
 	})
 }
 
-func TestTeamCreateWarnsAboutUndeclaredMembers(t *testing.T) {
+func TestTeamCreateRemovesUndeclaredCreator(t *testing.T) {
 	const creator = "creator"
 	for _, tc := range []struct {
-		name     string
-		declared []string
-		wantWarn bool
+		name        string
+		declared    []string
+		wantMembers []string
+		wantRemoved []string
 	}{
-		{"creator left out", []string{gcMember1}, true},
-		{"no members declared", nil, true},
-		{"creator declared", []string{creator, gcMember1}, false},
+		{"creator left out", []string{gcMember1}, []string{gcMember1}, []string{creator}},
+		{"no members declared", nil, []string{}, []string{creator}},
+		{"creator declared", []string{creator, gcMember1}, []string{creator, gcMember1}, nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			var logs bytes.Buffer
-			previous := slog.Default()
-			slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
-			t.Cleanup(func() { slog.SetDefault(previous) })
-
-			client := &TeamClientMock{}
-			client.getTeamFunc = func(_ context.Context, _, teamName string) (*pulumiapi.Team, error) {
-				members := []pulumiapi.TeamMember{{GithubLogin: creator}}
-				for _, u := range client.addedUsers {
-					if u != creator {
-						members = append(members, pulumiapi.TeamMember{GithubLogin: u})
-					}
-				}
-				return &pulumiapi.Team{Name: teamName, Type: teamTypePulumi, Members: members}, nil
-			}
+			client := newCreatorTeamClient(creator)
 			ctx := config.WithMockClient(t.Context(), client)
 
-			_, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
+			resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
 				Inputs: TeamInput{
 					TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypePulumi, Name: new("test")},
 					Members:  tc.declared,
@@ -183,13 +182,64 @@ func TestTeamCreateWarnsAboutUndeclaredMembers(t *testing.T) {
 			})
 
 			assert.NoError(t, err)
-			if tc.wantWarn {
-				assert.Contains(t, logs.String(), `Pulumi Cloud added \"creator\" to team \"test\"`,
-					"expected a warning naming the undeclared creator")
-			} else {
-				assert.NotContains(t, logs.String(), "Pulumi Cloud added",
-					"expected no warning when the creator is declared")
-			}
+			assert.Equal(t, tc.wantRemoved, client.removedUsers)
+			assert.Equal(t, tc.wantMembers, resp.Output.Members)
 		})
 	}
+}
+
+func TestTeamCreateWarnsAboutUndeclaredGitHubMembers(t *testing.T) {
+	const creator = "creator"
+	var logs bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+
+	client := newCreatorTeamClient(creator)
+	ctx := config.WithMockClient(t.Context(), client)
+
+	resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
+		Inputs: TeamInput{
+			TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypeGitHub, Name: new("test"), GitHubTeamID: new(1.0)},
+		},
+	})
+
+	assert.NoError(t, err)
+	assert.Empty(t, client.removedUsers)
+	assert.Equal(t, []string{creator}, resp.Output.Members)
+	assert.Contains(t, logs.String(), `Pulumi Cloud added \"creator\" to team \"test\"`)
+}
+
+// newCreatorTeamClient mocks a Pulumi Cloud that adds the creator to every new team.
+func newCreatorTeamClient(creator string) *TeamClientMock {
+	client := &TeamClientMock{}
+	client.getTeamFunc = func(_ context.Context, _, teamName string) (*pulumiapi.Team, error) {
+		members := []pulumiapi.TeamMember{{GithubLogin: creator}}
+		for _, u := range client.addedUsers {
+			if u != creator {
+				members = append(members, pulumiapi.TeamMember{GithubLogin: u})
+			}
+		}
+		return &pulumiapi.Team{Name: teamName, Type: client.createdTeam.Type, Members: members}, nil
+	}
+	return client
+}
+
+func TestTeamCreateRemovesCreatorWhenAddingAMemberFails(t *testing.T) {
+	const creator = "creator"
+	client := newCreatorTeamClient(creator)
+	client.unknownUser = "not-found-user"
+	ctx := config.WithMockClient(t.Context(), client)
+
+	resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
+		Inputs: TeamInput{
+			TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypePulumi, Name: new("test")},
+			Members:  []string{gcMember1, "not-found-user"},
+		},
+	})
+
+	var initFailed infer.ResourceInitFailedError
+	require.ErrorAs(t, err, &initFailed)
+	assert.Equal(t, []string{creator}, client.removedUsers)
+	assert.Equal(t, []string{gcMember1}, resp.Output.Members)
 }

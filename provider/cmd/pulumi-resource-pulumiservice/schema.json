@@ -8296,7 +8296,7 @@
           "items": {
             "type": "string"
           },
-          "description": "The Pulumi Cloud usernames of the team's members.\nPulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.\nList that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them."
+          "description": "The Pulumi Cloud usernames of the team's members.\nPulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.\nFor a \"pulumi\" team, the provider removes that user right after creating the team unless they are listed here."
         },
         "name": {
           "type": "string",
@@ -8337,7 +8337,7 @@
           "items": {
             "type": "string"
           },
-          "description": "The Pulumi Cloud usernames of the team's members.\nPulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.\nList that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them."
+          "description": "The Pulumi Cloud usernames of the team's members.\nPulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.\nFor a \"pulumi\" team, the provider removes that user right after creating the team unless they are listed here."
         },
         "name": {
           "type": "string",

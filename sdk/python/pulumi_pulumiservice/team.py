@@ -36,7 +36,7 @@ class TeamArgs:
         :param pulumi.Input[_builtins.float] github_team_id: The GitHub ID of the team to mirror. Must be in the same GitHub organization that the Pulumi org is backed by. Required for "github" teams.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] members: The Pulumi Cloud usernames of the team's members.
                Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-               List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+               For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
         :param pulumi.Input[_builtins.str] name: The team's name, up to 100 characters. Only letters, digits, hyphens, underscores and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens. Only "pulumi" teams are auto-named.
         """
         pulumi.set(__self__, "organization_name", organization_name)
@@ -118,7 +118,7 @@ class TeamArgs:
         """
         The Pulumi Cloud usernames of the team's members.
         Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-        List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+        For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
         """
         return pulumi.get(self, "members")
 
@@ -174,7 +174,7 @@ class Team(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] github_team_id: The GitHub ID of the team to mirror. Must be in the same GitHub organization that the Pulumi org is backed by. Required for "github" teams.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] members: The Pulumi Cloud usernames of the team's members.
                Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-               List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+               For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
         :param pulumi.Input[_builtins.str] name: The team's name, up to 100 characters. Only letters, digits, hyphens, underscores and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens. Only "pulumi" teams are auto-named.
         :param pulumi.Input[_builtins.str] organization_name: The name of the Pulumi organization the team belongs to.
         :param pulumi.Input[_builtins.str] team_type: The type of team. Must be either `pulumi` or `github`.
@@ -310,7 +310,7 @@ class Team(pulumi.CustomResource):
         """
         The Pulumi Cloud usernames of the team's members.
         Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-        List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+        For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
         """
         return pulumi.get(self, "members")
 

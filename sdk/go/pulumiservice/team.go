@@ -36,7 +36,7 @@ type Team struct {
 	GithubTeamId pulumi.Float64PtrOutput `pulumi:"githubTeamId"`
 	// The Pulumi Cloud usernames of the team's members.
 	// Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-	// List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+	// For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
 	Members pulumi.StringArrayOutput `pulumi:"members"`
 	// The team's name, up to 100 characters. Only letters, digits, hyphens, underscores and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens. Only "pulumi" teams are auto-named.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
@@ -112,7 +112,7 @@ type teamArgs struct {
 	GithubTeamId *float64 `pulumi:"githubTeamId"`
 	// The Pulumi Cloud usernames of the team's members.
 	// Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-	// List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+	// For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
 	Members []string `pulumi:"members"`
 	// The team's name, up to 100 characters. Only letters, digits, hyphens, underscores and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens. Only "pulumi" teams are auto-named.
 	Name *string `pulumi:"name"`
@@ -132,7 +132,7 @@ type TeamArgs struct {
 	GithubTeamId pulumi.Float64PtrInput
 	// The Pulumi Cloud usernames of the team's members.
 	// Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-	// List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+	// For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
 	Members pulumi.StringArrayInput
 	// The team's name, up to 100 characters. Only letters, digits, hyphens, underscores and periods are allowed. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming). Characters that aren't allowed in the logical name are replaced with hyphens. Only "pulumi" teams are auto-named.
 	Name pulumi.StringPtrInput
@@ -246,7 +246,7 @@ func (o TeamOutput) GithubTeamId() pulumi.Float64PtrOutput {
 
 // The Pulumi Cloud usernames of the team's members.
 // Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-// List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+// For a "pulumi" team, the provider removes that user right after creating the team unless they are listed here.
 func (o TeamOutput) Members() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringArrayOutput { return v.Members }).(pulumi.StringArrayOutput)
 }
