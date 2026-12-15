@@ -1,0 +1,5 @@
+kind: bug-fixes
+body: '`OrganizationRole` now fails at preview when `permissions` use a scope this provider version doesn''t know, instead of saving the role without it'
+time: 2026-12-15T22:10:00.000000-03:00
+custom:
+    Issue: "1154"

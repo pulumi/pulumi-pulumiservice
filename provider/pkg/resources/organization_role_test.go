@@ -448,3 +448,29 @@ func TestOrganizationRoleCheck(t *testing.T) {
 			"Check must reject a descriptor with no `__type` discriminator")
 	})
 }
+
+func TestBuildPermissionDescriptorRejectsUnknownScopes(t *testing.T) {
+	permissions := map[string]any{
+		gcTypeMeta: "PermissionDescriptorGroup",
+		"entries": []any{
+			map[string]any{gcTypeMeta: "PermissionDescriptorAllow", gcPermissions: []any{"stack:read", "stack:teleport"}},
+			map[string]any{
+				gcTypeMeta: "PermissionDescriptorCondition",
+				"subNode": map[string]any{
+					gcTypeMeta:    "PermissionDescriptorAllow",
+					gcPermissions: []any{"environment:levitate", "stack:teleport"},
+				},
+			},
+		},
+	}
+
+	_, err := buildPermissionDescriptorForAPI(permissions)
+
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "would drop: environment:levitate, stack:teleport;")
+}
+
+func TestBuildPermissionDescriptorAcceptsKnownScopes(t *testing.T) {
+	_, err := buildPermissionDescriptorForAPI(testPermissions)
+	assert.NoError(t, err)
+}
