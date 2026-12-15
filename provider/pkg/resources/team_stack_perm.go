@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"strings"
 
+	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
 
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
@@ -48,6 +49,7 @@ var (
 	_ infer.CustomCreate[TeamStackPermissionInput, TeamStackPermissionState] = &TeamStackPermission{}
 	_ infer.CustomDelete[TeamStackPermissionState]                           = &TeamStackPermission{}
 	_ infer.CustomRead[TeamStackPermissionInput, TeamStackPermissionState]   = &TeamStackPermission{}
+	_ infer.CustomDiff[TeamStackPermissionInput, TeamStackPermissionState]   = &TeamStackPermission{}
 )
 
 func (*TeamStackPermission) Annotate(a infer.Annotator) {
@@ -75,6 +77,38 @@ func (i *TeamStackPermissionInput) Annotate(a infer.Annotator) {
 
 type TeamStackPermissionState struct {
 	TeamStackPermissionInput
+}
+
+// Diff replaces the grant on any change, deleting the old one first. Both grants are on the same team and stack,
+// so creating the new one first would let the delete remove it and leave the team with no access.
+func (*TeamStackPermission) Diff(
+	_ context.Context,
+	req infer.DiffRequest[TeamStackPermissionInput, TeamStackPermissionState],
+) (infer.DiffResponse, error) {
+	diff := map[string]p.PropertyDiff{}
+	add := func(key string) { diff[key] = p.PropertyDiff{Kind: p.UpdateReplace, InputDiff: true} }
+
+	if req.State.Organization != req.Inputs.Organization {
+		add(gcOrganization)
+	}
+	if req.State.Project != req.Inputs.Project {
+		add(gcProject)
+	}
+	if req.State.Stack != req.Inputs.Stack {
+		add(gcStack)
+	}
+	if req.State.Team != req.Inputs.Team {
+		add(gcTeam)
+	}
+	if req.State.Permission != req.Inputs.Permission {
+		add(permissionProperty)
+	}
+
+	return infer.DiffResponse{
+		HasChanges:          len(diff) > 0,
+		DetailedDiff:        diff,
+		DeleteBeforeReplace: true,
+	}, nil
 }
 
 func (*TeamStackPermission) Create(

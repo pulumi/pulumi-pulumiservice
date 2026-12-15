@@ -237,6 +237,11 @@ var apiCases = []apiCase{
 		PreviewOnly: true, // Integration IDs reference existing org-installed VCS apps.
 	},
 	{
+		Name:        "gitlab-instance",
+		Config:      gitlabInstanceConfig,
+		PreviewOnly: true, // Registering a GitLab instance needs the self-managed GitLab feature on the org.
+	},
+	{
 		Name:        "custom-vcs",
 		Config:      customVcsConfig,
 		PreviewOnly: true, // Custom VCS registration needs valid creds in the referenced ESC env.
@@ -552,6 +557,14 @@ func vcsIntegrationsConfig() map[string]string {
 		"gitlabIntegrationId":           "gl-" + suffix,
 		"bitbucketIntegrationId":        "bb-" + suffix,
 		"azureDevOpsIntegrationId":      "ado-" + suffix,
+	}
+}
+
+func gitlabInstanceConfig() map[string]string {
+	return map[string]string{
+		"organizationName": ServiceProviderTestOrg,
+		"instanceSuffix":   generateRandomFiveDigits(),
+		"gitlabUrl":        "https://gitlab.example.invalid",
 	}
 }
 

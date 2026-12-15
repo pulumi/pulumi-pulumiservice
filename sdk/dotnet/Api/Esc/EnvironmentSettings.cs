@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.PulumiService.Api.Esc
 {
     /// <summary>
-    /// Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Currently supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. Only the fields included in the request body are modified; omitted fields retain their current values.
+    /// Updates settings for a Pulumi ESC environment using a partial update (patch) approach. Supports toggling deletion protection via the deletionProtected field. When deletionProtected is set to true, the environment cannot be deleted until the setting is explicitly disabled. secretRotation.servicePrincipal selects the service principal the environment's secret rotations run as, for organizations whose rotations can run as one. Only the fields included in the request body are modified; omitted fields retain their current values.
     /// </summary>
     [PulumiServiceResourceType("pulumiservice:api/esc:EnvironmentSettings")]
     public partial class EnvironmentSettings : global::Pulumi.CustomResource
@@ -20,6 +20,12 @@ namespace Pulumi.PulumiService.Api.Esc
         /// </summary>
         [Output("deletionProtected")]
         public Output<bool> DeletionProtected { get; private set; } = null!;
+
+        /// <summary>
+        /// The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+        /// </summary>
+        [Output("secretRotation")]
+        public Output<object?> SecretRotation { get; private set; } = null!;
 
 
         /// <summary>
@@ -44,6 +50,10 @@ namespace Pulumi.PulumiService.Api.Esc
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "secretRotation",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -89,6 +99,22 @@ namespace Pulumi.PulumiService.Api.Esc
         /// </summary>
         [Input("projectName", required: true)]
         public Input<string> ProjectName { get; set; } = null!;
+
+        [Input("secretRotation")]
+        private Input<object>? _secretRotation;
+
+        /// <summary>
+        /// Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+        /// </summary>
+        public Input<object>? SecretRotation
+        {
+            get => _secretRotation;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _secretRotation = Output.Tuple<Input<object>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public EnvironmentSettingsArgs()
         {
