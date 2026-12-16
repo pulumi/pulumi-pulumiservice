@@ -108,7 +108,7 @@ func testRolePolicies() []AuthPolicyDefinition {
 		Decision:  AuthPolicyDecisionAllow,
 		TokenType: AuthPolicyTokenTypeOrganization,
 		RoleID:    &roleID,
-		Rules:     map[string]string{"repository": "my-org/repo"},
+		Rules:     map[string]string{gcRepository: "my-org/repo"},
 	}}
 }
 
@@ -120,7 +120,7 @@ func TestOidcIssuerCreateKeepsPolicyRoleID(t *testing.T) {
 		assert.Equal(t, gcMyOrg, org)
 		return &pulumiapi.OidcIssuerRegistrationResponse{ID: testOidcIssuerID, Name: req.Name, URL: req.URL}, nil
 	}
-	ctx := config.WithMockClient(context.Background(), mock)
+	ctx := config.WithMockClient(t.Context(), mock)
 
 	policies := testRolePolicies()
 	resp, err := (&OidcIssuer{}).Create(ctx, infer.CreateRequest[OidcIssuerInput]{
@@ -145,7 +145,7 @@ func TestOidcIssuerUpdateKeepsPolicyRoleID(t *testing.T) {
 		assert.Equal(t, testOidcIssuerID, issuerID)
 		return &pulumiapi.OidcIssuerRegistrationResponse{ID: issuerID, Name: *req.Name, URL: testOidcIssuerURL}, nil
 	}
-	ctx := config.WithMockClient(context.Background(), mock)
+	ctx := config.WithMockClient(t.Context(), mock)
 
 	policies := testRolePolicies()
 	resp, err := (&OidcIssuer{}).Update(ctx, infer.UpdateRequest[OidcIssuerInput, OidcIssuerState]{
