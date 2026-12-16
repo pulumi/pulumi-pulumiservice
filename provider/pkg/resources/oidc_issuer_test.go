@@ -340,3 +340,20 @@ func TestOidcIssuerReadKeepsUndeclaredThumbprintsOutOfInputs(t *testing.T) {
 		})
 	}
 }
+
+func TestOidcIssuerReadKeepsUndeclaredPoliciesOutOfInputs(t *testing.T) {
+	mock := newOidcIssuerClientMock(t)
+	defaultDeny := &pulumiapi.AuthPolicyDefinition{Decision: "deny", TokenType: "personal"}
+	mock.getPolicies = func(context.Context, string, string) (*pulumiapi.AuthPolicy, error) {
+		return &pulumiapi.AuthPolicy{ID: testAuthPolicyID, Definition: []*pulumiapi.AuthPolicyDefinition{defaultDeny}}, nil
+	}
+	ctx := config.WithMockClient(t.Context(), mock)
+
+	resp, err := (&OidcIssuer{}).Read(ctx, infer.ReadRequest[OidcIssuerInput, OidcIssuerState]{
+		ID:     oidcIssuerID(gcMyOrg, testOidcIssuerID),
+		Inputs: OidcIssuerInput{Organization: gcMyOrg},
+	})
+	require.NoError(t, err)
+	assert.Nil(t, resp.Inputs.Policies)
+	assert.Len(t, resp.State.Policies, 1)
+}

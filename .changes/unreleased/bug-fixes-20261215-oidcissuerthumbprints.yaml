@@ -1,5 +1,5 @@
 kind: bug-fixes
-body: Fixed updating an `OidcIssuer` created without `thumbprints`, which failed with "You must provide at least one thumbprint", and the `thumbprints` change `pulumi refresh` reported for such an issuer
+body: Fixed updating an `OidcIssuer` created without `thumbprints`, which failed with "You must provide at least one thumbprint", and the `thumbprints` and `policies` changes `pulumi refresh` reported for an issuer whose program leaves them out
 time: 2026-12-15T21:30:00.000000-03:00
 custom:
     Issue: "1370"

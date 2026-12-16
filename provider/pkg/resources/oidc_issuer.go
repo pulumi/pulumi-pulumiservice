@@ -331,10 +331,16 @@ func (*OidcIssuer) Read(
 
 	state := oidcIssuerStateFromAPI(orgName, *readResponse, authPolicy)
 	inputs := state.OidcIssuerInput
-	// A program that leaves thumbprints out gets the ones Pulumi Cloud picked; keep the input empty so the next
-	// update doesn't diff on them. Imports have no prior inputs and take the stored thumbprints.
-	if req.Inputs.Organization != "" && len(req.Inputs.Thumbprints) == 0 {
-		inputs.Thumbprints = nil
+	// A program that leaves thumbprints or policies out gets the ones Pulumi Cloud picked (the certificate's
+	// thumbprint, a default deny policy); keep those inputs empty so the next update doesn't diff on them.
+	// Imports have no prior inputs and take what's stored.
+	if req.Inputs.Organization != "" {
+		if len(req.Inputs.Thumbprints) == 0 {
+			inputs.Thumbprints = nil
+		}
+		if len(req.Inputs.Policies) == 0 {
+			inputs.Policies = nil
+		}
 	}
 	return infer.ReadResponse[OidcIssuerInput, OidcIssuerState]{
 		ID:     req.ID,
