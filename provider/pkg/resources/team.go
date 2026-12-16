@@ -74,7 +74,8 @@ const teamMembersDescription = "The Pulumi Cloud usernames of the team's members
 	"Pulumi Cloud adds the user who creates the team as a member, " +
 	"usually the owner of the access token that runs `pulumi up`.\n" +
 	"For a \"pulumi\" team, the provider removes that user right after creating the team " +
-	"unless they are listed here."
+	"unless they are listed here. A creator who isn't an organization admin then loses the rights " +
+	"of a team member, such as managing the team."
 
 func (t *TeamInput) Annotate(a infer.Annotator) {
 	a.Describe(&t.Members, teamMembersDescription)
@@ -125,8 +126,15 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 	for _, memberToAdd := range req.Inputs.Members {
 		err = client.AddMemberToTeam(ctx, req.Inputs.OrganizationName, util.OrZero(req.Inputs.Name), memberToAdd)
 		if err != nil {
+			reasons := []string{err.Error()}
 			if req.Inputs.Type == teamTypePulumi {
-				members = removeCreatorAfterFailedCreate(ctx, client, req.Inputs, team.Name, members)
+				// Record the team's actual members, its creator included, so the retry's update removes the creator
+				// after adding the rest.
+				if actual, readErr := teamMembers(ctx, client, req.Inputs.OrganizationName, team.Name); readErr != nil {
+					reasons = append(reasons, creatorUnknownReason(team.Name, readErr))
+				} else {
+					members = actual
+				}
 			}
 			return infer.CreateResponse[TeamState]{
 				ID: teamURN,
@@ -134,7 +142,7 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 					TeamCore: req.Inputs.TeamCore,
 					Members:  members,
 				},
-			}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
+			}, infer.ResourceInitFailedError{Reasons: reasons}
 		}
 		members = append(members, memberToAdd)
 	}
@@ -143,13 +151,17 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 	// including all new members that were added.
 	team, err = client.GetTeam(ctx, req.Inputs.OrganizationName, team.Name)
 	if err != nil {
+		reasons := []string{err.Error()}
+		if req.Inputs.Type == teamTypePulumi {
+			reasons = append(reasons, creatorUnknownReason(util.OrZero(req.Inputs.Name), err))
+		}
 		return infer.CreateResponse[TeamState]{
 			ID: teamURN,
 			Output: TeamState{
 				TeamCore: req.Inputs.TeamCore,
 				Members:  members,
 			},
-		}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
+		}, infer.ResourceInitFailedError{Reasons: reasons}
 	}
 	members = members[:0]
 	for _, v := range team.Members {
@@ -167,8 +179,6 @@ func (*Team) Create(ctx context.Context, req infer.CreateRequest[TeamInput]) (in
 				Output: TeamState{TeamCore: req.Inputs.TeamCore, Members: members},
 			}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
 		}
-	} else {
-		warnUndeclaredMembers(ctx, util.OrZero(req.Inputs.Name), req.Inputs.Members, members)
 	}
 
 	return infer.CreateResponse[TeamState]{
@@ -197,7 +207,7 @@ func removeUndeclaredMembers(
 ) ([]string, error) {
 	remaining := make([]string, 0, len(actual))
 	for i, username := range actual {
-		if slices.Contains(declared, username) { //nolint:govet // inline analyzer limitation on generic slices.
+		if containsFold(declared, username) {
 			remaining = append(remaining, username)
 			continue
 		}
@@ -209,43 +219,36 @@ func removeUndeclaredMembers(
 	return remaining, nil
 }
 
-// removeCreatorAfterFailedCreate removes the undeclared creator from a team whose create failed partway, because
-// Update only removes members it finds in state. It's best effort: on failure it returns the members it was given.
-func removeCreatorAfterFailedCreate(
-	ctx context.Context,
-	client config.Client,
-	inputs TeamInput,
-	teamName string,
-	added []string,
-) []string {
-	team, err := client.GetTeam(ctx, inputs.OrganizationName, teamName)
-	if err != nil || team == nil {
-		return added
+// teamMembers returns the team's members, sorted.
+func teamMembers(ctx context.Context, client config.Client, orgName, teamName string) ([]string, error) {
+	team, err := client.GetTeam(ctx, orgName, teamName)
+	if err != nil {
+		return nil, err
 	}
-	actual := make([]string, 0, len(team.Members))
+	if team == nil {
+		return nil, fmt.Errorf("team %q not found", teamName)
+	}
+	members := make([]string, 0, len(team.Members))
 	for _, m := range team.Members {
-		actual = append(actual, m.GithubLogin)
+		members = append(members, m.GithubLogin)
 	}
-	slices.Sort(actual) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
-	// On error, remaining still lists the creator, so state matches the team and the next update removes them.
-	remaining, _ := removeUndeclaredMembers(ctx, client, inputs.OrganizationName, teamName, inputs.Members, actual)
-	return remaining
+	slices.Sort(members) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
+	return members, nil
 }
 
-// warnUndeclaredMembers warns about members Pulumi Cloud added to a new team that the program didn't declare,
-// which is the team's creator. Members is the full membership, so the next update that changes it removes them.
-func warnUndeclaredMembers(ctx context.Context, teamName string, declared, actual []string) {
-	for _, username := range actual {
-		if slices.Contains(declared, username) { //nolint:govet // inline analyzer limitation on generic slices.
-			continue
+func creatorUnknownReason(teamName string, err error) string {
+	return fmt.Sprintf("couldn't read team %q to remove the user Pulumi Cloud added because they created it (%v); "+
+		"if `members` doesn't list them, run `pulumi refresh` and then `pulumi up` to remove them", teamName, err)
+}
+
+// containsFold reports whether usernames has username, ignoring case as Pulumi Cloud does.
+func containsFold(usernames []string, username string) bool {
+	for _, u := range usernames {
+		if strings.EqualFold(u, username) {
+			return true
 		}
-		p.GetLogger(ctx).Warningf(
-			"Pulumi Cloud added %q to team %q because they created it. "+
-				"Add them to `members` to keep them on the team: otherwise `pulumi refresh` shows them as a change, "+
-				"and the next update to `members` removes them.",
-			username, teamName,
-		)
 	}
+	return false
 }
 
 func (*Team) Check(ctx context.Context, req infer.CheckRequest) (infer.CheckResponse[TeamInput], error) {
@@ -398,65 +401,43 @@ func (*Team) Update(
 	}
 
 	// github teams can't manage membership.
-	members := make([]string, len(req.State.Members))
-	copy(members, req.State.Members)
-
-	// slices.* generic calls below: govet's inline analyzer can't infer type params; suppressed.
 	if !slices.Equal(req.Inputs.Members, req.State.Members) && req.Inputs.Type != teamTypeGitHub { //nolint:govet
-		for i := len(req.State.Members) - 1; i >= 0; i-- {
-			usernameToDelete := req.State.Members[i]
-			if !slices.Contains(req.Inputs.Members, usernameToDelete) { //nolint:govet
-				err := client.DeleteMemberFromTeam(
-					ctx,
-					req.Inputs.OrganizationName,
-					util.OrZero(req.Inputs.Name),
-					usernameToDelete,
-				)
-				if err != nil {
-					slices.Sort(members) //nolint:govet
-					// We have failed to delete a member, but we may
-					// have still done something. Report on what we
-					// did.
-					return infer.UpdateResponse[TeamState]{
-						Output: TeamState{
-							TeamCore: req.Inputs.TeamCore,
-							Members:  members,
-						},
-					}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
-				}
-				// Remove this user from our running list of members
-				if len(members) == 1 {
-					// If there is only one member left, we zero out our list
-					members = members[:0]
-				} else {
-					// Swap the current element with our last element, then pop the last element.
-					members[i] = members[len(members)-1]
-					members = members[:len(members)-1]
+		members := append([]string{}, req.State.Members...)
+		failed := func(err error) (infer.UpdateResponse[TeamState], error) {
+			slices.Sort(members) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
+			return infer.UpdateResponse[TeamState]{
+				Output: TeamState{TeamCore: req.Inputs.TeamCore, Members: members},
+			}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
+		}
+		// Add before removing, so a creator who isn't an org admin keeps the rights to add the others.
+		for _, username := range req.Inputs.Members {
+			if containsFold(req.State.Members, username) {
+				continue
+			}
+			if err := client.AddMemberToTeam(
+				ctx, req.Inputs.OrganizationName, util.OrZero(req.Inputs.Name), username,
+			); err != nil {
+				return failed(err)
+			}
+			members = append(members, username)
+		}
+		for _, username := range req.State.Members {
+			if containsFold(req.Inputs.Members, username) {
+				continue
+			}
+			if err := client.DeleteMemberFromTeam(
+				ctx, req.Inputs.OrganizationName, util.OrZero(req.Inputs.Name), username,
+			); err != nil {
+				return failed(err)
+			}
+			for i, u := range members {
+				if u == username {
+					members = append(members[:i], members[i+1:]...)
+					break
 				}
 			}
 		}
-
-		for _, usernameToAdd := range req.Inputs.Members {
-			if !slices.Contains(req.State.Members, usernameToAdd) { //nolint:govet
-				err := client.AddMemberToTeam(
-					ctx,
-					req.Inputs.OrganizationName,
-					util.OrZero(req.Inputs.Name),
-					usernameToAdd,
-				)
-				if err != nil {
-					slices.Sort(members) //nolint:govet
-					return infer.UpdateResponse[TeamState]{
-						Output: TeamState{
-							TeamCore: req.Inputs.TeamCore,
-							Members:  members,
-						},
-					}, infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
-				}
-				members = append(members, usernameToAdd)
-			}
-		}
-		slices.Sort(members) //nolint:govet
+		slices.Sort(members) //nolint:govet // inline analyzer limitation on generic slices.Sort; not a code defect.
 		req.Inputs.Members = members
 	}
 
