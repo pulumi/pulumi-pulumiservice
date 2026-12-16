@@ -303,6 +303,12 @@ func TestBuildRolePermissionsErrors(t *testing.T) {
 				Scopes:           []RbacAccountScope{RbacAccountScope("insights_account:fly")},
 			}},
 		}, "is not a cloud account scope"},
+		{"additional entry with an unknown scope", BuildRolePermissionsInput{
+			AdditionalEntries: []map[string]any{{
+				"__type":      "PermissionDescriptorAllow",
+				"Permissions": []any{permStackRead, "stack:future"},
+			}},
+		}, "additionalEntries[0]: scopes this version of the provider doesn't know, and would drop: stack:future"},
 		{"additional entry without __type", BuildRolePermissionsInput{
 			AdditionalEntries: []map[string]any{{"permissions": []any{permStackRead}}},
 		}, "additionalEntries[0]"},

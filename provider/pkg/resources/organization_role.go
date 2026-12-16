@@ -441,7 +441,7 @@ func orgRoleStateFromAPI(
 func buildPermissionDescriptorForAPI(
 	permissions map[string]any,
 ) (apitype.PermissionDescriptor, error) {
-	if unknown := unknownScopes(permissions); len(unknown) > 0 {
+	if unknown := UnknownScopes(permissions); len(unknown) > 0 {
 		return nil, fmt.Errorf(
 			"permissions use scopes this version of the provider doesn't know, and would drop: %s; "+
 				"upgrade the provider to use them",
@@ -462,14 +462,15 @@ func buildPermissionDescriptorForAPI(
 	return details, nil
 }
 
-// unknownScopes returns the scopes in a descriptor tree's "permissions" lists that the pinned Cloud SDK doesn't
-// recognize. The SDK's unmarshaller drops those silently, so the role would be saved without them.
-func unknownScopes(node any) []string {
+// UnknownScopes returns the scopes in a descriptor tree's "permissions" lists that the pinned Cloud SDK doesn't
+// recognize. The SDK's unmarshaller drops those silently, so the role would be saved without them. Keys match
+// case-insensitively, as encoding/json does.
+func UnknownScopes(node any) []string {
 	var unknown []string
 	switch n := node.(type) {
 	case map[string]any:
 		for key, child := range n {
-			if key == "permissions" {
+			if strings.EqualFold(key, gcPermissions) {
 				if list, ok := child.([]any); ok {
 					for _, scope := range list {
 						if s, ok := scope.(string); ok && !apitype.RbacPermission(s).IsValid() {
@@ -479,11 +480,11 @@ func unknownScopes(node any) []string {
 					continue
 				}
 			}
-			unknown = append(unknown, unknownScopes(child)...)
+			unknown = append(unknown, UnknownScopes(child)...)
 		}
 	case []any:
 		for _, child := range n {
-			unknown = append(unknown, unknownScopes(child)...)
+			unknown = append(unknown, UnknownScopes(child)...)
 		}
 	}
 	slices.Sort(unknown)

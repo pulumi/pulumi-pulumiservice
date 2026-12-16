@@ -67,6 +67,11 @@ func mustParseDescriptor(t *testing.T, wireJSON string) apitype.PermissionDescri
 	return d
 }
 
+const (
+	gcStackRead     = "stack:read"
+	gcStackTeleport = "stack:teleport"
+)
+
 var testPermissions = map[string]any{
 	gcTypeMeta:    gcAllow,
 	gcPermissions: []any{"stack:read"},
@@ -454,12 +459,12 @@ func TestBuildPermissionDescriptorRejectsUnknownScopes(t *testing.T) {
 	permissions := map[string]any{
 		gcTypeMeta: "PermissionDescriptorGroup",
 		"entries": []any{
-			map[string]any{gcTypeMeta: gcAllow, gcPermissions: []any{"stack:read", "stack:teleport"}},
+			map[string]any{gcTypeMeta: gcAllow, gcPermissions: []any{gcStackRead, gcStackTeleport}},
 			map[string]any{
 				gcTypeMeta: "PermissionDescriptorCondition",
 				"subNode": map[string]any{
 					gcTypeMeta:    gcAllow,
-					gcPermissions: []any{"environment:levitate", "stack:teleport"},
+					gcPermissions: []any{"environment:levitate", gcStackTeleport},
 				},
 			},
 		},
@@ -474,4 +479,59 @@ func TestBuildPermissionDescriptorRejectsUnknownScopes(t *testing.T) {
 func TestBuildPermissionDescriptorAcceptsKnownScopes(t *testing.T) {
 	_, err := buildPermissionDescriptorForAPI(testPermissions)
 	assert.NoError(t, err)
+}
+
+func TestOrganizationRoleRejectsUnknownScopes(t *testing.T) {
+	// "Permissions" checks that the key matches case-insensitively, as the SDK's unmarshaller does.
+	unknown := map[string]any{gcTypeMeta: gcAllow, "Permissions": []any{gcStackRead, gcStackTeleport}}
+	core := OrganizationRoleCore{OrganizationName: gcAcme, Name: gcReadOnly, Permissions: unknown}
+	mock := &orgRoleClientMock{
+		create: func(context.Context, string, apitype.PermissionDescriptorBase) (*apitype.PermissionDescriptorRecord, error) {
+			t.Fatal("Create must not call the API")
+			return nil, nil
+		},
+		update: func(
+			context.Context, string, string, apitype.UpdateRoleRequest,
+		) (*apitype.PermissionDescriptorRecord, error) {
+			t.Fatal("Update must not call the API")
+			return nil, nil
+		},
+	}
+	ctx := config.WithMockClient(t.Context(), mock)
+	r := &OrganizationRole{}
+
+	t.Run("check", func(t *testing.T) {
+		resp, err := r.Check(ctx, infer.CheckRequest{NewInputs: property.NewMap(map[string]property.Value{
+			gcOrganizationName: property.New(gcAcme),
+			gcName:             property.New(gcReadOnly),
+			gcPermissions: property.New(map[string]property.Value{
+				gcTypeMeta: property.New(gcAllow),
+				"Permissions": property.New([]property.Value{
+					property.New(gcStackRead), property.New(gcStackTeleport),
+				}),
+			}),
+		})})
+		require.NoError(t, err)
+		require.Len(t, resp.Failures, 1)
+		assert.Equal(t, gcPermissions, resp.Failures[0].Property)
+		assert.Contains(t, resp.Failures[0].Reason, "would drop: stack:teleport;")
+	})
+
+	t.Run("create", func(t *testing.T) {
+		_, err := r.Create(ctx, infer.CreateRequest[OrganizationRoleInput]{
+			Inputs: OrganizationRoleInput{OrganizationRoleCore: core},
+		})
+		require.ErrorContains(t, err, "would drop: stack:teleport;")
+	})
+
+	t.Run("update", func(t *testing.T) {
+		_, err := r.Update(ctx, infer.UpdateRequest[OrganizationRoleInput, OrganizationRoleState]{
+			Inputs: OrganizationRoleInput{OrganizationRoleCore: core},
+			State: OrganizationRoleState{
+				OrganizationRoleCore: OrganizationRoleCore{OrganizationName: gcAcme},
+				RoleId:               testRoleID,
+			},
+		})
+		require.ErrorContains(t, err, "would drop: stack:teleport;")
+	})
 }
