@@ -41,9 +41,9 @@ type OidcIssuer struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Organization name.
 	Organization pulumi.StringOutput `pulumi:"organization"`
-	// The auth policies for this Oidc Issuer.
+	// The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
 	Policies AuthPolicyDefinitionArrayOutput `pulumi:"policies"`
-	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
 	Thumbprints pulumi.StringArrayOutput `pulumi:"thumbprints"`
 	// The OIDC issuer URL.
 	Url pulumi.StringOutput `pulumi:"url"`
@@ -112,9 +112,9 @@ type oidcIssuerArgs struct {
 	Name *string `pulumi:"name"`
 	// Organization name.
 	Organization string `pulumi:"organization"`
-	// The auth policies for this Oidc Issuer.
+	// The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
 	Policies []AuthPolicyDefinition `pulumi:"policies"`
-	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
 	Thumbprints []string `pulumi:"thumbprints"`
 	// The OIDC issuer URL.
 	Url string `pulumi:"url"`
@@ -128,9 +128,9 @@ type OidcIssuerArgs struct {
 	Name pulumi.StringPtrInput
 	// Organization name.
 	Organization pulumi.StringInput
-	// The auth policies for this Oidc Issuer.
+	// The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
 	Policies AuthPolicyDefinitionArrayInput
-	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+	// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
 	Thumbprints pulumi.StringArrayInput
 	// The OIDC issuer URL.
 	Url pulumi.StringInput
@@ -238,12 +238,12 @@ func (o OidcIssuerOutput) Organization() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcIssuer) pulumi.StringOutput { return v.Organization }).(pulumi.StringOutput)
 }
 
-// The auth policies for this Oidc Issuer.
+// The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
 func (o OidcIssuerOutput) Policies() AuthPolicyDefinitionArrayOutput {
 	return o.ApplyT(func(v *OidcIssuer) AuthPolicyDefinitionArrayOutput { return v.Policies }).(AuthPolicyDefinitionArrayOutput)
 }
 
-// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+// The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
 func (o OidcIssuerOutput) Thumbprints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcIssuer) pulumi.StringArrayOutput { return v.Thumbprints }).(pulumi.StringArrayOutput)
 }

@@ -17,6 +17,7 @@ package resources
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -325,45 +326,75 @@ func TestOidcIssuerUpdateSendsDeclaredThumbprints(t *testing.T) {
 	assert.Equal(t, declared, *req.Thumbprints)
 }
 
-func TestOidcIssuerReadKeepsUndeclaredThumbprintsOutOfInputs(t *testing.T) {
+func TestOidcIssuerReadInputs(t *testing.T) {
+	stored := []string{testThumbprint}
+	defaultDeny := []AuthPolicyDefinition{{Decision: AuthPolicyDecisionDeny, TokenType: "personal"}}
+	declared := testRolePolicies()
+	liveDefault := []*pulumiapi.AuthPolicyDefinition{{Decision: "deny", TokenType: "personal"}}
+	liveDeclared := []*pulumiapi.AuthPolicyDefinition{{
+		Decision:  "allow",
+		TokenType: gcOrganization,
+		RoleID:    declared[0].RoleID,
+		Rules:     declared[0].Rules,
+	}}
+	liveChanged := append(slices.Clone(liveDefault), &pulumiapi.AuthPolicyDefinition{Decision: "allow", TokenType: gcTeam})
+
 	for _, tc := range []struct {
-		name       string
-		prior      OidcIssuerInput
-		wantInputs []string
+		name            string
+		prior           OidcIssuerInput
+		priorState      OidcIssuerState
+		live            []*pulumiapi.AuthPolicyDefinition
+		wantThumbprints []string
+		wantPolicies    []AuthPolicyDefinition
 	}{
-		{"declared none", OidcIssuerInput{Organization: gcMyOrg}, nil},
-		{"declared some", OidcIssuerInput{Organization: gcMyOrg, Thumbprints: []string{"old"}}, []string{testThumbprint}},
-		{"import", OidcIssuerInput{}, []string{testThumbprint}},
+		{
+			name:       "declared none, unchanged",
+			prior:      OidcIssuerInput{Organization: gcMyOrg},
+			priorState: OidcIssuerState{Thumbprints: stored, Policies: defaultDeny},
+			live:       liveDefault,
+		},
+		{
+			name:            "declared none, changed outside Pulumi",
+			prior:           OidcIssuerInput{Organization: gcMyOrg},
+			priorState:      OidcIssuerState{Thumbprints: []string{"old"}, Policies: defaultDeny},
+			live:            liveChanged,
+			wantThumbprints: stored,
+			wantPolicies: append(slices.Clone(defaultDeny),
+				AuthPolicyDefinition{Decision: AuthPolicyDecisionAllow, TokenType: gcTeam}),
+		},
+		{
+			name:            "declared some",
+			prior:           OidcIssuerInput{Organization: gcMyOrg, Thumbprints: stored, Policies: declared},
+			priorState:      OidcIssuerState{Thumbprints: stored, Policies: declared},
+			live:            liveDeclared,
+			wantThumbprints: stored,
+			wantPolicies:    declared,
+		},
+		{
+			name:            "import",
+			live:            liveDefault,
+			wantThumbprints: stored,
+			wantPolicies:    defaultDeny,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			ctx := config.WithMockClient(t.Context(), newOidcIssuerClientMock(t))
+			mock := newOidcIssuerClientMock(t)
+			mock.getPolicies = func(context.Context, string, string) (*pulumiapi.AuthPolicy, error) {
+				return &pulumiapi.AuthPolicy{ID: testAuthPolicyID, Definition: tc.live}, nil
+			}
+			ctx := config.WithMockClient(t.Context(), mock)
 
 			resp, err := (&OidcIssuer{}).Read(ctx, infer.ReadRequest[OidcIssuerInput, OidcIssuerState]{
 				ID:     oidcIssuerID(gcMyOrg, testOidcIssuerID),
 				Inputs: tc.prior,
+				State:  tc.priorState,
 			})
 			require.NoError(t, err)
-			assert.Equal(t, tc.wantInputs, resp.Inputs.Thumbprints)
-			assert.Equal(t, []string{testThumbprint}, resp.State.Thumbprints)
+			assert.Equal(t, tc.wantThumbprints, resp.Inputs.Thumbprints)
+			assert.Equal(t, tc.wantPolicies, resp.Inputs.Policies)
+			assert.Equal(t, stored, resp.State.Thumbprints)
 		})
 	}
-}
-
-func TestOidcIssuerReadKeepsUndeclaredPoliciesOutOfInputs(t *testing.T) {
-	mock := newOidcIssuerClientMock(t)
-	defaultDeny := &pulumiapi.AuthPolicyDefinition{Decision: "deny", TokenType: "personal"}
-	mock.getPolicies = func(context.Context, string, string) (*pulumiapi.AuthPolicy, error) {
-		return &pulumiapi.AuthPolicy{ID: testAuthPolicyID, Definition: []*pulumiapi.AuthPolicyDefinition{defaultDeny}}, nil
-	}
-	ctx := config.WithMockClient(t.Context(), mock)
-
-	resp, err := (&OidcIssuer{}).Read(ctx, infer.ReadRequest[OidcIssuerInput, OidcIssuerState]{
-		ID:     oidcIssuerID(gcMyOrg, testOidcIssuerID),
-		Inputs: OidcIssuerInput{Organization: gcMyOrg},
-	})
-	require.NoError(t, err)
-	assert.Nil(t, resp.Inputs.Policies)
-	assert.Len(t, resp.State.Policies, 1)
 }
 
 var errOidcTestAPI = errors.New("api error")

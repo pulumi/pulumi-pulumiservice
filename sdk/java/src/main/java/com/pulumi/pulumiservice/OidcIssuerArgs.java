@@ -65,14 +65,14 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The auth policies for this Oidc Issuer.
+     * The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer&#39;s policies as they are.
      * 
      */
     @Import(name="policies")
     private @Nullable Output<List<AuthPolicyDefinitionArgs>> policies;
 
     /**
-     * @return The auth policies for this Oidc Issuer.
+     * @return The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer&#39;s policies as they are.
      * 
      */
     public Optional<Output<List<AuthPolicyDefinitionArgs>>> policies() {
@@ -80,14 +80,14 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+     * The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer&#39;s thumbprints as they are.
      * 
      */
     @Import(name="thumbprints")
     private @Nullable Output<List<String>> thumbprints;
 
     /**
-     * @return The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+     * @return The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer&#39;s thumbprints as they are.
      * 
      */
     public Optional<Output<List<String>>> thumbprints() {
@@ -202,7 +202,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policies The auth policies for this Oidc Issuer.
+         * @param policies The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer&#39;s policies as they are.
          * 
          * @return builder
          * 
@@ -213,7 +213,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policies The auth policies for this Oidc Issuer.
+         * @param policies The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer&#39;s policies as they are.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policies The auth policies for this Oidc Issuer.
+         * @param policies The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer&#39;s policies as they are.
          * 
          * @return builder
          * 
@@ -233,7 +233,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer&#39;s thumbprints as they are.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer&#39;s thumbprints as they are.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class OidcIssuerArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+         * @param thumbprints The thumbprints of issuer&#39;s TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer&#39;s thumbprints as they are.
          * 
          * @return builder
          * 

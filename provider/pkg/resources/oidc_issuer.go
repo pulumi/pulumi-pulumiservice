@@ -17,6 +17,8 @@ package resources
 import (
 	"context"
 	"fmt"
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/pulumi/pulumi-go-provider/infer"
@@ -33,6 +35,7 @@ var (
 	_ infer.CustomUpdate[OidcIssuerInput, OidcIssuerState] = &OidcIssuer{}
 	_ infer.CustomDelete[OidcIssuerState]                  = &OidcIssuer{}
 	_ infer.CustomRead[OidcIssuerInput, OidcIssuerState]   = &OidcIssuer{}
+	_ infer.CustomStateMigrations[OidcIssuerState]         = &OidcIssuer{}
 )
 
 func (*OidcIssuer) Annotate(a infer.Annotator) {
@@ -139,8 +142,11 @@ type OidcIssuerInput struct {
 const (
 	thumbprintsDescription = "The thumbprints of issuer's TLS certificates. By default, Pulumi will store the " +
 		"thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple " +
-		"certificates to serve content, it is required to manually configure these."
-	policiesDescription = "The auth policies for this Oidc Issuer."
+		"certificates to serve content, it is required to manually configure these. If you leave thumbprints out, " +
+		"or remove them from your program later, the provider leaves the issuer's thumbprints as they are."
+	policiesDescription = "The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you " +
+		"leave policies out, or remove them from your program later, the provider leaves the issuer's policies as " +
+		"they are."
 )
 
 func (i *OidcIssuerInput) Annotate(a infer.Annotator) {
@@ -185,12 +191,39 @@ func (s *OidcIssuerState) Annotate(a infer.Annotator) {
 
 // newOidcIssuerState builds the state from a set of inputs, populating the
 // required output fields that shadow their optional input counterparts.
+// The required outputs are never nil: infer leaves a nil slice out of the saved state, and a state without them
+// fails to decode on the next update or delete.
 func newOidcIssuerState(input OidcIssuerInput) OidcIssuerState {
-	return OidcIssuerState{
+	state := OidcIssuerState{
 		OidcIssuerInput: input,
 		Thumbprints:     input.Thumbprints,
 		Policies:        input.Policies,
 	}
+	if state.Thumbprints == nil {
+		state.Thumbprints = []string{}
+	}
+	if state.Policies == nil {
+		state.Policies = []AuthPolicyDefinition{}
+	}
+	return state
+}
+
+// StateMigrations fills in thumbprints and policies for state that lacks them, which earlier versions wrote when
+// Pulumi Cloud returned none.
+func (*OidcIssuer) StateMigrations(context.Context) []infer.StateMigrationFunc[OidcIssuerState] {
+	return []infer.StateMigrationFunc[OidcIssuerState]{
+		infer.StateMigration(migrateOidcIssuerMissingOutputs),
+	}
+}
+
+func migrateOidcIssuerMissingOutputs(
+	_ context.Context, old OidcIssuerInput,
+) (infer.MigrationResult[OidcIssuerState], error) {
+	if old.Thumbprints != nil && old.Policies != nil {
+		return infer.MigrationResult[OidcIssuerState]{}, nil
+	}
+	state := newOidcIssuerState(old)
+	return infer.MigrationResult[OidcIssuerState]{Result: &state}, nil
 }
 
 func (*OidcIssuer) Create(
@@ -232,12 +265,12 @@ func (*OidcIssuer) Create(
 
 	id := oidcIssuerID(req.Inputs.Organization, registerResponse.ID)
 	state := oidcIssuerStateFromAPI(req.Inputs.Organization, *registerResponse, authPolicy)
-	if state.Thumbprints, err = storedThumbprints(
-		ctx, client, req.Inputs.Organization, registerResponse.ID, state.Thumbprints,
-	); err != nil {
+	thumbprints, err := storedThumbprints(ctx, client, req.Inputs.Organization, registerResponse.ID, state.Thumbprints)
+	if err != nil {
 		return infer.CreateResponse[OidcIssuerState]{ID: id, Output: state},
 			infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
 	}
+	state.Thumbprints = thumbprints
 	return infer.CreateResponse[OidcIssuerState]{ID: id, Output: state}, nil
 }
 
@@ -246,9 +279,15 @@ func (*OidcIssuer) Update(
 	req infer.UpdateRequest[OidcIssuerInput, OidcIssuerState],
 ) (infer.UpdateResponse[OidcIssuerState], error) {
 	if req.DryRun {
-		return infer.UpdateResponse[OidcIssuerState]{
-			Output: newOidcIssuerState(req.Inputs),
-		}, nil
+		// An update leaves thumbprints and policies the program omits as they are, so the preview does too.
+		output := newOidcIssuerState(req.Inputs)
+		if len(req.Inputs.Thumbprints) == 0 {
+			output.Thumbprints = req.State.Thumbprints
+		}
+		if len(req.Inputs.Policies) == 0 {
+			output.Policies = req.State.Policies
+		}
+		return infer.UpdateResponse[OidcIssuerState]{Output: output}, nil
 	}
 
 	_, issuerID, err := splitOidcIssuerID(req.ID)
@@ -283,11 +322,11 @@ func (*OidcIssuer) Update(
 	}
 
 	state := oidcIssuerStateFromAPI(req.Inputs.Organization, *updateResponse, authPolicy)
-	if state.Thumbprints, err = storedThumbprints(
-		ctx, client, req.Inputs.Organization, issuerID, state.Thumbprints,
-	); err != nil {
+	thumbprints, err := storedThumbprints(ctx, client, req.Inputs.Organization, issuerID, state.Thumbprints)
+	if err != nil {
 		return infer.UpdateResponse[OidcIssuerState]{}, err
 	}
+	state.Thumbprints = thumbprints
 	return infer.UpdateResponse[OidcIssuerState]{Output: state}, nil
 }
 
@@ -330,17 +369,16 @@ func (*OidcIssuer) Read(
 	}
 
 	state := oidcIssuerStateFromAPI(orgName, *readResponse, authPolicy)
-	inputs := state.OidcIssuerInput
 	// A program that leaves thumbprints or policies out gets the ones Pulumi Cloud picked (the certificate's
-	// thumbprint, a default deny policy); keep those inputs empty so the next update doesn't diff on them.
-	// Imports have no prior inputs and take what's stored.
-	if req.Inputs.Organization != "" {
-		if len(req.Inputs.Thumbprints) == 0 {
-			inputs.Thumbprints = nil
-		}
-		if len(req.Inputs.Policies) == 0 {
-			inputs.Policies = nil
-		}
+	// thumbprint, a default deny policy). While Pulumi Cloud still has what the last update stored, keep the
+	// program's inputs so the next update doesn't diff on them; a change made outside Pulumi shows as drift.
+	// Imports have no prior state and take what's stored.
+	inputs := state.OidcIssuerInput
+	if slices.Equal(req.State.Thumbprints, state.Thumbprints) {
+		inputs.Thumbprints = req.Inputs.Thumbprints
+	}
+	if samePolicies(req.State.Policies, state.Policies) {
+		inputs.Policies = req.Inputs.Policies
 	}
 	return infer.ReadResponse[OidcIssuerInput, OidcIssuerState]{
 		ID:     req.ID,
@@ -429,6 +467,19 @@ func (i *OidcIssuerInput) toUpdateRequest() pulumiapi.OidcIssuerUpdateRequest {
 		req.Thumbprints = &i.Thumbprints
 	}
 	return req
+}
+
+func samePolicies(a, b []AuthPolicyDefinition) bool {
+	return slices.EqualFunc(a, b, func(x, y AuthPolicyDefinition) bool {
+		return x.Decision == y.Decision &&
+			x.TokenType == y.TokenType &&
+			util.OrZero(x.TeamName) == util.OrZero(y.TeamName) &&
+			util.OrZero(x.UserLogin) == util.OrZero(y.UserLogin) &&
+			util.OrZero(x.RunnerID) == util.OrZero(y.RunnerID) &&
+			util.OrZero(x.RoleID) == util.OrZero(y.RoleID) &&
+			slices.Equal(x.AuthorizedPermissions, y.AuthorizedPermissions) &&
+			maps.Equal(x.Rules, y.Rules)
+	})
 }
 
 func policiesToAPIRequest(policies []AuthPolicyDefinition) pulumiapi.AuthPolicyUpdateRequest {

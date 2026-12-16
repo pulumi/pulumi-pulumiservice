@@ -35,8 +35,8 @@ class OidcIssuerArgs:
         :param pulumi.Input[_builtins.str] url: The OIDC issuer URL.
         :param pulumi.Input[_builtins.int] max_expiration_seconds: The maximum duration of the Pulumi access token working after an exchange, specified in seconds.
         :param pulumi.Input[_builtins.str] name: Issuer name, up to 255 characters. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
-        :param pulumi.Input[Sequence[pulumi.Input['AuthPolicyDefinitionArgs']]] policies: The auth policies for this Oidc Issuer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprints: The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+        :param pulumi.Input[Sequence[pulumi.Input['AuthPolicyDefinitionArgs']]] policies: The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprints: The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
         """
         pulumi.set(__self__, "organization", organization)
         pulumi.set(__self__, "url", url)
@@ -101,7 +101,7 @@ class OidcIssuerArgs:
     @pulumi.getter
     def policies(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AuthPolicyDefinitionArgs']]]]:
         """
-        The auth policies for this Oidc Issuer.
+        The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
         """
         return pulumi.get(self, "policies")
 
@@ -113,7 +113,7 @@ class OidcIssuerArgs:
     @pulumi.getter
     def thumbprints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+        The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
         """
         return pulumi.get(self, "thumbprints")
 
@@ -159,8 +159,8 @@ class OidcIssuer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_expiration_seconds: The maximum duration of the Pulumi access token working after an exchange, specified in seconds.
         :param pulumi.Input[_builtins.str] name: Issuer name, up to 255 characters. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
         :param pulumi.Input[_builtins.str] organization: Organization name.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AuthPolicyDefinitionArgs', 'AuthPolicyDefinitionArgsDict', 'outputs.AuthPolicyDefinition']]]] policies: The auth policies for this Oidc Issuer.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprints: The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AuthPolicyDefinitionArgs', 'AuthPolicyDefinitionArgsDict', 'outputs.AuthPolicyDefinition']]]] policies: The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprints: The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
         :param pulumi.Input[_builtins.str] url: The OIDC issuer URL.
         """
         ...
@@ -294,7 +294,7 @@ class OidcIssuer(pulumi.CustomResource):
     @pulumi.getter
     def policies(self) -> pulumi.Output[Sequence['outputs.AuthPolicyDefinition']]:
         """
-        The auth policies for this Oidc Issuer.
+        The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
         """
         return pulumi.get(self, "policies")
 
@@ -302,7 +302,7 @@ class OidcIssuer(pulumi.CustomResource):
     @pulumi.getter
     def thumbprints(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+        The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
         """
         return pulumi.get(self, "thumbprints")
 

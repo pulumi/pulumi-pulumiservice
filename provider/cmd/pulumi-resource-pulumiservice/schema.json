@@ -7439,14 +7439,14 @@
           "items": {
             "$ref": "#/types/pulumiservice:index:AuthPolicyDefinition"
           },
-          "description": "The auth policies for this Oidc Issuer."
+          "description": "The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are."
         },
         "thumbprints": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these."
+          "description": "The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are."
         },
         "url": {
           "type": "string",
@@ -7480,14 +7480,14 @@
           "items": {
             "$ref": "#/types/pulumiservice:index:AuthPolicyDefinition"
           },
-          "description": "The auth policies for this Oidc Issuer."
+          "description": "The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are."
         },
         "thumbprints": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these."
+          "description": "The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are."
         },
         "url": {
           "type": "string",
