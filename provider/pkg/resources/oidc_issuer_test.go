@@ -16,6 +16,7 @@ package resources
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -34,6 +35,7 @@ const (
 	testAuthPolicyID   = "policy-1"
 	testPolicyRoleID   = "role-456"
 	testThumbprint     = "stored-thumbprint"
+	testDeclared       = "declared"
 )
 
 type oidcIssuerClientMock struct {
@@ -49,6 +51,12 @@ type oidcIssuerClientMock struct {
 	updatePolicies func(
 		ctx context.Context, org, policyID string, req pulumiapi.AuthPolicyUpdateRequest,
 	) (*pulumiapi.AuthPolicy, error)
+	deleted []string
+}
+
+func (c *oidcIssuerClientMock) DeleteOidcIssuer(_ context.Context, _, issuerID string) error {
+	c.deleted = append(c.deleted, issuerID)
+	return nil
 }
 
 func (c *oidcIssuerClientMock) RegisterOidcIssuer(
@@ -311,7 +319,7 @@ func TestOidcIssuerUpdateWithoutThumbprintsKeepsStoredOnes(t *testing.T) {
 }
 
 func TestOidcIssuerUpdateSendsDeclaredThumbprints(t *testing.T) {
-	declared := []string{"declared"}
+	declared := []string{testDeclared}
 	req := (&OidcIssuerInput{Name: testOidcIssuerName, Thumbprints: declared}).toUpdateRequest()
 	require.NotNil(t, req.Thumbprints)
 	assert.Equal(t, declared, *req.Thumbprints)
@@ -356,4 +364,181 @@ func TestOidcIssuerReadKeepsUndeclaredPoliciesOutOfInputs(t *testing.T) {
 	require.NoError(t, err)
 	assert.Nil(t, resp.Inputs.Policies)
 	assert.Len(t, resp.State.Policies, 1)
+}
+
+var errOidcTestAPI = errors.New("api error")
+
+// registerWithoutThumbprints registers an issuer the way Pulumi Cloud answers when the program sets no thumbprints.
+func registerWithoutThumbprints(
+	_ context.Context, _ string, req pulumiapi.OidcIssuerRegistrationRequest,
+) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+	return &pulumiapi.OidcIssuerRegistrationResponse{ID: testOidcIssuerID, Name: req.Name, URL: req.URL}, nil
+}
+
+func TestOidcIssuerCreateFailures(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		policies  []AuthPolicyDefinition
+		breakMock func(*oidcIssuerClientMock)
+		wantErr   string
+		wantInit  bool
+	}{
+		{
+			name:     "policy update rejected",
+			policies: testRolePolicies(),
+			breakMock: func(m *oidcIssuerClientMock) {
+				m.updatePolicies = func(
+					context.Context, string, string, pulumiapi.AuthPolicyUpdateRequest,
+				) (*pulumiapi.AuthPolicy, error) {
+					return nil, errOidcTestAPI
+				}
+			},
+			wantErr: "error updating auth policies",
+		},
+		{
+			name:     "policy read back fails",
+			policies: testRolePolicies(),
+			breakMock: func(m *oidcIssuerClientMock) {
+				get := m.getPolicies
+				calls := 0
+				m.getPolicies = func(ctx context.Context, org, issuerID string) (*pulumiapi.AuthPolicy, error) {
+					calls++
+					if calls > 1 {
+						return nil, errOidcTestAPI
+					}
+					return get(ctx, org, issuerID)
+				}
+			},
+			wantErr: "error retrieving auth policies",
+		},
+		{
+			name: "issuer read back fails",
+			breakMock: func(m *oidcIssuerClientMock) {
+				m.get = func(context.Context, string, string) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+					return nil, errOidcTestAPI
+				}
+			},
+			wantErr:  "error reading oidc issuer",
+			wantInit: true,
+		},
+		{
+			name: "issuer gone on read back",
+			breakMock: func(m *oidcIssuerClientMock) {
+				m.get = func(context.Context, string, string) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+					return nil, nil
+				}
+			},
+			wantErr:  "not found after writing it",
+			wantInit: true,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			mock := newOidcIssuerClientMock(t)
+			mock.register = registerWithoutThumbprints
+			tc.breakMock(mock)
+			ctx := config.WithMockClient(t.Context(), mock)
+
+			resp, err := (&OidcIssuer{}).Create(ctx, infer.CreateRequest[OidcIssuerInput]{
+				Inputs: OidcIssuerInput{
+					Organization: gcMyOrg,
+					Name:         testOidcIssuerName,
+					URL:          testOidcIssuerURL,
+					Policies:     tc.policies,
+				},
+			})
+
+			if !tc.wantInit {
+				require.ErrorContains(t, err, tc.wantErr)
+				assert.Equal(t, []string{testOidcIssuerID}, mock.deleted)
+				return
+			}
+			var initFailed infer.ResourceInitFailedError
+			require.ErrorAs(t, err, &initFailed)
+			require.Len(t, initFailed.Reasons, 1)
+			assert.Contains(t, initFailed.Reasons[0], tc.wantErr)
+			assert.Equal(t, oidcIssuerID(gcMyOrg, testOidcIssuerID), resp.ID)
+			assert.Empty(t, mock.deleted)
+		})
+	}
+}
+
+func TestOidcIssuerUpdateFailures(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		policies  []AuthPolicyDefinition
+		breakMock func(*oidcIssuerClientMock)
+		wantErr   string
+	}{
+		{
+			name:     "policy update rejected",
+			policies: testRolePolicies(),
+			breakMock: func(m *oidcIssuerClientMock) {
+				m.updatePolicies = func(
+					context.Context, string, string, pulumiapi.AuthPolicyUpdateRequest,
+				) (*pulumiapi.AuthPolicy, error) {
+					return nil, errOidcTestAPI
+				}
+			},
+			wantErr: "error updating auth policies",
+		},
+		{
+			name: "issuer read back fails",
+			breakMock: func(m *oidcIssuerClientMock) {
+				m.get = func(context.Context, string, string) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+					return nil, errOidcTestAPI
+				}
+			},
+			wantErr: "error reading oidc issuer",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			mock := newOidcIssuerClientMock(t)
+			mock.update = func(
+				_ context.Context, _, issuerID string, req pulumiapi.OidcIssuerUpdateRequest,
+			) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+				return &pulumiapi.OidcIssuerRegistrationResponse{ID: issuerID, Name: *req.Name, URL: testOidcIssuerURL}, nil
+			}
+			tc.breakMock(mock)
+			ctx := config.WithMockClient(t.Context(), mock)
+
+			_, err := (&OidcIssuer{}).Update(ctx, infer.UpdateRequest[OidcIssuerInput, OidcIssuerState]{
+				ID: oidcIssuerID(gcMyOrg, testOidcIssuerID),
+				Inputs: OidcIssuerInput{
+					Organization: gcMyOrg,
+					Name:         testOidcIssuerName,
+					URL:          testOidcIssuerURL,
+					Policies:     tc.policies,
+				},
+			})
+
+			require.ErrorContains(t, err, tc.wantErr)
+		})
+	}
+}
+
+func TestOidcIssuerCreateKeepsDeclaredThumbprintsWithoutReadingBack(t *testing.T) {
+	mock := newOidcIssuerClientMock(t)
+	mock.register = func(
+		_ context.Context, _ string, req pulumiapi.OidcIssuerRegistrationRequest,
+	) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+		return &pulumiapi.OidcIssuerRegistrationResponse{
+			ID: testOidcIssuerID, Name: req.Name, URL: req.URL, Thumbprints: req.Thumbprints,
+		}, nil
+	}
+	mock.get = func(context.Context, string, string) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+		t.Fatal("the issuer must not be read back when the response has thumbprints")
+		return nil, nil
+	}
+	ctx := config.WithMockClient(t.Context(), mock)
+
+	resp, err := (&OidcIssuer{}).Create(ctx, infer.CreateRequest[OidcIssuerInput]{
+		Inputs: OidcIssuerInput{
+			Organization: gcMyOrg,
+			Name:         testOidcIssuerName,
+			URL:          testOidcIssuerURL,
+			Thumbprints:  []string{testDeclared},
+		},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, []string{testDeclared}, resp.Output.Thumbprints)
 }
