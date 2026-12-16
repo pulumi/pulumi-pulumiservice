@@ -88,8 +88,8 @@ cd examples && go test -v -run TestYamlStackTagsPluralExample -tags yaml -timeou
 - The `.env` file allows running integration tests locally against a custom organization
 - Every new resource should have unit tests in `provider/pkg/` with `_test.go` suffix
 - Add example programs in `examples/` for each new resource (examples serve as integration tests)
-- Examples are written in Pulumi YAML (`yaml-*`). Each other SDK language has one smoke program (`ts-smoke`, `py-smoke`, `go-smoke`, `cs-smoke`, `java-smoke`, run through `runSmokeTest` in `examples/examples_smoke_test.go`) that covers an asset input, an invoke and a secret output.
-- `api` examples live in `examples/api/<name>/<language>/`. Only `yaml/` is required, and every example directory must be registered in `apiCases`. See `examples/api/README.md`.
+- Examples are written in Pulumi YAML: `examples/yaml-*` for the `index` module and `examples/api/<name>/yaml/` for the `api` module. Register every `api` example directory in `apiCases` in `examples/examples_api_test.go`.
+- Each other SDK language has two smoke programs, run from `examples/examples_smoke_test.go`. `<lang>-smoke` (`runSmokeTest`) covers an asset input, an invoke and a secret output. `<lang>-api-smoke` (`runAPISmokeTest`) covers an `api` resource from a nested module, an `Any`-typed input and output, and a secret output. The languages are `ts`, `py`, `go`, `cs` and `java`.
 - A new resource gets a YAML example. Add a non-YAML test only when the resource adds an input or output shape that the smoke programs don't cover.
 
 **Integration Test Framework**:

@@ -12,3 +12,7 @@ import (
 func TestNodejsSmokeExample(t *testing.T) {
 	runSmokeTest(t, "ts", opttest.YarnLink("@pulumi/pulumiservice"))
 }
+
+func TestNodejsAPISmokeExample(t *testing.T) {
+	runAPISmokeTest(t, "ts", opttest.YarnLink("@pulumi/pulumiservice"))
+}

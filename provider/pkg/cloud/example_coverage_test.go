@@ -39,10 +39,6 @@ const (
 // cloud.Metadata() appears as a `type: <token>` declaration in the yaml program
 // of an example that TestApi runs. Tokens may opt out via
 // resourceExampleWaivers with a written reason.
-//
-// Why yaml-only: yaml is the canonical lane (in-process provider, no SDK
-// build dependency); covering yaml is sufficient evidence the resource is
-// exercised end-to-end somewhere.
 func TestEveryApiResourceHasExample(t *testing.T) {
 	md := cloud.Metadata()
 
@@ -187,7 +183,7 @@ func parseAPICases(t *testing.T, path string) map[string]exampleCoverage {
 			t.Fatalf("apiCases entry is not a struct literal: %T", elt)
 		}
 		var name, dir string
-		var fullE2EField, previewOnlyAll, skipped bool
+		var previewOnlyField, skipped bool
 		for _, kv := range lit.Elts {
 			kv, ok := kv.(*ast.KeyValueExpr)
 			if !ok {
@@ -198,10 +194,8 @@ func parseAPICases(t *testing.T, path string) map[string]exampleCoverage {
 				name = stringLit(t, kv.Value)
 			case "Dir":
 				dir = stringLit(t, kv.Value)
-			case "FullE2E":
-				fullE2EField = isTrue(kv.Value)
-			case "PreviewOnlyAll":
-				previewOnlyAll = isTrue(kv.Value)
+			case "PreviewOnly":
+				previewOnlyField = isTrue(kv.Value)
 			case "SkipReason":
 				skipped = true
 			}
@@ -209,12 +203,12 @@ func parseAPICases(t *testing.T, path string) map[string]exampleCoverage {
 		if dir == "" {
 			dir = name
 		}
-		coverage := previewOnly
+		coverage := fullE2E
 		switch {
 		case skipped:
 			coverage = notRun
-		case fullE2EField && !previewOnlyAll:
-			coverage = fullE2E
+		case previewOnlyField:
+			coverage = previewOnly
 		}
 		cases[dir] = max(cases[dir], coverage)
 	}

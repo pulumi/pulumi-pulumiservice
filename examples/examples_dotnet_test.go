@@ -17,3 +17,10 @@ func TestDotnetSmokeExample(t *testing.T) {
 		opttest.DotNetReference("Pulumi.PulumiService", getCwd(t), "..", "sdk", "dotnet"),
 	)
 }
+
+func TestDotnetAPISmokeExample(t *testing.T) {
+	runAPISmokeTest(t, "cs",
+		opttest.SkipInstall(),
+		opttest.DotNetReference("Pulumi.PulumiService", getCwd(t), "..", "sdk", "dotnet"),
+	)
+}
