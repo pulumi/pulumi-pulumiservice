@@ -230,11 +230,15 @@ func (*OidcIssuer) Create(
 		}
 	}
 
+	id := oidcIssuerID(req.Inputs.Organization, registerResponse.ID)
 	state := oidcIssuerStateFromAPI(req.Inputs.Organization, *registerResponse, authPolicy)
-	return infer.CreateResponse[OidcIssuerState]{
-		ID:     oidcIssuerID(req.Inputs.Organization, registerResponse.ID),
-		Output: state,
-	}, nil
+	if state.Thumbprints, err = storedThumbprints(
+		ctx, client, req.Inputs.Organization, registerResponse.ID, state.Thumbprints,
+	); err != nil {
+		return infer.CreateResponse[OidcIssuerState]{ID: id, Output: state},
+			infer.ResourceInitFailedError{Reasons: []string{err.Error()}}
+	}
+	return infer.CreateResponse[OidcIssuerState]{ID: id, Output: state}, nil
 }
 
 func (*OidcIssuer) Update(
@@ -279,6 +283,11 @@ func (*OidcIssuer) Update(
 	}
 
 	state := oidcIssuerStateFromAPI(req.Inputs.Organization, *updateResponse, authPolicy)
+	if state.Thumbprints, err = storedThumbprints(
+		ctx, client, req.Inputs.Organization, issuerID, state.Thumbprints,
+	); err != nil {
+		return infer.UpdateResponse[OidcIssuerState]{}, err
+	}
 	return infer.UpdateResponse[OidcIssuerState]{Output: state}, nil
 }
 
@@ -321,9 +330,15 @@ func (*OidcIssuer) Read(
 	}
 
 	state := oidcIssuerStateFromAPI(orgName, *readResponse, authPolicy)
+	inputs := state.OidcIssuerInput
+	// A program that leaves thumbprints out gets the ones Pulumi Cloud picked; keep the input empty so the next
+	// update doesn't diff on them. Imports have no prior inputs and take the stored thumbprints.
+	if req.Inputs.Organization != "" && len(req.Inputs.Thumbprints) == 0 {
+		inputs.Thumbprints = nil
+	}
 	return infer.ReadResponse[OidcIssuerInput, OidcIssuerState]{
 		ID:     req.ID,
-		Inputs: state.OidcIssuerInput,
+		Inputs: inputs,
 		State:  state,
 	}, nil
 }
@@ -376,12 +391,38 @@ func (i *OidcIssuerInput) toCreateRequest() pulumiapi.OidcIssuerRegistrationRequ
 	}
 }
 
+// storedThumbprints returns the issuer's thumbprints as Pulumi Cloud stores them. The register and update responses
+// can leave out the thumbprints Pulumi Cloud picks when the program sets none, so it reads the issuer back then.
+func storedThumbprints(
+	ctx context.Context,
+	client config.Client,
+	organization, issuerID string,
+	fromResponse []string,
+) ([]string, error) {
+	if len(fromResponse) > 0 {
+		return fromResponse, nil
+	}
+	issuer, err := client.GetOidcIssuer(ctx, organization, issuerID)
+	if err != nil {
+		return nil, fmt.Errorf("error reading oidc issuer %q: %w", issuerID, err)
+	}
+	if issuer == nil {
+		return nil, fmt.Errorf("oidc issuer %q not found after writing it", issuerID)
+	}
+	return issuer.Thumbprints, nil
+}
+
+// toUpdateRequest leaves thumbprints out when the program sets none, so Pulumi Cloud keeps the ones it stored;
+// sending an empty list asks it to remove them all, which it refuses.
 func (i *OidcIssuerInput) toUpdateRequest() pulumiapi.OidcIssuerUpdateRequest {
-	return pulumiapi.OidcIssuerUpdateRequest{
+	req := pulumiapi.OidcIssuerUpdateRequest{
 		Name:          &i.Name,
-		Thumbprints:   &i.Thumbprints,
 		MaxExpiration: i.MaxExpirationSeconds,
 	}
+	if len(i.Thumbprints) > 0 {
+		req.Thumbprints = &i.Thumbprints
+	}
+	return req
 }
 
 func policiesToAPIRequest(policies []AuthPolicyDefinition) pulumiapi.AuthPolicyUpdateRequest {

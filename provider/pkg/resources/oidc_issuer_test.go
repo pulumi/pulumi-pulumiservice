@@ -33,6 +33,7 @@ const (
 	testOidcIssuerURL  = "https://example.com"
 	testAuthPolicyID   = "policy-1"
 	testPolicyRoleID   = "role-456"
+	testThumbprint     = "stored-thumbprint"
 )
 
 type oidcIssuerClientMock struct {
@@ -43,6 +44,7 @@ type oidcIssuerClientMock struct {
 	update func(
 		ctx context.Context, org, issuerID string, req pulumiapi.OidcIssuerUpdateRequest,
 	) (*pulumiapi.OidcIssuerRegistrationResponse, error)
+	get            func(ctx context.Context, org, issuerID string) (*pulumiapi.OidcIssuerRegistrationResponse, error)
 	getPolicies    func(ctx context.Context, org, issuerID string) (*pulumiapi.AuthPolicy, error)
 	updatePolicies func(
 		ctx context.Context, org, policyID string, req pulumiapi.AuthPolicyUpdateRequest,
@@ -61,6 +63,12 @@ func (c *oidcIssuerClientMock) UpdateOidcIssuer(
 	return c.update(ctx, org, issuerID, req)
 }
 
+func (c *oidcIssuerClientMock) GetOidcIssuer(
+	ctx context.Context, org, issuerID string,
+) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+	return c.get(ctx, org, issuerID)
+}
+
 func (c *oidcIssuerClientMock) GetAuthPolicies(
 	ctx context.Context, org, issuerID string,
 ) (*pulumiapi.AuthPolicy, error) {
@@ -75,10 +83,17 @@ func (c *oidcIssuerClientMock) UpdateAuthPolicies(
 
 // newOidcIssuerClientMock returns a client whose auth policy calls behave like
 // Pulumi Cloud: the update response leaves out roleID, the read returns it.
+// Reading the issuer returns the thumbprint Pulumi Cloud stored for it.
 func newOidcIssuerClientMock(t *testing.T) *oidcIssuerClientMock {
 	t.Helper()
 	stored := &pulumiapi.AuthPolicy{ID: testAuthPolicyID}
 	return &oidcIssuerClientMock{
+		get: func(_ context.Context, org, issuerID string) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+			assert.Equal(t, gcMyOrg, org)
+			return &pulumiapi.OidcIssuerRegistrationResponse{
+				ID: issuerID, Name: testOidcIssuerName, URL: testOidcIssuerURL, Thumbprints: []string{testThumbprint},
+			}, nil
+		},
 		getPolicies: func(_ context.Context, org, issuerID string) (*pulumiapi.AuthPolicy, error) {
 			assert.Equal(t, gcMyOrg, org)
 			assert.Equal(t, testOidcIssuerID, issuerID)
@@ -252,4 +267,76 @@ func TestOidcIssuerPolicySerialization(t *testing.T) {
 
 	resultPolicies := apiPoliciesToInputs(apiPoliciesPtr)
 	assert.Equal(t, input.Policies, resultPolicies)
+}
+
+func TestOidcIssuerCreateStoresThumbprintsPulumiCloudPicked(t *testing.T) {
+	mock := newOidcIssuerClientMock(t)
+	mock.register = func(
+		_ context.Context, _ string, req pulumiapi.OidcIssuerRegistrationRequest,
+	) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+		assert.Empty(t, req.Thumbprints)
+		return &pulumiapi.OidcIssuerRegistrationResponse{ID: testOidcIssuerID, Name: req.Name, URL: req.URL}, nil
+	}
+	ctx := config.WithMockClient(t.Context(), mock)
+
+	resp, err := (&OidcIssuer{}).Create(ctx, infer.CreateRequest[OidcIssuerInput]{
+		Inputs: OidcIssuerInput{Organization: gcMyOrg, Name: testOidcIssuerName, URL: testOidcIssuerURL},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, []string{testThumbprint}, resp.Output.Thumbprints)
+}
+
+func TestOidcIssuerUpdateWithoutThumbprintsKeepsStoredOnes(t *testing.T) {
+	mock := newOidcIssuerClientMock(t)
+	mock.update = func(
+		_ context.Context, _, issuerID string, req pulumiapi.OidcIssuerUpdateRequest,
+	) (*pulumiapi.OidcIssuerRegistrationResponse, error) {
+		assert.Nil(t, req.Thumbprints, "an update without thumbprints must not ask to remove the stored ones")
+		return &pulumiapi.OidcIssuerRegistrationResponse{ID: issuerID, Name: *req.Name, URL: testOidcIssuerURL}, nil
+	}
+	ctx := config.WithMockClient(t.Context(), mock)
+
+	maxExpiration := int64(7200)
+	resp, err := (&OidcIssuer{}).Update(ctx, infer.UpdateRequest[OidcIssuerInput, OidcIssuerState]{
+		ID: oidcIssuerID(gcMyOrg, testOidcIssuerID),
+		Inputs: OidcIssuerInput{
+			Organization:         gcMyOrg,
+			Name:                 testOidcIssuerName,
+			URL:                  testOidcIssuerURL,
+			MaxExpirationSeconds: &maxExpiration,
+		},
+	})
+	require.NoError(t, err)
+	assert.Equal(t, []string{testThumbprint}, resp.Output.Thumbprints)
+}
+
+func TestOidcIssuerUpdateSendsDeclaredThumbprints(t *testing.T) {
+	declared := []string{"declared"}
+	req := (&OidcIssuerInput{Name: testOidcIssuerName, Thumbprints: declared}).toUpdateRequest()
+	require.NotNil(t, req.Thumbprints)
+	assert.Equal(t, declared, *req.Thumbprints)
+}
+
+func TestOidcIssuerReadKeepsUndeclaredThumbprintsOutOfInputs(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		prior      OidcIssuerInput
+		wantInputs []string
+	}{
+		{"declared none", OidcIssuerInput{Organization: gcMyOrg}, nil},
+		{"declared some", OidcIssuerInput{Organization: gcMyOrg, Thumbprints: []string{"old"}}, []string{testThumbprint}},
+		{"import", OidcIssuerInput{}, []string{testThumbprint}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := config.WithMockClient(t.Context(), newOidcIssuerClientMock(t))
+
+			resp, err := (&OidcIssuer{}).Read(ctx, infer.ReadRequest[OidcIssuerInput, OidcIssuerState]{
+				ID:     oidcIssuerID(gcMyOrg, testOidcIssuerID),
+				Inputs: tc.prior,
+			})
+			require.NoError(t, err)
+			assert.Equal(t, tc.wantInputs, resp.Inputs.Thumbprints)
+			assert.Equal(t, []string{testThumbprint}, resp.State.Thumbprints)
+		})
+	}
 }
