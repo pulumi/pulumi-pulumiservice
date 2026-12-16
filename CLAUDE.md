@@ -131,7 +131,7 @@ mise exec -- changie new --interactive=false \
 - `--kind` takes the kind's key:
   - `improvements`: new features, enhancements, new resources
   - `bug-fixes`: bug fixes, corrections
-  - `breaking-changes`: breaking changes. These ship in minor releases.
+  - `breaking-changes`: breaking changes that ship in a minor release: any in the `api` module, and `index` changes agreed as exceptions. Other `index` breaking changes wait for a major version: label the issue `vnext` instead. See Compatibility in [ARCHITECTURE.md](ARCHITECTURE.md#compatibility).
 - `--body` is the entry without the leading `- `. Write it for users, as in the
   existing `CHANGELOG.md` entries.
 - `--custom Issue=<n>` adds the `[#n](...)` link. It takes an issue or PR

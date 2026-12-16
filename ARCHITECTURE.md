@@ -54,7 +54,7 @@ Renovate updates the Cloud SDK in its own `Pulumi Cloud SDK` group (see `renovat
 
 ## Compatibility
 
-Breaking changes ship in minor releases, because a major version would need a new Go module path. The changelog lists them under Breaking Changes.
+Breaking changes to the `api` module ship in minor releases. Breaking changes to the `index` module wait for the next major version, apart from exceptions agreed case by case, which ship in a minor release. A major version needs a new Go module path and a `major-version` bump in `.ci-mgmt.yaml`, so `index` changes are batched for it: label each issue that needs a major version `vnext`, and add it to the list in [#1258](https://github.com/pulumi/pulumi-pulumiservice/issues/1258). The changelog lists breaking changes that ship in a minor release under Breaking Changes.
 
 ### `api` module
 
