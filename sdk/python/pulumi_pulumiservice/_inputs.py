@@ -1096,7 +1096,7 @@ class DeploymentSettingsOperationContextArgsDict(TypedDict):
     """
     role_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+    The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
     """
     service_principal: NotRequired[pulumi.Input[Optional['OperationContextServicePrincipalArgsDict']]]
     """
@@ -1119,7 +1119,7 @@ class DeploymentSettingsOperationContextArgs:
         :param pulumi.Input['OperationContextOIDCArgs'] oidc: Deployments OIDC configuration for obtaining cloud credentials during the deployment. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. Deployments OIDC still fits when a customer-managed runner can't reach Pulumi Cloud to use ESC, or when pre-run commands need credentials and aren't wrapped in `pulumi env run`. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
         :param pulumi.Input['OperationContextOptionsArgs'] options: Options to override default behavior during the deployment.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pre_run_commands: Shell commands to run before the Pulumi operation executes.
-        :param pulumi.Input[_builtins.str] role_id: The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        :param pulumi.Input[_builtins.str] role_id: The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
         :param pulumi.Input['OperationContextServicePrincipalArgs'] service_principal: The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
         """
         if environment_variables is not None:
@@ -1130,6 +1130,9 @@ class DeploymentSettingsOperationContextArgs:
             pulumi.set(__self__, "options", options)
         if pre_run_commands is not None:
             pulumi.set(__self__, "pre_run_commands", pre_run_commands)
+        if role_id is not None:
+            warnings.warn("""Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.""", DeprecationWarning)
+            pulumi.log.warn("""role_id is deprecated: Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.""")
         if role_id is not None:
             pulumi.set(__self__, "role_id", role_id)
         if service_principal is not None:
@@ -1185,9 +1188,10 @@ class DeploymentSettingsOperationContextArgs:
 
     @_builtins.property
     @pulumi.getter(name="roleId")
+    @_utilities.deprecated("""Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.""")
     def role_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
         """
         return pulumi.get(self, "role_id")
 

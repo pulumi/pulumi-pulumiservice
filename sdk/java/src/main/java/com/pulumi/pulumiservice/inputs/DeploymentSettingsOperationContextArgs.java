@@ -85,16 +85,22 @@ public final class DeploymentSettingsOperationContextArgs extends com.pulumi.res
     }
 
     /**
-     * The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+     * The ID of the stack&#39;s deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+     * 
+     * @deprecated Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
      * 
      */
+    @Deprecated
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+     * @return The ID of the stack&#39;s deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+     * 
+     * @deprecated Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
      * 
      */
+    @Deprecated
     public Optional<Output<String>> roleId() {
         return Optional.ofNullable(this.roleId);
     }
@@ -238,22 +244,28 @@ public final class DeploymentSettingsOperationContextArgs extends com.pulumi.res
         }
 
         /**
-         * @param roleId The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+         * @param roleId The ID of the stack&#39;s deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
          * 
          * @return builder
          * 
+         * @deprecated Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
+         * 
          */
+        @Deprecated
         public Builder roleId(@Nullable Output<String> roleId) {
             $.roleId = roleId;
             return this;
         }
 
         /**
-         * @param roleId The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+         * @param roleId The ID of the stack&#39;s deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role&#39;s ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
          * 
          * @return builder
          * 
+         * @deprecated Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
+         * 
          */
+        @Deprecated
         public Builder roleId(String roleId) {
             return roleId(Output.of(roleId));
         }

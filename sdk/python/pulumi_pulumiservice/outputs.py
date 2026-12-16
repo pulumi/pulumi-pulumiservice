@@ -914,7 +914,7 @@ class DeploymentSettingsOperationContext(dict):
         :param 'OperationContextOIDC' oidc: Deployments OIDC configuration for obtaining cloud credentials during the deployment. Pulumi ESC is the recommended way to supply cloud credentials to Pulumi Deployments. Deployments OIDC still fits when a customer-managed runner can't reach Pulumi Cloud to use ESC, or when pre-run commands need credentials and aren't wrapped in `pulumi env run`. See [Supplying Cloud Credentials to Pulumi Deployments](https://www.pulumi.com/docs/deployments/guides/cloud-credentials/).
         :param 'OperationContextOptions' options: Options to override default behavior during the deployment.
         :param Sequence[_builtins.str] pre_run_commands: Shell commands to run before the Pulumi operation executes.
-        :param _builtins.str role_id: The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        :param _builtins.str role_id: The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
         :param 'OperationContextServicePrincipal' service_principal: The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
         """
         if environment_variables is not None:
@@ -964,9 +964,10 @@ class DeploymentSettingsOperationContext(dict):
 
     @_builtins.property
     @pulumi.getter(name="roleId")
+    @_utilities.deprecated("""Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.""")
     def role_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
         """
         return pulumi.get(self, "role_id")
 

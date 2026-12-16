@@ -278,10 +278,15 @@ func (oc *DeploymentSettingsOperationContext) Annotate(a infer.Annotator) {
 		"deployment. "+escRecommendation+" Deployments OIDC still fits when a customer-managed runner can't "+
 		"reach Pulumi Cloud to use ESC, or when pre-run commands need credentials and aren't wrapped in "+
 		"`pulumi env run`. See "+cloudCredentialsGuide+".")
-	a.Describe(&oc.RoleID, "The ID of the organization role the deployments run with. Use "+
-		"`getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick "+
-		"any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission "+
-		"of the role. Conflicts with `servicePrincipal`.")
+	a.Describe(&oc.RoleID, "The ID of the stack's deployment role. It limits only automatic deployments, such "+
+		"as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or "+
+		"the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a "+
+		"role's ID by its name. Organizations with custom roles can pick any role; others can pick the "+
+		"built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with "+
+		"`servicePrincipal`.")
+	a.Deprecate(&oc.RoleID, "Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so "+
+		"every deployment runs with the same permissions, however it starts. See "+
+		"https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.")
 	a.Describe(&oc.ServicePrincipal, "The service principal the deployments run as, with the access it holds. "+
 		"Pulumi Cloud requires it to have write access to the stack, and open access to the environments "+
 		"the stack imports, and you need every permission it holds. Conflicts with `roleId`.")

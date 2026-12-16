@@ -2113,7 +2113,9 @@ type DeploymentSettingsOperationContext struct {
 	Options *OperationContextOptions `pulumi:"options"`
 	// Shell commands to run before the Pulumi operation executes.
 	PreRunCommands []string `pulumi:"preRunCommands"`
-	// The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+	// The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+	//
+	// Deprecated: Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
 	RoleId *string `pulumi:"roleId"`
 	// The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
 	ServicePrincipal *OperationContextServicePrincipal `pulumi:"servicePrincipal"`
@@ -2140,7 +2142,9 @@ type DeploymentSettingsOperationContextArgs struct {
 	Options OperationContextOptionsPtrInput `pulumi:"options"`
 	// Shell commands to run before the Pulumi operation executes.
 	PreRunCommands pulumi.StringArrayInput `pulumi:"preRunCommands"`
-	// The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+	// The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+	//
+	// Deprecated: Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
 	// The service principal the deployments run as, with the access it holds. Pulumi Cloud requires it to have write access to the stack, and open access to the environments the stack imports, and you need every permission it holds. Conflicts with `roleId`.
 	ServicePrincipal OperationContextServicePrincipalPtrInput `pulumi:"servicePrincipal"`
@@ -2244,7 +2248,9 @@ func (o DeploymentSettingsOperationContextOutput) PreRunCommands() pulumi.String
 	return o.ApplyT(func(v DeploymentSettingsOperationContext) []string { return v.PreRunCommands }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+// The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+//
+// Deprecated: Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
 func (o DeploymentSettingsOperationContextOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentSettingsOperationContext) *string { return v.RoleId }).(pulumi.StringPtrOutput)
 }
@@ -2320,7 +2326,9 @@ func (o DeploymentSettingsOperationContextPtrOutput) PreRunCommands() pulumi.Str
 	}).(pulumi.StringArrayOutput)
 }
 
-// The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+// The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+//
+// Deprecated: Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.
 func (o DeploymentSettingsOperationContextPtrOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentSettingsOperationContext) *string {
 		if v == nil {
