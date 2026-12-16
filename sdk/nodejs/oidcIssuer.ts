@@ -75,11 +75,11 @@ export class OidcIssuer extends pulumi.CustomResource {
      */
     declare public readonly organization: pulumi.Output<string>;
     /**
-     * The auth policies for this Oidc Issuer.
+     * The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
      */
     declare public readonly policies: pulumi.Output<outputs.AuthPolicyDefinition[]>;
     /**
-     * The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+     * The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
      */
     declare public readonly thumbprints: pulumi.Output<string[]>;
     /**
@@ -142,11 +142,11 @@ export interface OidcIssuerArgs {
      */
     organization: pulumi.Input<string>;
     /**
-     * The auth policies for this Oidc Issuer.
+     * The auth policies for this Oidc Issuer. A new issuer gets a default deny policy. If you leave policies out, or remove them from your program later, the provider leaves the issuer's policies as they are.
      */
     policies?: pulumi.Input<pulumi.Input<inputs.AuthPolicyDefinitionArgs>[] | undefined>;
     /**
-     * The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these.
+     * The thumbprints of issuer's TLS certificates. By default, Pulumi will store the thumbprint of the certificate used to serve the OpenID configuration. If the provider uses multiple certificates to serve content, it is required to manually configure these. If you leave thumbprints out, or remove them from your program later, the provider leaves the issuer's thumbprints as they are.
      */
     thumbprints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
