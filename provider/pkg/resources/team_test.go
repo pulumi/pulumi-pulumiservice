@@ -24,7 +24,7 @@ const (
 
 type TeamClientMock struct {
 	config.Client
-	getTeamFunc func(ctx context.Context, orgName string, teamName string) (*pulumiapi.Team, error)
+	getTeamFunc  func(ctx context.Context, orgName string, teamName string) (*pulumiapi.Team, error)
 	createdTeam  *pulumiapi.Team
 	addedUsers   []string
 	removedUsers []string
