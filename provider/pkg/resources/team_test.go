@@ -254,6 +254,14 @@ func TestTeamCreateRecordsCreatorWhenAddingAMemberFails(t *testing.T) {
 		assert.Equal(t, []string{gcMember1, gcMember2}, updated.Output.Members)
 	})
 
+	t.Run("retry that can't add a member keeps state as it was", func(t *testing.T) {
+		updated, err := (&Team{}).Update(ctx, infer.UpdateRequest[TeamInput, TeamState]{
+			State: created.Output, Inputs: inputs(gcMember1, gcUnknownUser),
+		})
+		require.ErrorAs(t, err, &initFailed)
+		assert.Equal(t, []string{creator, gcMember1}, updated.Output.Members)
+	})
+
 	t.Run("retry that can't remove the creator keeps them in state", func(t *testing.T) {
 		client.deleteErr = errors.New("forbidden")
 		updated, err := (&Team{}).Update(ctx, infer.UpdateRequest[TeamInput, TeamState]{
@@ -286,19 +294,23 @@ func TestTeamCreateReportsCreatorItCouldNotRemove(t *testing.T) {
 }
 
 func TestTeamCreateReportsCreatorWhenTheTeamCannotBeRead(t *testing.T) {
+	unavailable := func(context.Context, string, string) (*pulumiapi.Team, error) {
+		return nil, errors.New("unavailable")
+	}
+	gone := func(context.Context, string, string) (*pulumiapi.Team, error) { return nil, nil }
 	for _, tc := range []struct {
 		name     string
 		declared []string
+		getTeam  func(context.Context, string, string) (*pulumiapi.Team, error)
 	}{
-		{"after a member fails", []string{gcMember1, gcUnknownUser}},
-		{"after adding every member", []string{gcMember1}},
+		{"after a member fails", []string{gcMember1, gcUnknownUser}, unavailable},
+		{"after a member fails, team gone", []string{gcMember1, gcUnknownUser}, gone},
+		{"after adding every member", []string{gcMember1}, unavailable},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			client := newCreatorTeamClient("creator")
 			client.unknownUser = gcUnknownUser
-			client.getTeamFunc = func(context.Context, string, string) (*pulumiapi.Team, error) {
-				return nil, errors.New("unavailable")
-			}
+			client.getTeamFunc = tc.getTeam
 			ctx := config.WithMockClient(t.Context(), client)
 
 			resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
