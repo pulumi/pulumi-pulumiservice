@@ -52,9 +52,10 @@ namespace Pulumi.PulumiService.Inputs
         }
 
         /// <summary>
-        /// The ID of the organization role the deployments run with. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
+        /// The ID of the stack's deployment role. It limits only automatic deployments, such as those started by a git push or a schedule; a deployment started from the Pulumi Cloud console or the REST API runs with the permissions of whoever starts it. Use `getOrganizationRole` to look up a role's ID by its name. Organizations with custom roles can pick any role; others can pick the built-in Reader, Maintainer or Admin role. You need every permission of the role. Conflicts with `servicePrincipal`.
         /// </summary>
         [Input("roleId")]
+        [Obsolete(@"Pulumi Cloud is removing deployment roles. Use `servicePrincipal` instead, so every deployment runs with the same permissions, however it starts. See https://www.pulumi.com/docs/deployments/concepts/settings/pulumi-cloud-role/.")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
