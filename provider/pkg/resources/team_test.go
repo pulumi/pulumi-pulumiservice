@@ -17,9 +17,10 @@ import (
 )
 
 const (
-	gcABC     = "abc"
-	gcMember1 = "member1"
-	gcMember2 = "member2"
+	gcABC         = "abc"
+	gcMember1     = "member1"
+	gcMember2     = "member2"
+	gcUnknownUser = "not-found-user"
 )
 
 type TeamClientMock struct {
@@ -29,6 +30,7 @@ type TeamClientMock struct {
 	addedUsers   []string
 	removedUsers []string
 	unknownUser  string
+	deleteErr    error
 }
 
 func (c *TeamClientMock) CreateTeam(
@@ -49,6 +51,9 @@ func (c *TeamClientMock) AddMemberToTeam(_ context.Context, _, _, userName strin
 }
 
 func (c *TeamClientMock) DeleteMemberFromTeam(_ context.Context, _, _, userName string) error {
+	if c.deleteErr != nil {
+		return c.deleteErr
+	}
 	c.removedUsers = append(c.removedUsers, userName)
 	return nil
 }
@@ -228,18 +233,60 @@ func newCreatorTeamClient(creator string) *TeamClientMock {
 func TestTeamCreateRemovesCreatorWhenAddingAMemberFails(t *testing.T) {
 	const creator = "creator"
 	client := newCreatorTeamClient(creator)
-	client.unknownUser = "not-found-user"
+	client.unknownUser = gcUnknownUser
 	ctx := config.WithMockClient(t.Context(), client)
 
 	resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
 		Inputs: TeamInput{
 			TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypePulumi, Name: new("test")},
-			Members:  []string{gcMember1, "not-found-user"},
+			Members:  []string{gcMember1, gcUnknownUser},
 		},
 	})
 
 	var initFailed infer.ResourceInitFailedError
 	require.ErrorAs(t, err, &initFailed)
 	assert.Equal(t, []string{creator}, client.removedUsers)
+	assert.Equal(t, []string{gcMember1}, resp.Output.Members)
+}
+
+func TestTeamCreateReportsCreatorItCouldNotRemove(t *testing.T) {
+	const creator = "creator"
+	client := newCreatorTeamClient(creator)
+	client.deleteErr = errors.New("forbidden")
+	ctx := config.WithMockClient(t.Context(), client)
+
+	resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
+		Inputs: TeamInput{
+			TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypePulumi, Name: new("test")},
+			Members:  []string{gcMember1},
+		},
+	})
+
+	var initFailed infer.ResourceInitFailedError
+	require.ErrorAs(t, err, &initFailed)
+	require.Len(t, initFailed.Reasons, 1)
+	assert.Contains(t, initFailed.Reasons[0], `removing "creator"`)
+	assert.Equal(t, []string{creator, gcMember1}, resp.Output.Members,
+		"state must keep the creator it couldn't remove so the next update removes them")
+}
+
+func TestTeamCreateKeepsAddedMembersWhenTheFailedTeamCannotBeRead(t *testing.T) {
+	client := newCreatorTeamClient("creator")
+	client.unknownUser = gcUnknownUser
+	client.getTeamFunc = func(context.Context, string, string) (*pulumiapi.Team, error) {
+		return nil, errors.New("unavailable")
+	}
+	ctx := config.WithMockClient(t.Context(), client)
+
+	resp, err := (&Team{}).Create(ctx, infer.CreateRequest[TeamInput]{
+		Inputs: TeamInput{
+			TeamCore: TeamCore{OrganizationName: gcABC, Type: teamTypePulumi, Name: new("test")},
+			Members:  []string{gcMember1, gcUnknownUser},
+		},
+	})
+
+	var initFailed infer.ResourceInitFailedError
+	require.ErrorAs(t, err, &initFailed)
+	assert.Empty(t, client.removedUsers)
 	assert.Equal(t, []string{gcMember1}, resp.Output.Members)
 }
