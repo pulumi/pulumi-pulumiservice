@@ -1,0 +1,5 @@
+kind: bug-fixes
+body: '`Team` now removes the user Pulumi Cloud adds to a new `pulumi` team because they created it, unless `members` lists them, so `pulumi refresh` no longer reports them as a change. This applies only to teams created from now on; for an existing team, `pulumi refresh` and then `pulumi up` removes them. A creator who isn''t an organization admin and isn''t in `members` loses access to the team as soon as it''s created'
+time: 2026-12-15T22:00:00.000000-03:00
+custom:
+    Issue: "1349"

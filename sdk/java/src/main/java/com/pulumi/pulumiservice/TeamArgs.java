@@ -66,7 +66,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The Pulumi Cloud usernames of the team&#39;s members.
      * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-     * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+     * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here. A creator who isn&#39;t an organization admin then loses the rights of a team member, such as managing the team.
      * 
      */
     @Import(name="members")
@@ -75,7 +75,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The Pulumi Cloud usernames of the team&#39;s members.
      * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-     * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+     * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here. A creator who isn&#39;t an organization admin then loses the rights of a team member, such as managing the team.
      * 
      */
     public Optional<Output<List<String>>> members() {
@@ -223,7 +223,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param members The Pulumi Cloud usernames of the team&#39;s members.
          * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-         * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+         * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here. A creator who isn&#39;t an organization admin then loses the rights of a team member, such as managing the team.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param members The Pulumi Cloud usernames of the team&#39;s members.
          * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-         * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+         * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here. A creator who isn&#39;t an organization admin then loses the rights of a team member, such as managing the team.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class TeamArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param members The Pulumi Cloud usernames of the team&#39;s members.
          * Pulumi Cloud adds the user who creates the team as a member, usually the owner of the access token that runs `pulumi up`.
-         * List that user here to keep them on the team: otherwise `pulumi refresh` shows them as a change, and the next update to `members` removes them.
+         * For a &#34;pulumi&#34; team, the provider removes that user right after creating the team unless they are listed here. A creator who isn&#39;t an organization admin then loses the rights of a team member, such as managing the team.
          * 
          * @return builder
          * 
