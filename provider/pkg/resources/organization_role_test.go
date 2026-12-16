@@ -18,6 +18,7 @@ import (
 
 const (
 	gcTypeMeta = "__type"
+	gcAllow    = "PermissionDescriptorAllow"
 	testRoleID = "role-123"
 	gcReadOnly = "read-only"
 )
@@ -67,7 +68,7 @@ func mustParseDescriptor(t *testing.T, wireJSON string) apitype.PermissionDescri
 }
 
 var testPermissions = map[string]any{
-	gcTypeMeta:    "PermissionDescriptorAllow",
+	gcTypeMeta:    gcAllow,
 	gcPermissions: []any{"stack:read"},
 }
 
@@ -90,7 +91,7 @@ func TestOrganizationRoleCreate(t *testing.T) {
 			require.NoError(t, err)
 			var parsed map[string]any
 			require.NoError(t, json.Unmarshal(raw, &parsed))
-			assert.Equal(t, "PermissionDescriptorAllow", parsed[gcTypeMeta])
+			assert.Equal(t, gcAllow, parsed[gcTypeMeta])
 			return &apitype.PermissionDescriptorRecord{
 				PermissionDescriptorBase: apitype.PermissionDescriptorBase{
 					Name:    req.Name,
@@ -159,7 +160,7 @@ func TestOrganizationRoleRead(t *testing.T) {
 		})
 		assert.NoError(t, err)
 		assert.Equal(t, "acme/role-123", resp.ID)
-		assert.Equal(t, "PermissionDescriptorAllow", resp.State.Permissions[gcTypeMeta])
+		assert.Equal(t, gcAllow, resp.State.Permissions[gcTypeMeta])
 	})
 
 	// Pulumi Cloud's permission-descriptor table holds entries for both
@@ -453,11 +454,11 @@ func TestBuildPermissionDescriptorRejectsUnknownScopes(t *testing.T) {
 	permissions := map[string]any{
 		gcTypeMeta: "PermissionDescriptorGroup",
 		"entries": []any{
-			map[string]any{gcTypeMeta: "PermissionDescriptorAllow", gcPermissions: []any{"stack:read", "stack:teleport"}},
+			map[string]any{gcTypeMeta: gcAllow, gcPermissions: []any{"stack:read", "stack:teleport"}},
 			map[string]any{
 				gcTypeMeta: "PermissionDescriptorCondition",
 				"subNode": map[string]any{
-					gcTypeMeta:    "PermissionDescriptorAllow",
+					gcTypeMeta:    gcAllow,
 					gcPermissions: []any{"environment:levitate", "stack:teleport"},
 				},
 			},
