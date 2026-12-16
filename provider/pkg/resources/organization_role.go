@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 
 	_ "embed" // for the //go:embed example file below
@@ -440,6 +441,13 @@ func orgRoleStateFromAPI(
 func buildPermissionDescriptorForAPI(
 	permissions map[string]any,
 ) (apitype.PermissionDescriptor, error) {
+	if unknown := UnknownScopes(permissions); len(unknown) > 0 {
+		return nil, fmt.Errorf(
+			"permissions use scopes this version of the provider doesn't know, and would drop: %s; "+
+				"upgrade the provider to use them",
+			strings.Join(unknown, ", "),
+		)
+	}
 	raw, err := json.Marshal(permissions)
 	if err != nil {
 		return nil, fmt.Errorf("failed to marshal permissions: %w", err)
@@ -452,6 +460,35 @@ func buildPermissionDescriptorForAPI(
 		return nil, fmt.Errorf("permission descriptor parsed to nil — missing or unknown __type")
 	}
 	return details, nil
+}
+
+// UnknownScopes returns the scopes in a descriptor tree's "permissions" lists that the pinned Cloud SDK doesn't
+// recognize. The SDK's unmarshaller drops those silently, so the role would be saved without them. Keys match
+// case-insensitively, as encoding/json does.
+func UnknownScopes(node any) []string {
+	var unknown []string
+	switch n := node.(type) {
+	case map[string]any:
+		for key, child := range n {
+			if strings.EqualFold(key, gcPermissions) {
+				if list, ok := child.([]any); ok {
+					for _, scope := range list {
+						if s, ok := scope.(string); ok && !apitype.RbacPermission(s).IsValid() {
+							unknown = append(unknown, s)
+						}
+					}
+					continue
+				}
+			}
+			unknown = append(unknown, UnknownScopes(child)...)
+		}
+	case []any:
+		for _, child := range n {
+			unknown = append(unknown, UnknownScopes(child)...)
+		}
+	}
+	slices.Sort(unknown)
+	return slices.Compact(unknown)
 }
 
 func splitOrgRoleID(id string) (string, string, error) {

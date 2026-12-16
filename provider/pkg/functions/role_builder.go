@@ -40,9 +40,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype"
 	"github.com/pulumi/pulumi-go-provider/infer"
+
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/resources"
 )
 
 // Entity types, as Pulumi Cloud names them in the scope catalog.
@@ -314,6 +317,10 @@ func allowDescriptor(scopes []string) (apitype.PermissionDescriptor, error) {
 // parseDescriptor decodes an SDK-boundary descriptor map, as returned by
 // the other helpers, with the same typed unmarshaller OrganizationRole uses.
 func parseDescriptor(m map[string]any) (apitype.PermissionDescriptor, error) {
+	if unknown := resources.UnknownScopes(m); len(unknown) > 0 {
+		return nil, fmt.Errorf("scopes this version of the provider doesn't know, and would drop: %s; "+
+			"upgrade the provider to use them", strings.Join(unknown, ", "))
+	}
 	raw, err := json.Marshal(m)
 	if err != nil {
 		return nil, fmt.Errorf("marshalling descriptor: %w", err)
