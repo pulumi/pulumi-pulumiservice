@@ -10,6 +10,10 @@ __all__ = [
     'AuthPolicyDecision',
     'AuthPolicyPermissionLevel',
     'AuthPolicyTokenType',
+    'BuiltInAccountPermissionSet',
+    'BuiltInEnvironmentPermissionSet',
+    'BuiltInOrganizationPermissionSet',
+    'BuiltInStackPermissionSet',
     'CloudProvider',
     'EnvironmentPermission',
     'PolicyGroupTagOperator',
@@ -70,6 +74,74 @@ class AuthPolicyTokenType(_builtins.str, Enum):
     RUNNER = "runner"
     """
     Deployment Runner Pulumi token. Requires runnerID field to be filled.
+    """
+
+
+@pulumi.type_token("pulumiservice:index:BuiltInAccountPermissionSet")
+class BuiltInAccountPermissionSet(_builtins.str, Enum):
+    ADMIN = "insights-account-admin"
+    """
+    The built-in Account Admin permission set.
+    """
+    READ = "insights-account-read"
+    """
+    The built-in Account Read permission set.
+    """
+    WRITE = "insights-account-write"
+    """
+    The built-in Account Write permission set.
+    """
+
+
+@pulumi.type_token("pulumiservice:index:BuiltInEnvironmentPermissionSet")
+class BuiltInEnvironmentPermissionSet(_builtins.str, Enum):
+    ADMIN = "environment-admin"
+    """
+    The built-in Environment Admin permission set.
+    """
+    OPEN = "environment-open"
+    """
+    The built-in Environment Open permission set.
+    """
+    READ = "environment-read"
+    """
+    The built-in Environment Read permission set.
+    """
+    WRITE = "environment-write"
+    """
+    The built-in Environment Write permission set.
+    """
+
+
+@pulumi.type_token("pulumiservice:index:BuiltInOrganizationPermissionSet")
+class BuiltInOrganizationPermissionSet(_builtins.str, Enum):
+    BILLING = "org-settings-billing"
+    """
+    The built-in Organization Settings Billing permission set.
+    """
+    READ_ONLY = "org-settings-read-only"
+    """
+    The built-in Organization Settings Read Only permission set.
+    """
+    STANDARD = "org-settings-standard"
+    """
+    The built-in Organization Settings Standard permission set.
+    """
+
+
+@pulumi.type_token("pulumiservice:index:BuiltInStackPermissionSet")
+class BuiltInStackPermissionSet(_builtins.str, Enum):
+    ADMIN = "stack-admin"
+    """
+    The built-in Stack Admin permission set.
+    """
+    READ = "stack-read"
+    """
+    The built-in Stack Read permission set.
+    """
+    WRITE = "stack-write"
+    """
+    The built-in Stack Write permission set.
     """
 
 
