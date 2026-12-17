@@ -1,0 +1,243 @@
+// Copyright 2026, Pulumi Corporation.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//	http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package resources
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"time"
+
+	p "github.com/pulumi/pulumi-go-provider"
+	"github.com/pulumi/pulumi-go-provider/infer"
+
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/pulumiapi"
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/util"
+)
+
+// Variables so tests can shorten them.
+var (
+	defaultGitHubAppInstallTimeout = 10 * time.Minute
+	gitHubAppInstallPollInterval   = 5 * time.Second
+)
+
+type GitHubAppInstallation struct{}
+
+var (
+	_ infer.CustomCreate[GitHubAppInstallationInput, GitHubAppInstallationState] = &GitHubAppInstallation{}
+	_ infer.CustomDelete[GitHubAppInstallationState]                             = &GitHubAppInstallation{}
+	_ infer.CustomRead[GitHubAppInstallationInput, GitHubAppInstallationState]   = &GitHubAppInstallation{}
+)
+
+func (*GitHubAppInstallation) Annotate(a infer.Annotator) {
+	a.Describe(
+		&GitHubAppInstallation{},
+		"Installs the Pulumi GitHub App on a GitHub account and links the installation to an organization.\n\n"+
+			"GitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, "+
+			"`pulumi up` logs an installation URL and waits until someone installs the app from it. The wait "+
+			"uses the resource's `create` custom timeout, 10 minutes by default. If the organization already "+
+			"has an integration for `githubAccount`, the resource adopts it and doesn't wait.\n\n"+
+			"Deleting this resource uninstalls the app from GitHub."+
+			util.ImportDocs("pulumiservice:index:GitHubAppInstallation", "{organization}/{integrationId}",
+				"my-org/7f3a1c2e-9b4d-4e8f-a6c1-2d5e8b9f0a3c",
+				util.APIIDHint("integration ID", "/api/console/orgs/my-org/integrations/github",
+					".integrations[] | {accountName, id}")),
+	)
+}
+
+type GitHubAppInstallationInput struct {
+	OrganizationName string  `pulumi:"organizationName"       provider:"replaceOnChanges"`
+	GitHubAccount    *string `pulumi:"githubAccount,optional" provider:"replaceOnChanges"`
+}
+
+func (i *GitHubAppInstallationInput) Annotate(a infer.Annotator) {
+	a.Describe(&i.OrganizationName, "The organization's name.")
+	a.Describe(&i.GitHubAccount, "The GitHub user or organization to install the app on. If the organization "+
+		"already has an integration for this account, the resource adopts it. Omit it, or set it to an empty "+
+		"string, to accept the first new installation.")
+}
+
+type GitHubAppInstallationState struct {
+	GitHubAppInstallationInput
+	IntegrationID  string `pulumi:"integrationId"`
+	InstallationID int    `pulumi:"installationId"`
+	AccountName    string `pulumi:"accountName"`
+}
+
+func (s *GitHubAppInstallationState) Annotate(a infer.Annotator) {
+	a.Describe(&s.IntegrationID, "The integration's ID in Pulumi Cloud.")
+	a.Describe(&s.InstallationID, "The GitHub App installation ID that GitHub assigned.")
+	a.Describe(&s.AccountName, "The GitHub user or organization the app is installed on.")
+}
+
+func (*GitHubAppInstallation) Create(
+	ctx context.Context,
+	req infer.CreateRequest[GitHubAppInstallationInput],
+) (infer.CreateResponse[GitHubAppInstallationState], error) {
+	if req.DryRun {
+		return infer.CreateResponse[GitHubAppInstallationState]{
+			Output: GitHubAppInstallationState{GitHubAppInstallationInput: req.Inputs},
+		}, nil
+	}
+	orgName := req.Inputs.OrganizationName
+	account := req.Inputs.GitHubAccount
+	if account != nil && *account == "" {
+		account = nil
+	}
+	client := config.GetClient(ctx)
+
+	existing, err := client.ListGitHubIntegrations(ctx, orgName)
+	if err != nil {
+		return infer.CreateResponse[GitHubAppInstallationState]{}, err
+	}
+	if account != nil {
+		if found := findGitHubIntegrationByAccount(existing, *account); found != nil {
+			return gitHubAppInstallationCreated(req.Inputs, found), nil
+		}
+	}
+	known := make(map[string]bool, len(existing))
+	for _, i := range existing {
+		known[i.ID] = true
+	}
+
+	status, err := client.GetGitHubAppStatus(ctx, orgName)
+	if err != nil {
+		return infer.CreateResponse[GitHubAppInstallationState]{}, err
+	}
+	installURL := status.URLs.InstallationURL
+	logger := p.GetLogger(ctx)
+	logger.Infof("Install the Pulumi GitHub App to finish creating this resource: %s", installURL)
+	logger.InfoStatus("Waiting for the Pulumi GitHub App to be installed")
+
+	timeout := defaultGitHubAppInstallTimeout
+	if raw, ok := infer.GetRawRequest[p.CreateRequest](ctx); ok && raw.Timeout > 0 {
+		timeout = time.Duration(raw.Timeout * float64(time.Second))
+	}
+	waitCtx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	ticker := time.NewTicker(gitHubAppInstallPollInterval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-waitCtx.Done():
+			return infer.CreateResponse[GitHubAppInstallationState]{}, fmt.Errorf(
+				"the Pulumi GitHub App wasn't installed within %s; install it from %s and run `pulumi up` again",
+				timeout, installURL,
+			)
+		case <-ticker.C:
+		}
+		current, err := client.ListGitHubIntegrations(waitCtx, orgName)
+		if err != nil {
+			if waitCtx.Err() != nil {
+				continue
+			}
+			return infer.CreateResponse[GitHubAppInstallationState]{}, err
+		}
+		if found := findNewGitHubIntegration(current, known, account); found != nil {
+			return gitHubAppInstallationCreated(req.Inputs, found), nil
+		}
+	}
+}
+
+func (*GitHubAppInstallation) Read(
+	ctx context.Context,
+	req infer.ReadRequest[GitHubAppInstallationInput, GitHubAppInstallationState],
+) (infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState], error) {
+	orgName, integrationID, err := splitGitHubAppInstallationID(req.ID)
+	if err != nil {
+		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, err
+	}
+	integration, err := config.GetClient(ctx).GetGitHubIntegration(ctx, orgName, integrationID)
+	if err != nil {
+		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, err
+	}
+	if integration == nil {
+		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, nil
+	}
+	inputs := GitHubAppInstallationInput{
+		OrganizationName: orgName,
+		GitHubAccount:    req.Inputs.GitHubAccount,
+	}
+	return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{
+		ID:     req.ID,
+		Inputs: inputs,
+		State: GitHubAppInstallationState{
+			GitHubAppInstallationInput: inputs,
+			IntegrationID:              integration.ID,
+			InstallationID:             int(integration.InstallationID),
+			AccountName:                integration.AccountName,
+		},
+	}, nil
+}
+
+func (*GitHubAppInstallation) Delete(
+	ctx context.Context,
+	req infer.DeleteRequest[GitHubAppInstallationState],
+) (infer.DeleteResponse, error) {
+	orgName, integrationID, err := splitGitHubAppInstallationID(req.ID)
+	if err != nil {
+		return infer.DeleteResponse{}, err
+	}
+	return infer.DeleteResponse{}, config.GetClient(ctx).DeleteGitHubIntegration(ctx, orgName, integrationID)
+}
+
+func gitHubAppInstallationCreated(
+	inputs GitHubAppInstallationInput, integration *pulumiapi.GitHubIntegration,
+) infer.CreateResponse[GitHubAppInstallationState] {
+	return infer.CreateResponse[GitHubAppInstallationState]{
+		ID: fmt.Sprintf("%s/%s", inputs.OrganizationName, integration.ID),
+		Output: GitHubAppInstallationState{
+			GitHubAppInstallationInput: inputs,
+			IntegrationID:              integration.ID,
+			InstallationID:             int(integration.InstallationID),
+			AccountName:                integration.AccountName,
+		},
+	}
+}
+
+// GitHub logins are case-insensitive.
+func findGitHubIntegrationByAccount(
+	integrations []pulumiapi.GitHubIntegration, account string,
+) *pulumiapi.GitHubIntegration {
+	for i := range integrations {
+		if strings.EqualFold(integrations[i].AccountName, account) {
+			return &integrations[i]
+		}
+	}
+	return nil
+}
+
+func findNewGitHubIntegration(
+	integrations []pulumiapi.GitHubIntegration, known map[string]bool, account *string,
+) *pulumiapi.GitHubIntegration {
+	if account != nil {
+		return findGitHubIntegrationByAccount(integrations, *account)
+	}
+	for i := range integrations {
+		if !known[integrations[i].ID] {
+			return &integrations[i]
+		}
+	}
+	return nil
+}
+
+func splitGitHubAppInstallationID(id string) (string, string, error) {
+	orgName, integrationID, ok := strings.Cut(id, "/")
+	if !ok || orgName == "" || integrationID == "" || strings.Contains(integrationID, "/") {
+		return "", "", fmt.Errorf("%q is invalid, must be of the form organization/integrationId", id)
+	}
+	return orgName, integrationID, nil
+}

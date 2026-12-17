@@ -610,6 +610,10 @@ func TestYamlDeploymentSettingsGitHubTagsExample(t *testing.T) {
 	t.Skip("requires an existing GitHub integration; run manually against a configured environment")
 }
 
+func TestYamlGitHubAppInstallationExample(t *testing.T) {
+	t.Skip("needs a person to install the GitHub App in a browser; run manually against a configured environment")
+}
+
 func TestYamlRbacExample(t *testing.T) {
 	skipUnlessSerializedTests(t)
 	// Requires the Custom Roles feature to be enabled on the test

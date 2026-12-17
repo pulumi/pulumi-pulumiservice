@@ -41,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EnvironmentRotationSettings{}
 	case "pulumiservice:index:EnvironmentVersionTag":
 		r = &EnvironmentVersionTag{}
+	case "pulumiservice:index:GitHubAppInstallation":
+		r = &GitHubAppInstallation{}
 	case "pulumiservice:index:InsightsAccount":
 		r = &InsightsAccount{}
 	case "pulumiservice:index:OidcIssuer":

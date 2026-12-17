@@ -111,6 +111,7 @@
         "getPolicyPack.ts",
         "getPolicyPacks.ts",
         "getStack.ts",
+        "gitHubAppInstallation.ts",
         "index.ts",
         "insightsAccount.ts",
         "oidcIssuer.ts",
