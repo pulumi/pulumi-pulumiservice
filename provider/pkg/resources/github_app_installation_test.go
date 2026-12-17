@@ -16,12 +16,14 @@ package resources
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
 
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
@@ -29,6 +31,8 @@ import (
 )
 
 const testGitHubInstallURL = "https://github.com/apps/pulumi/installations/new?state=abc"
+
+const testGitHubAccount = "Acme"
 
 type gitHubAppClientMock struct {
 	config.Client
@@ -160,4 +164,91 @@ func TestGitHubAppInstallationDelete(t *testing.T) {
 		infer.DeleteRequest[GitHubAppInstallationState]{ID: gcMyOrg + "/int-acme"})
 	require.NoError(t, err)
 	assert.Equal(t, []string{"int-acme"}, mock.deleted)
+}
+
+func TestGitHubAppInstallationDiff(t *testing.T) {
+	lowerAccount := strings.ToLower(testGitHubAccount)
+	state := GitHubAppInstallationState{
+		GitHubAppInstallationInput: GitHubAppInstallationInput{
+			OrganizationName: gcMyOrg,
+			GitHubAccount:    new(testGitHubAccount),
+		},
+		IntegrationID: "int-1",
+		AccountName:   testGitHubAccount,
+	}
+	cases := map[string]struct {
+		inputs GitHubAppInstallationInput
+		want   map[string]p.DiffKind
+	}{
+		"no change": {
+			inputs: state.GitHubAppInstallationInput,
+		},
+		"account case change updates": {
+			inputs: GitHubAppInstallationInput{OrganizationName: gcMyOrg, GitHubAccount: new(lowerAccount)},
+			want:   map[string]p.DiffKind{gitHubAccountProperty: p.Update},
+		},
+		"removed account updates": {
+			inputs: GitHubAppInstallationInput{OrganizationName: gcMyOrg},
+			want:   map[string]p.DiffKind{gitHubAccountProperty: p.Update},
+		},
+		"empty account updates": {
+			inputs: GitHubAppInstallationInput{OrganizationName: gcMyOrg, GitHubAccount: new("")},
+			want:   map[string]p.DiffKind{gitHubAccountProperty: p.Update},
+		},
+		"another account replaces": {
+			inputs: GitHubAppInstallationInput{OrganizationName: gcMyOrg, GitHubAccount: new("other")},
+			want:   map[string]p.DiffKind{gitHubAccountProperty: p.UpdateReplace},
+		},
+		"another organization replaces": {
+			inputs: GitHubAppInstallationInput{OrganizationName: "other-org", GitHubAccount: new(testGitHubAccount)},
+			want:   map[string]p.DiffKind{"organizationName": p.UpdateReplace},
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			resp, err := (&GitHubAppInstallation{}).Diff(t.Context(), infer.DiffRequest[
+				GitHubAppInstallationInput, GitHubAppInstallationState,
+			]{ID: gcMyOrg + "/int-1", Inputs: tc.inputs, State: state})
+			require.NoError(t, err)
+			assert.Equal(t, len(tc.want) > 0, resp.HasChanges)
+			got := map[string]p.DiffKind{}
+			for k, d := range resp.DetailedDiff {
+				got[k] = d.Kind
+			}
+			if tc.want == nil {
+				tc.want = map[string]p.DiffKind{}
+			}
+			assert.Equal(t, tc.want, got)
+		})
+	}
+
+	t.Run("adding the installed account to an unset githubAccount updates", func(t *testing.T) {
+		unset := state
+		unset.GitHubAccount = nil
+		resp, err := (&GitHubAppInstallation{}).Diff(t.Context(), infer.DiffRequest[
+			GitHubAppInstallationInput, GitHubAppInstallationState,
+		]{ID: gcMyOrg + "/int-1", Inputs: state.GitHubAppInstallationInput, State: unset})
+		require.NoError(t, err)
+		assert.Equal(t, p.Update, resp.DetailedDiff[gitHubAccountProperty].Kind)
+	})
+}
+
+func TestGitHubAppInstallationUpdate(t *testing.T) {
+	state := GitHubAppInstallationState{
+		GitHubAppInstallationInput: GitHubAppInstallationInput{
+			OrganizationName: gcMyOrg,
+			GitHubAccount:    new(testGitHubAccount),
+		},
+		IntegrationID:  "int-1",
+		InstallationID: 42,
+		AccountName:    testGitHubAccount,
+	}
+	inputs := GitHubAppInstallationInput{OrganizationName: gcMyOrg, GitHubAccount: new(strings.ToLower(testGitHubAccount))}
+	resp, err := (&GitHubAppInstallation{}).Update(t.Context(), infer.UpdateRequest[
+		GitHubAppInstallationInput, GitHubAppInstallationState,
+	]{ID: gcMyOrg + "/int-1", Inputs: inputs, State: state})
+	require.NoError(t, err)
+	want := state
+	want.GitHubAppInstallationInput = inputs
+	assert.Equal(t, want, resp.Output)
 }

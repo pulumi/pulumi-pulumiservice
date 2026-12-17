@@ -41,7 +41,7 @@ type GitHubAppInstallation struct {
 
 	// The GitHub user or organization the app is installed on.
 	AccountName pulumi.StringOutput `pulumi:"accountName"`
-	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
 	GithubAccount pulumi.StringPtrOutput `pulumi:"githubAccount"`
 	// The GitHub App installation ID that GitHub assigned.
 	InstallationId pulumi.IntOutput `pulumi:"installationId"`
@@ -62,7 +62,6 @@ func NewGitHubAppInstallation(ctx *pulumi.Context,
 		return nil, errors.New("invalid value for required argument 'OrganizationName'")
 	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
-		"githubAccount",
 		"organizationName",
 	})
 	opts = append(opts, replaceOnChanges)
@@ -99,7 +98,7 @@ func (GitHubAppInstallationState) ElementType() reflect.Type {
 }
 
 type gitHubAppInstallationArgs struct {
-	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
 	GithubAccount *string `pulumi:"githubAccount"`
 	// The organization's name.
 	OrganizationName string `pulumi:"organizationName"`
@@ -107,7 +106,7 @@ type gitHubAppInstallationArgs struct {
 
 // The set of arguments for constructing a GitHubAppInstallation resource.
 type GitHubAppInstallationArgs struct {
-	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+	// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
 	GithubAccount pulumi.StringPtrInput
 	// The organization's name.
 	OrganizationName pulumi.StringInput
@@ -205,7 +204,7 @@ func (o GitHubAppInstallationOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *GitHubAppInstallation) pulumi.StringOutput { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
 func (o GitHubAppInstallationOutput) GithubAccount() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GitHubAppInstallation) pulumi.StringPtrOutput { return v.GithubAccount }).(pulumi.StringPtrOutput)
 }

@@ -17,14 +17,14 @@ public final class GitHubAppInstallationArgs extends com.pulumi.resources.Resour
     public static final GitHubAppInstallationArgs Empty = new GitHubAppInstallationArgs();
 
     /**
-     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn&#39;t.
      * 
      */
     @Import(name="githubAccount")
     private @Nullable Output<String> githubAccount;
 
     /**
-     * @return The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+     * @return The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn&#39;t.
      * 
      */
     public Optional<Output<String>> githubAccount() {
@@ -72,7 +72,7 @@ public final class GitHubAppInstallationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param githubAccount The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+         * @param githubAccount The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn&#39;t.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class GitHubAppInstallationArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param githubAccount The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+         * @param githubAccount The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn&#39;t.
          * 
          * @return builder
          * 

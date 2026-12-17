@@ -7321,8 +7321,7 @@
         },
         "githubAccount": {
           "type": "string",
-          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.",
-          "replaceOnChanges": true
+          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't."
         },
         "installationId": {
           "type": "integer",
@@ -7347,8 +7346,7 @@
       "inputProperties": {
         "githubAccount": {
           "type": "string",
-          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.",
-          "replaceOnChanges": true
+          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't."
         },
         "organizationName": {
           "type": "string",

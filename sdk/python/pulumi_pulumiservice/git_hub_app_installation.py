@@ -25,7 +25,7 @@ class GitHubAppInstallationArgs:
         The set of arguments for constructing a GitHubAppInstallation resource.
 
         :param pulumi.Input[_builtins.str] organization_name: The organization's name.
-        :param pulumi.Input[_builtins.str] github_account: The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        :param pulumi.Input[_builtins.str] github_account: The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         """
         pulumi.set(__self__, "organization_name", organization_name)
         if github_account is not None:
@@ -47,7 +47,7 @@ class GitHubAppInstallationArgs:
     @pulumi.getter(name="githubAccount")
     def github_account(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         """
         return pulumi.get(self, "github_account")
 
@@ -90,7 +90,7 @@ class GitHubAppInstallation(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] github_account: The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        :param pulumi.Input[_builtins.str] github_account: The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         :param pulumi.Input[_builtins.str] organization_name: The organization's name.
         """
         ...
@@ -155,7 +155,7 @@ class GitHubAppInstallation(pulumi.CustomResource):
             __props__.__dict__["account_name"] = None
             __props__.__dict__["installation_id"] = None
             __props__.__dict__["integration_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["githubAccount", "organizationName"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["organizationName"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(GitHubAppInstallation, __self__).__init__(
             'pulumiservice:index:GitHubAppInstallation',
@@ -198,7 +198,7 @@ class GitHubAppInstallation(pulumi.CustomResource):
     @pulumi.getter(name="githubAccount")
     def github_account(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         """
         return pulumi.get(self, "github_account")
 

@@ -34,12 +34,16 @@ var (
 	gitHubAppInstallPollInterval   = 5 * time.Second
 )
 
+const gitHubAccountProperty = "githubAccount"
+
 type GitHubAppInstallation struct{}
 
 var (
 	_ infer.CustomCreate[GitHubAppInstallationInput, GitHubAppInstallationState] = &GitHubAppInstallation{}
 	_ infer.CustomDelete[GitHubAppInstallationState]                             = &GitHubAppInstallation{}
+	_ infer.CustomDiff[GitHubAppInstallationInput, GitHubAppInstallationState]   = &GitHubAppInstallation{}
 	_ infer.CustomRead[GitHubAppInstallationInput, GitHubAppInstallationState]   = &GitHubAppInstallation{}
+	_ infer.CustomUpdate[GitHubAppInstallationInput, GitHubAppInstallationState] = &GitHubAppInstallation{}
 )
 
 func (*GitHubAppInstallation) Annotate(a infer.Annotator) {
@@ -60,14 +64,15 @@ func (*GitHubAppInstallation) Annotate(a infer.Annotator) {
 
 type GitHubAppInstallationInput struct {
 	OrganizationName string  `pulumi:"organizationName"       provider:"replaceOnChanges"`
-	GitHubAccount    *string `pulumi:"githubAccount,optional" provider:"replaceOnChanges"`
+	GitHubAccount    *string `pulumi:"githubAccount,optional"`
 }
 
 func (i *GitHubAppInstallationInput) Annotate(a infer.Annotator) {
 	a.Describe(&i.OrganizationName, "The organization's name.")
 	a.Describe(&i.GitHubAccount, "The GitHub user or organization to install the app on. If the organization "+
 		"already has an integration for this account, the resource adopts it. Omit it, or set it to an empty "+
-		"string, to accept the first new installation.")
+		"string, to accept the first new installation. Setting it to another account replaces the resource; "+
+		"changing only its case, or removing it, doesn't.")
 }
 
 type GitHubAppInstallationState struct {
@@ -150,6 +155,44 @@ func (*GitHubAppInstallation) Create(
 			return gitHubAppInstallationCreated(req.Inputs, found), nil
 		}
 	}
+}
+
+// Diff replaces the resource only when githubAccount names another account than the installed one. A
+// replacement for the same account would adopt the same integration and then delete it.
+func (*GitHubAppInstallation) Diff(
+	_ context.Context,
+	req infer.DiffRequest[GitHubAppInstallationInput, GitHubAppInstallationState],
+) (infer.DiffResponse, error) {
+	diff := map[string]p.PropertyDiff{}
+	if req.Inputs.OrganizationName != req.State.OrganizationName {
+		diff["organizationName"] = p.PropertyDiff{Kind: p.UpdateReplace, InputDiff: true}
+	}
+	newAccount, oldAccount := gitHubAccountOrEmpty(req.Inputs.GitHubAccount), gitHubAccountOrEmpty(req.State.GitHubAccount)
+	if newAccount != oldAccount {
+		kind := p.UpdateReplace
+		if newAccount == "" || strings.EqualFold(newAccount, req.State.AccountName) {
+			kind = p.Update
+		}
+		diff[gitHubAccountProperty] = p.PropertyDiff{Kind: kind, InputDiff: true}
+	}
+	return infer.DiffResponse{HasChanges: len(diff) > 0, DetailedDiff: diff}, nil
+}
+
+// Diff allows an update only when the installation still matches githubAccount, so there's nothing to call.
+func (*GitHubAppInstallation) Update(
+	_ context.Context,
+	req infer.UpdateRequest[GitHubAppInstallationInput, GitHubAppInstallationState],
+) (infer.UpdateResponse[GitHubAppInstallationState], error) {
+	state := req.State
+	state.GitHubAppInstallationInput = req.Inputs
+	return infer.UpdateResponse[GitHubAppInstallationState]{Output: state}, nil
+}
+
+func gitHubAccountOrEmpty(account *string) string {
+	if account == nil {
+		return ""
+	}
+	return *account
 }
 
 func (*GitHubAppInstallation) Read(

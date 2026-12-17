@@ -41,7 +41,7 @@ namespace Pulumi.PulumiService
         public Output<string> AccountName { get; private set; } = null!;
 
         /// <summary>
-        /// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        /// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         /// </summary>
         [Output("githubAccount")]
         public Output<string?> GithubAccount { get; private set; } = null!;
@@ -89,7 +89,6 @@ namespace Pulumi.PulumiService
                 Version = Utilities.Version,
                 ReplaceOnChanges =
                 {
-                    "githubAccount",
                     "organizationName",
                 },
             };
@@ -115,7 +114,7 @@ namespace Pulumi.PulumiService
     public sealed class GitHubAppInstallationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+        /// The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
         /// </summary>
         [Input("githubAccount")]
         public Input<string>? GithubAccount { get; set; }

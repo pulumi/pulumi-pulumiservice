@@ -58,7 +58,7 @@ export class GitHubAppInstallation extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly accountName: pulumi.Output<string>;
     /**
-     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
      */
     declare public readonly githubAccount: pulumi.Output<string | undefined>;
     /**
@@ -101,7 +101,7 @@ export class GitHubAppInstallation extends pulumi.CustomResource {
             resourceInputs["organizationName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["githubAccount", "organizationName"] };
+        const replaceOnChanges = { replaceOnChanges: ["organizationName"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(GitHubAppInstallation.__pulumiType, name, resourceInputs, opts);
     }
@@ -112,7 +112,7 @@ export class GitHubAppInstallation extends pulumi.CustomResource {
  */
 export interface GitHubAppInstallationArgs {
     /**
-     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation.
+     * The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't.
      */
     githubAccount?: pulumi.Input<string | undefined>;
     /**
