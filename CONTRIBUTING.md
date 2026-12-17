@@ -91,6 +91,8 @@ We require a changelog entry for all user-facing PRs. `CHANGELOG.md` is generate
 
 changie is pinned in `mise.toml`, so `mise install` installs it.
 
+If your change breaks the `index` module, read [Compatibility](ARCHITECTURE.md#compatibility) first: most such changes wait for the next major version.
+
 ### Pulumi employees
 
 Pulumi employees have write access to Pulumi repositories and should push directly to branches rather than forking the repository. Tests can run directly without approval for PRs based on branches rather than forks.

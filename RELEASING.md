@@ -10,7 +10,7 @@ There are two ways to release:
 ## Release PR
 
 1. Check that no `Batch the changelog for vX.Y.Z` PR is open. If one is open, wait for it to merge. Until it does, the fragments from a [release made without a release PR](#releasing-with-release-bot-or-a-tag) are still in `.changes/unreleased/`, and batching them again lists them under two versions.
-1. Pick the version. `changie batch auto --dry-run` shows the version the fragments imply: a minor bump for improvements or breaking changes, a patch bump for bug fixes only. Breaking changes ship in minor releases, because a major version would need a new Go module path.
+1. Pick the version. `changie batch auto --dry-run` shows the version the fragments imply: a minor bump for improvements or breaking changes, a patch bump for bug fixes only. [Compatibility](ARCHITECTURE.md#compatibility) says which breaking changes ship in a minor release and which wait for a major version.
 1. On a branch from `main`, run `changie batch vX.Y.Z && changie merge`. This writes `.changes/vX.Y.Z.md`, deletes the fragments, and regenerates `CHANGELOG.md`. Commit the result.
 1. Open a PR with the `auto-release` label and a `Release-Version: vX.Y.Z` marker anywhere in its body. Markdown emphasis is stripped before matching, so `**Release-Version: v1.2.3**` works. The `changelog / release-pr` check fails unless the marker matches the batched version and `.changes/unreleased/` is empty.
 1. Wait for the required `Sentinel` check from `run-acceptance-tests.yml`, then merge.

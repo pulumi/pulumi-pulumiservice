@@ -9,8 +9,8 @@ kindFormat: '### {{.Kind}}'
 kinds:
   - label: Breaking Changes
     key: breaking-changes
-    # Breaking changes ship in minor releases: a major version would also need
-    # a new Go module path and `major-version` in .ci-mgmt.yaml.
+    # Breaking changes that ship in a minor release: any in the `api` module,
+    # and agreed exceptions in `index`. See Compatibility in ARCHITECTURE.md.
     auto: minor
   - label: Improvements
     key: improvements
