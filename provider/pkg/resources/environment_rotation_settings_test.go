@@ -253,8 +253,11 @@ func TestEnvironmentRotationSettingsRead(t *testing.T) {
 	}
 
 	t.Run("a deleted environment deletes the resource", func(t *testing.T) {
-		resp := read(t, &rotationSettingsClientMock{})
-		assert.Empty(t, resp.ID)
+		_, err := (&EnvironmentRotationSettings{}).Read(config.WithMockClient(t.Context(), &rotationSettingsClientMock{}),
+			infer.ReadRequest[EnvironmentRotationSettingsInput, EnvironmentRotationSettingsState]{
+				ID: testRotationSettingsID,
+			})
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("rejects a malformed ID", func(t *testing.T) {

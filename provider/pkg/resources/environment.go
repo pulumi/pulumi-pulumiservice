@@ -262,7 +262,7 @@ func (*Environment) Read(
 	retrievedYaml, _, revision, err := config.GetEscClient(ctx).GetEnvironment(
 		ctx, orgName, projectName, envName, "", false)
 	if esc_client.IsNotFound(err) {
-		return infer.ReadResponse[EnvironmentInput, EnvironmentState]{}, nil
+		return infer.ReadResponse[EnvironmentInput, EnvironmentState]{}, infer.ErrResourceMissing
 	}
 	if err != nil {
 		return infer.ReadResponse[EnvironmentInput, EnvironmentState]{},

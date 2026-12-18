@@ -149,7 +149,7 @@ func (*TemplateSource) Read(
 		)
 	}
 	if resp == nil {
-		return infer.ReadResponse[TemplateSourceInput, TemplateSourceState]{}, nil
+		return infer.ReadResponse[TemplateSourceInput, TemplateSourceState]{}, infer.ErrResourceMissing
 	}
 	inputs := templateSourceInputFromResponse(orgName, *resp)
 	return infer.ReadResponse[TemplateSourceInput, TemplateSourceState]{

@@ -216,7 +216,7 @@ func (*DeploymentSchedule) Read(
 		)
 	}
 	if resp == nil {
-		return infer.ReadResponse[DeploymentScheduleInput, DeploymentScheduleState]{}, nil
+		return infer.ReadResponse[DeploymentScheduleInput, DeploymentScheduleState]{}, infer.ErrResourceMissing
 	}
 
 	inputs := DeploymentScheduleInput{

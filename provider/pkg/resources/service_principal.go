@@ -188,7 +188,7 @@ func (*ServicePrincipal) Read(
 		return response{}, err
 	}
 	if sp == nil {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	inputs := ServicePrincipalInput{
 		OrganizationName: org,

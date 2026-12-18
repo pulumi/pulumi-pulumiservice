@@ -179,10 +179,9 @@ func TestInsightsAccount(t *testing.T) {
 			},
 		}
 
-		resp, err := ia.Read(ctx, req)
+		_, err := ia.Read(ctx, req)
 
-		require.NoError(t, err)
-		assert.Equal(t, infer.ReadResponse[InsightsAccountInput, InsightsAccountState]{}, resp)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("Read when the resource is found", func(t *testing.T) {

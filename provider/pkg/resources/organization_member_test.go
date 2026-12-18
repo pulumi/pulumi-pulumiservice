@@ -110,11 +110,10 @@ func TestOrganizationMemberRead(t *testing.T) {
 		ctx := config.WithMockClient(t.Context(), mock)
 
 		r := &OrganizationMember{}
-		resp, err := r.Read(ctx, infer.ReadRequest[OrganizationMemberInput, OrganizationMemberState]{
+		_, err := r.Read(ctx, infer.ReadRequest[OrganizationMemberInput, OrganizationMemberState]{
 			ID: gcAcmeAlice,
 		})
-		assert.NoError(t, err)
-		assert.Equal(t, "", resp.ID)
+		assert.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("built-in role surfaces as role, not roleId", func(t *testing.T) {

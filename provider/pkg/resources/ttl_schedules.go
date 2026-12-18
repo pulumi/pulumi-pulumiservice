@@ -182,7 +182,7 @@ func (*TTLSchedule) Read(
 		)
 	}
 	if resp == nil {
-		return infer.ReadResponse[TTLScheduleInput, TTLScheduleState]{}, nil
+		return infer.ReadResponse[TTLScheduleInput, TTLScheduleState]{}, infer.ErrResourceMissing
 	}
 	if resp.ScheduleOnce == nil {
 		return infer.ReadResponse[TTLScheduleInput, TTLScheduleState]{}, fmt.Errorf(

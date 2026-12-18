@@ -558,7 +558,7 @@ func (*Webhook) Read(
 		)
 	}
 	if webhook == nil {
-		return infer.ReadResponse[WebhookInput, WebhookState]{}, nil
+		return infer.ReadResponse[WebhookInput, WebhookState]{}, infer.ErrResourceMissing
 	}
 
 	format := WebhookFormat(webhook.Format)

@@ -258,7 +258,7 @@ func (*InsightsAccount) Read(
 		)
 	}
 	if account == nil {
-		return infer.ReadResponse[InsightsAccountInput, InsightsAccountState]{}, nil
+		return infer.ReadResponse[InsightsAccountInput, InsightsAccountState]{}, infer.ErrResourceMissing
 	}
 
 	// Preserve input ProviderConfig to avoid spurious diffs

@@ -342,7 +342,7 @@ func (*Team) Read(
 		return infer.ReadResponse[TeamInput, TeamState]{}, fmt.Errorf("failed to read Team (%q): %w", req.ID, err)
 	}
 	if team == nil {
-		return infer.ReadResponse[TeamInput, TeamState]{}, nil
+		return infer.ReadResponse[TeamInput, TeamState]{}, infer.ErrResourceMissing
 	}
 
 	core := TeamCore{

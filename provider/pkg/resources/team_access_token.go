@@ -152,7 +152,7 @@ func (*TeamAccessToken) Read(
 		return infer.ReadResponse[TeamAccessTokenInput, TeamAccessTokenState]{}, err
 	}
 	if token == nil {
-		return infer.ReadResponse[TeamAccessTokenInput, TeamAccessTokenState]{}, nil
+		return infer.ReadResponse[TeamAccessTokenInput, TeamAccessTokenState]{}, infer.ErrResourceMissing
 	}
 
 	inputs := TeamAccessTokenInput{

@@ -936,10 +936,8 @@ func TestEnvironmentRead(t *testing.T) {
 	}
 
 	t.Run("not found", func(t *testing.T) {
-		resp, err := read(t, newEnvEscClientMock("", 0, &apitype.ErrorResponse{Code: http.StatusNotFound}), gcEnvProjID)
-		require.NoError(t, err)
-		// An empty ID tells the engine the resource is gone.
-		assert.Empty(t, resp.ID)
+		_, err := read(t, newEnvEscClientMock("", 0, &apitype.ErrorResponse{Code: http.StatusNotFound}), gcEnvProjID)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("other errors are returned", func(t *testing.T) {

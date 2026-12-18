@@ -176,10 +176,9 @@ func TestGitHubAppInstallationRead(t *testing.T) {
 	assert.Equal(t, gcMyOrg, resp.Inputs.OrganizationName)
 	assert.Equal(t, 101, resp.State.InstallationID)
 
-	gone, err := (&GitHubAppInstallation{}).Read(ctx,
+	_, err = (&GitHubAppInstallation{}).Read(ctx,
 		infer.ReadRequest[GitHubAppInstallationInput, GitHubAppInstallationState]{ID: gcMyOrg + "/int-gone"})
-	require.NoError(t, err)
-	assert.Empty(t, gone.ID)
+	require.ErrorIs(t, err, infer.ErrResourceMissing)
 
 	_, err = (&GitHubAppInstallation{}).Read(ctx,
 		infer.ReadRequest[GitHubAppInstallationInput, GitHubAppInstallationState]{ID: "missing-integration-id"})
