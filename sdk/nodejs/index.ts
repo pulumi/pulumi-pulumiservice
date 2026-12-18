@@ -150,6 +150,11 @@ export const getStack: typeof import("./getStack").getStack = null as any;
 export const getStackOutput: typeof import("./getStack").getStackOutput = null as any;
 utilities.lazyLoad(exports, ["getStack","getStackOutput"], () => require("./getStack"));
 
+export { GitHubAppInstallationArgs } from "./gitHubAppInstallation";
+export type GitHubAppInstallation = import("./gitHubAppInstallation").GitHubAppInstallation;
+export const GitHubAppInstallation: typeof import("./gitHubAppInstallation").GitHubAppInstallation = null as any;
+utilities.lazyLoad(exports, ["GitHubAppInstallation"], () => require("./gitHubAppInstallation"));
+
 export { InsightsAccountArgs } from "./insightsAccount";
 export type InsightsAccount = import("./insightsAccount").InsightsAccount;
 export const InsightsAccount: typeof import("./insightsAccount").InsightsAccount = null as any;
@@ -299,6 +304,8 @@ const _module = {
                 return new EnvironmentRotationSettings(name, <any>undefined, { urn })
             case "pulumiservice:index:EnvironmentVersionTag":
                 return new EnvironmentVersionTag(name, <any>undefined, { urn })
+            case "pulumiservice:index:GitHubAppInstallation":
+                return new GitHubAppInstallation(name, <any>undefined, { urn })
             case "pulumiservice:index:InsightsAccount":
                 return new InsightsAccount(name, <any>undefined, { urn })
             case "pulumiservice:index:OidcIssuer":

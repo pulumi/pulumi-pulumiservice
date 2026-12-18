@@ -89,6 +89,7 @@ type Client interface {
 	pulumiapi.EnvironmentMetadataClient
 	pulumiapi.EnvironmentScheduleClient
 	pulumiapi.EnvironmentSettingsClient
+	pulumiapi.GitHubAppClient
 	pulumiapi.InsightsAccountClient
 	pulumiapi.MemberClient
 	pulumiapi.OidcClient
