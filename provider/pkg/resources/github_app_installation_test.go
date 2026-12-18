@@ -24,9 +24,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	grpcstatus "google.golang.org/grpc/status"
 
 	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/pulumiapi"
@@ -112,15 +114,53 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 		})
 	}
 
-	t.Run("times out with the installation URL", func(t *testing.T) {
+	t.Run("times out as awaiting with the installation URL", func(t *testing.T) {
 		shortenGitHubAppInstallWait(t, 20*time.Millisecond)
+		logs := captureLogs(t)
 		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
 		_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
 			infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
 				OrganizationName: gcMyOrg, GitHubAccount: new("acme"),
 			}})
-		require.Error(t, err)
-		assert.Contains(t, err.Error(), testGitHubInstallURL)
+		st, ok := grpcstatus.FromError(err)
+		require.True(t, ok, "want a gRPC status error, got %v", err)
+		assert.Contains(t, st.Message(), testGitHubInstallURL)
+		require.Len(t, st.Details(), 1)
+		assert.IsType(t, &pulumirpc.ErrorResourceAwaitFailed{}, st.Details()[0])
+		assert.Contains(t, logs.String(), "level=WARN")
+		assert.Contains(t, logs.String(), testGitHubInstallURL)
+	})
+
+	t.Run("awaits before the engine's deadline", func(t *testing.T) {
+		shortenGitHubAppInstallWait(t, time.Hour)
+		oldMargin := gitHubAppInstallAwaitMargin
+		gitHubAppInstallAwaitMargin = 50 * time.Millisecond
+		t.Cleanup(func() { gitHubAppInstallAwaitMargin = oldMargin })
+		ctx, cancel := context.WithTimeout(t.Context(), 200*time.Millisecond)
+		defer cancel()
+		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
+		_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(ctx, mock),
+			infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
+				OrganizationName: gcMyOrg, GitHubAccount: new("acme"),
+			}})
+		require.NoError(t, ctx.Err())
+		st, ok := grpcstatus.FromError(err)
+		require.True(t, ok, "want a gRPC status error, got %v", err)
+		require.Len(t, st.Details(), 1)
+		assert.IsType(t, &pulumirpc.ErrorResourceAwaitFailed{}, st.Details()[0])
+	})
+
+	t.Run("cancellation isn't an await", func(t *testing.T) {
+		ctx, cancel := context.WithCancel(t.Context())
+		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration {
+			cancel()
+			return nil
+		}}
+		_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(ctx, mock),
+			infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
+				OrganizationName: gcMyOrg, GitHubAccount: new("acme"),
+			}})
+		require.ErrorIs(t, err, context.Canceled)
 	})
 
 	t.Run("preview warns when the app must be installed", func(t *testing.T) {

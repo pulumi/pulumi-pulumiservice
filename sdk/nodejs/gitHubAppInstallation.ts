@@ -7,7 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Installs the Pulumi GitHub App on a GitHub account and links the installation to an organization.
  *
- * GitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, `pulumi up` logs an installation URL and waits until someone installs the app from it. The wait uses the resource's `create` custom timeout, 10 minutes by default. If the organization already has an integration for `githubAccount`, the resource adopts it and doesn't wait.
+ * GitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, `pulumi up` logs an installation URL and waits until someone installs the app from it. The wait uses the resource's `create` custom timeout, 10 minutes by default. If the organization already has an integration for `githubAccount`, the resource adopts it and doesn't wait. If nobody installs the app in time, the update ends with the resource awaiting (exit code 10) and no state; run `pulumi up` again after the install.
  *
  * `pulumi preview` warns when someone must install the app first.
  *

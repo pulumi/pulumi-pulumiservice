@@ -20,8 +20,12 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/grpc/codes"
+	grpcstatus "google.golang.org/grpc/status"
+
 	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/pulumiapi"
@@ -32,6 +36,7 @@ import (
 var (
 	defaultGitHubAppInstallTimeout = 10 * time.Minute
 	gitHubAppInstallPollInterval   = 5 * time.Second
+	gitHubAppInstallAwaitMargin    = 2 * time.Second
 )
 
 const gitHubAccountProperty = "githubAccount"
@@ -53,7 +58,9 @@ func (*GitHubAppInstallation) Annotate(a infer.Annotator) {
 			"GitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, "+
 			"`pulumi up` logs an installation URL and waits until someone installs the app from it. The wait "+
 			"uses the resource's `create` custom timeout, 10 minutes by default. If the organization already "+
-			"has an integration for `githubAccount`, the resource adopts it and doesn't wait.\n\n"+
+			"has an integration for `githubAccount`, the resource adopts it and doesn't wait. If nobody installs "+
+			"the app in time, the update ends with the resource awaiting (exit code 10) and no state; run "+
+			"`pulumi up` again after the install.\n\n"+
 			"`pulumi preview` warns when someone must install the app first.\n\n"+
 			"Deleting this resource uninstalls the app from GitHub."+
 			util.ImportDocs("pulumiservice:index:GitHubAppInstallation", "{organization}/{integrationId}",
@@ -141,17 +148,26 @@ func (*GitHubAppInstallation) Create(
 	if raw, ok := infer.GetRawRequest[p.CreateRequest](ctx); ok && raw.Timeout > 0 {
 		timeout = time.Duration(raw.Timeout * float64(time.Second))
 	}
-	waitCtx, cancel := context.WithTimeout(ctx, timeout)
+	deadline := time.Now().Add(timeout)
+	// The engine cancels Create at the create timeout. Stop first so the update can end as awaiting.
+	if d, ok := ctx.Deadline(); ok && d.Add(-gitHubAppInstallAwaitMargin).Before(deadline) {
+		deadline = d.Add(-gitHubAppInstallAwaitMargin)
+	}
+	waitCtx, cancel := context.WithDeadline(ctx, deadline)
 	defer cancel()
 	ticker := time.NewTicker(gitHubAppInstallPollInterval)
 	defer ticker.Stop()
 	for {
 		select {
 		case <-waitCtx.Done():
-			return infer.CreateResponse[GitHubAppInstallationState]{}, fmt.Errorf(
-				"the Pulumi GitHub App wasn't installed within %s; install it from %s and run `pulumi up` again",
-				timeout, installURL,
-			)
+			if ctx.Err() != nil {
+				return infer.CreateResponse[GitHubAppInstallationState]{}, ctx.Err()
+			}
+			msg := fmt.Sprintf("The Pulumi GitHub App wasn't installed within %s. Install it from %s, "+
+				"then run `pulumi up` again", timeout, installURL)
+			// The engine doesn't print an await error's message.
+			logger.Warning(msg)
+			return infer.CreateResponse[GitHubAppInstallationState]{}, awaitError(msg)
 		case <-ticker.C:
 		}
 		current, err := client.ListGitHubIntegrations(waitCtx, orgName)
@@ -165,6 +181,15 @@ func (*GitHubAppInstallation) Create(
 			return gitHubAppInstallationCreated(req.Inputs, found), nil
 		}
 	}
+}
+
+// awaitError ends the update with the resource awaiting (exit code 10) instead of failed. No state is written.
+func awaitError(msg string) error {
+	st, err := grpcstatus.New(codes.Unknown, msg).WithDetails(&pulumirpc.ErrorResourceAwaitFailed{})
+	if err != nil {
+		return err
+	}
+	return st.Err()
 }
 
 // Diff replaces the resource only when githubAccount names another account than the installed one. A
