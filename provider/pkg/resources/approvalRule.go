@@ -279,7 +279,7 @@ func (*ApprovalRule) Read(
 		)
 	}
 	if apiRule == nil {
-		return infer.ReadResponse[ApprovalRuleInput, ApprovalRuleState]{}, nil
+		return infer.ReadResponse[ApprovalRuleInput, ApprovalRuleState]{}, infer.ErrResourceMissing
 	}
 	inputs := approvalRuleInputFromAPI(envID, *apiRule)
 	return infer.ReadResponse[ApprovalRuleInput, ApprovalRuleState]{

@@ -450,11 +450,10 @@ func TestPolicyPack_Read(t *testing.T) {
 			},
 		}
 		ctx := config.WithMockClient(t.Context(), mock)
-		resp, err := (&PolicyPack{}).Read(ctx, infer.ReadRequest[PolicyPackInput, PolicyPackState]{
+		_, err := (&PolicyPack{}).Read(ctx, infer.ReadRequest[PolicyPackInput, PolicyPackState]{
 			ID: gcAcmeGuard100,
 		})
-		require.NoError(t, err)
-		assert.Empty(t, resp.ID)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("missing version returns empty response", func(t *testing.T) {
@@ -466,11 +465,10 @@ func TestPolicyPack_Read(t *testing.T) {
 			},
 		}
 		ctx := config.WithMockClient(t.Context(), mock)
-		resp, err := (&PolicyPack{}).Read(ctx, infer.ReadRequest[PolicyPackInput, PolicyPackState]{
+		_, err := (&PolicyPack{}).Read(ctx, infer.ReadRequest[PolicyPackInput, PolicyPackState]{
 			ID: gcAcmeGuard100,
 		})
-		require.NoError(t, err)
-		assert.Empty(t, resp.ID)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("malformed id rejected", func(t *testing.T) {

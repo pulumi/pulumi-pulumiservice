@@ -134,7 +134,7 @@ func (*StackTag) Read(
 			fmt.Errorf("failed to read StackTag (%q): %w", req.ID, err)
 	}
 	if tag == nil {
-		return infer.ReadResponse[StackTagInput, StackTagState]{}, nil
+		return infer.ReadResponse[StackTagInput, StackTagState]{}, infer.ErrResourceMissing
 	}
 
 	state := StackTagState{

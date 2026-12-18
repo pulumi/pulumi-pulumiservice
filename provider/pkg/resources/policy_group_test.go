@@ -669,8 +669,9 @@ func TestPolicyGroupRead(t *testing.T) {
 	})
 
 	t.Run("returns empty response when not found", func(t *testing.T) {
-		resp := read(t, &PolicyGroupClientMock{}, PolicyGroupInput{}, PolicyGroupState{})
-		assert.Empty(t, resp.ID)
+		_, err := (&PolicyGroup{}).Read(mockPolicyGroupCtx(t, &PolicyGroupClientMock{}),
+			infer.ReadRequest[PolicyGroupInput, PolicyGroupState]{ID: testPolicyGroupID})
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("returns API errors", func(t *testing.T) {

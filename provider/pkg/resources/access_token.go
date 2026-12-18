@@ -127,7 +127,7 @@ func (*AccessToken) Read(
 		return infer.ReadResponse[AccessTokenInput, AccessTokenState]{}, err
 	}
 	if token == nil {
-		return infer.ReadResponse[AccessTokenInput, AccessTokenState]{}, nil
+		return infer.ReadResponse[AccessTokenInput, AccessTokenState]{}, infer.ErrResourceMissing
 	}
 	inputs := AccessTokenInput{
 		Description: token.Description,

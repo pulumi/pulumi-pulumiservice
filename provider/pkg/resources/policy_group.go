@@ -457,7 +457,7 @@ func (*PolicyGroup) Read(
 			"failed to read policy group (%q): %w", req.ID, err)
 	}
 	if pg == nil {
-		return infer.ReadResponse[PolicyGroupInput, PolicyGroupState]{}, nil
+		return infer.ReadResponse[PolicyGroupInput, PolicyGroupState]{}, infer.ErrResourceMissing
 	}
 
 	state := policyGroupStateFromAPI(orgName, pg)

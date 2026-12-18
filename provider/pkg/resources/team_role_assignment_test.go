@@ -92,11 +92,10 @@ func TestTeamRoleAssignmentRead(t *testing.T) {
 		}
 		ctx := config.WithMockClient(t.Context(), mock)
 		r := &TeamRoleAssignment{}
-		resp, err := r.Read(ctx, infer.ReadRequest[TeamRoleAssignmentInput, TeamRoleAssignmentState]{
+		_, err := r.Read(ctx, infer.ReadRequest[TeamRoleAssignmentInput, TeamRoleAssignmentState]{
 			ID: "acme/devops/role-123",
 		})
-		assert.NoError(t, err)
-		assert.Equal(t, "", resp.ID)
+		assert.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("bad id", func(t *testing.T) {

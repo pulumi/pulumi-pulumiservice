@@ -109,10 +109,9 @@ func TestDeploymentSettings(t *testing.T) {
 			func() (*pulumiapi.DeploymentSettings, error) { return nil, nil },
 		))
 
-		resp, err := server.Read(p.ReadRequest{ID: "abc/def/123", Urn: deploymentSettingsURN})
+		_, err := server.Read(p.ReadRequest{ID: "abc/def/123", Urn: deploymentSettingsURN})
 
-		require.NoError(t, err)
-		assert.Empty(t, resp.ID)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("Read when the resource is found", func(t *testing.T) {

@@ -135,7 +135,7 @@ func (*TeamRoleAssignment) Read(
 		)
 	}
 	if ref == nil {
-		return infer.ReadResponse[TeamRoleAssignmentInput, TeamRoleAssignmentState]{}, nil
+		return infer.ReadResponse[TeamRoleAssignmentInput, TeamRoleAssignmentState]{}, infer.ErrResourceMissing
 	}
 
 	in := TeamRoleAssignmentInput{

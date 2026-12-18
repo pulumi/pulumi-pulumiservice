@@ -187,7 +187,7 @@ func (*EnvironmentRotationSettings) Read(
 		return response{}, fmt.Errorf("failed to read EnvironmentRotationSettings (%q): %w", req.ID, err)
 	}
 	if settings == nil {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	inputs := EnvironmentRotationSettingsInput{
 		Organization: env.OrgName,

@@ -303,7 +303,7 @@ func (*OrganizationMember) Read(
 	}
 	if state.Username == "" {
 		// Member not found.
-		return infer.ReadResponse[OrganizationMemberInput, OrganizationMemberState]{}, nil
+		return infer.ReadResponse[OrganizationMemberInput, OrganizationMemberState]{}, infer.ErrResourceMissing
 	}
 	// Preserve Adopted from the prior state — it's a local record of whether
 	// Create adopted an existing membership and the server can't tell us.

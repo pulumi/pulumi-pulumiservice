@@ -419,8 +419,7 @@ func (*DeploymentSettings) Read(
 		return response{}, err
 	}
 	if settings == nil {
-		// An empty ID removes the resource from the state.
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 
 	// On refresh, merge with the existing state: Pulumi Cloud returns only

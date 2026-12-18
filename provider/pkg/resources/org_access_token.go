@@ -185,7 +185,7 @@ func (*OrgAccessToken) Read(
 		return infer.ReadResponse[OrgAccessTokenInput, OrgAccessTokenState]{}, err
 	}
 	if token == nil {
-		return infer.ReadResponse[OrgAccessTokenInput, OrgAccessTokenState]{}, nil
+		return infer.ReadResponse[OrgAccessTokenInput, OrgAccessTokenState]{}, infer.ErrResourceMissing
 	}
 
 	admin := token.Admin

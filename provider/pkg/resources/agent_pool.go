@@ -180,7 +180,7 @@ func (*AgentPool) Read(
 		return infer.ReadResponse[AgentPoolInput, AgentPoolState]{}, err
 	}
 	if pool == nil {
-		return infer.ReadResponse[AgentPoolInput, AgentPoolState]{}, nil
+		return infer.ReadResponse[AgentPoolInput, AgentPoolState]{}, infer.ErrResourceMissing
 	}
 	inputs := AgentPoolInput{
 		OrganizationName: orgName,

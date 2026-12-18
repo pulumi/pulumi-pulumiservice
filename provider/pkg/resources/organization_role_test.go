@@ -131,11 +131,10 @@ func TestOrganizationRoleRead(t *testing.T) {
 		}
 		ctx := config.WithMockClient(t.Context(), mock)
 		r := &OrganizationRole{}
-		resp, err := r.Read(ctx, infer.ReadRequest[OrganizationRoleInput, OrganizationRoleState]{
+		_, err := r.Read(ctx, infer.ReadRequest[OrganizationRoleInput, OrganizationRoleState]{
 			ID: "acme/role-123",
 		})
-		assert.NoError(t, err)
-		assert.Equal(t, "", resp.ID)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("found parses details", func(t *testing.T) {
