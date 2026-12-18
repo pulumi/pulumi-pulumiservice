@@ -192,6 +192,7 @@ build_python: .make/build_python
 	$(PRE_GEN_SDK_PYTHON)
 	PULUMI_HOME=$(GEN_PULUMI_HOME) PULUMI_CONVERT_EXAMPLES_CACHE_DIR=$(GEN_PULUMI_CONVERT_EXAMPLES_CACHE_DIR) pulumi package gen-sdk provider/cmd/$(PROVIDER)/schema.json --version ${PROVIDER_VERSION} --language python --out sdk/
 	printf "module fake_python_module // Exclude this directory from Go tools\n\ngo 1.17\n" > sdk/python/go.mod
+	cp README.md sdk/python/
 	$(POST_GEN_SDK_PYTHON)
 	@touch $@
 .make/build_python: .make/generate_python
