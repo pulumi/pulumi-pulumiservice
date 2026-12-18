@@ -15,7 +15,9 @@
 package resources
 
 import (
+	"bytes"
 	"context"
+	"log/slog"
 	"strings"
 	"testing"
 	"time"
@@ -94,6 +96,7 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 	for name, account := range map[string]*string{"unset": nil, "empty": new("")} {
 		t.Run("waits for a new installation when githubAccount is "+name, func(t *testing.T) {
 			shortenGitHubAppInstallWait(t, time.Minute)
+			disableCIDetection(t)
 			mock := &gitHubAppClientMock{list: func(call int) []pulumiapi.GitHubIntegration {
 				if call < 3 {
 					return []pulumiapi.GitHubIntegration{testOtherIntegration}
@@ -112,6 +115,7 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 
 	t.Run("times out with the installation URL", func(t *testing.T) {
 		shortenGitHubAppInstallWait(t, 20*time.Millisecond)
+		disableCIDetection(t)
 		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
 		_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
 			infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
@@ -121,16 +125,62 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 		assert.Contains(t, err.Error(), testGitHubInstallURL)
 	})
 
-	t.Run("preview doesn't call the API", func(t *testing.T) {
-		mock := &gitHubAppClientMock{}
+	t.Run("fails at once in CI with the installation URL", func(t *testing.T) {
+		t.Setenv("PULUMI_DISABLE_CI_DETECTION", "")
+		t.Setenv("PULUMI_CI_SYSTEM", "test")
+		for name, account := range map[string]*string{"unset": nil, "set": new("acme")} {
+			mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
+			_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
+				infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
+					OrganizationName: gcMyOrg, GitHubAccount: account,
+				}})
+			require.Error(t, err, name)
+			assert.Contains(t, err.Error(), testGitHubInstallURL, name)
+			assert.Equal(t, 1, mock.calls, name)
+		}
+	})
+
+	t.Run("preview warns when the app must be installed", func(t *testing.T) {
+		logs := captureLogs(t)
+		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
 		resp, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
 			infer.CreateRequest[GitHubAppInstallationInput]{DryRun: true, Inputs: GitHubAppInstallationInput{
-				OrganizationName: gcMyOrg,
+				OrganizationName: gcMyOrg, GitHubAccount: new("acme"),
 			}})
 		require.NoError(t, err)
+		assert.Empty(t, resp.ID)
 		assert.Equal(t, gcMyOrg, resp.Output.OrganizationName)
-		assert.Equal(t, 0, mock.calls)
+		assert.Contains(t, logs.String(), "level=WARN")
+		assert.Contains(t, logs.String(), testGitHubInstallURL)
 	})
+
+	t.Run("preview doesn't warn when it adopts an existing integration", func(t *testing.T) {
+		logs := captureLogs(t)
+		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration {
+			return []pulumiapi.GitHubIntegration{testAcmeIntegration}
+		}}
+		resp, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
+			infer.CreateRequest[GitHubAppInstallationInput]{DryRun: true, Inputs: GitHubAppInstallationInput{
+				OrganizationName: gcMyOrg, GitHubAccount: new("acme"),
+			}})
+		require.NoError(t, err)
+		assert.Empty(t, resp.ID)
+		assert.Empty(t, logs.String())
+	})
+}
+
+// GitHub Actions sets GITHUB_ACTIONS, which would make Create fail instead of waiting.
+func disableCIDetection(t *testing.T) {
+	t.Setenv("PULUMI_DISABLE_CI_DETECTION", "1")
+}
+
+// Without an engine, the provider logs to slog's default logger.
+func captureLogs(t *testing.T) *bytes.Buffer {
+	var logs bytes.Buffer
+	old := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
+	t.Cleanup(func() { slog.SetDefault(old) })
+	return &logs
 }
 
 func TestGitHubAppInstallationRead(t *testing.T) {

@@ -9,6 +9,8 @@ import * as utilities from "./utilities";
  *
  * GitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, `pulumi up` logs an installation URL and waits until someone installs the app from it. The wait uses the resource's `create` custom timeout, 10 minutes by default. If the organization already has an integration for `githubAccount`, the resource adopts it and doesn't wait.
  *
+ * `pulumi preview` warns when someone must install the app first. In CI, `pulumi up` fails at once with the installation URL instead of waiting; install the app, then run it again with `githubAccount` set so that it adopts the installation.
+ *
  * Deleting this resource uninstalls the app from GitHub.
  *
  * ## Import

@@ -22,6 +22,7 @@ import (
 
 	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/util/ciutil"
 
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/config"
 	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/pulumiapi"
@@ -54,6 +55,9 @@ func (*GitHubAppInstallation) Annotate(a infer.Annotator) {
 			"`pulumi up` logs an installation URL and waits until someone installs the app from it. The wait "+
 			"uses the resource's `create` custom timeout, 10 minutes by default. If the organization already "+
 			"has an integration for `githubAccount`, the resource adopts it and doesn't wait.\n\n"+
+			"`pulumi preview` warns when someone must install the app first. In CI, `pulumi up` fails at once "+
+			"with the installation URL instead of waiting; install the app, then run it again with "+
+			"`githubAccount` set so that it adopts the installation.\n\n"+
 			"Deleting this resource uninstalls the app from GitHub."+
 			util.ImportDocs("pulumiservice:index:GitHubAppInstallation", "{organization}/{integrationId}",
 				"my-org/7f3a1c2e-9b4d-4e8f-a6c1-2d5e8b9f0a3c",
@@ -92,10 +96,11 @@ func (*GitHubAppInstallation) Create(
 	ctx context.Context,
 	req infer.CreateRequest[GitHubAppInstallationInput],
 ) (infer.CreateResponse[GitHubAppInstallationState], error) {
-	if req.DryRun {
-		return infer.CreateResponse[GitHubAppInstallationState]{
-			Output: GitHubAppInstallationState{GitHubAppInstallationInput: req.Inputs},
-		}, nil
+	preview := infer.CreateResponse[GitHubAppInstallationState]{
+		Output: GitHubAppInstallationState{GitHubAppInstallationInput: req.Inputs},
+	}
+	if raw, ok := infer.GetRawRequest[p.CreateRequest](ctx); req.DryRun && ok && raw.Properties.HasComputed() {
+		return preview, nil
 	}
 	orgName := req.Inputs.OrganizationName
 	account := req.Inputs.GitHubAccount
@@ -110,6 +115,9 @@ func (*GitHubAppInstallation) Create(
 	}
 	if account != nil {
 		if found := findGitHubIntegrationByAccount(existing, *account); found != nil {
+			if req.DryRun {
+				return preview, nil
+			}
 			return gitHubAppInstallationCreated(req.Inputs, found), nil
 		}
 	}
@@ -124,6 +132,14 @@ func (*GitHubAppInstallation) Create(
 	}
 	installURL := status.URLs.InstallationURL
 	logger := p.GetLogger(ctx)
+	if req.DryRun {
+		logger.Warningf("Someone must install the Pulumi GitHub App from %s before `pulumi up` can create this resource",
+			installURL)
+		return preview, nil
+	}
+	if ciutil.IsCI() {
+		return infer.CreateResponse[GitHubAppInstallationState]{}, gitHubAppNotInstalledInCIError(installURL, account)
+	}
 	logger.Infof("Install the Pulumi GitHub App to finish creating this resource: %s", installURL)
 	logger.InfoStatus("Waiting for the Pulumi GitHub App to be installed")
 
@@ -235,6 +251,17 @@ func (*GitHubAppInstallation) Delete(
 		return infer.DeleteResponse{}, err
 	}
 	return infer.DeleteResponse{}, config.GetClient(ctx).DeleteGitHubIntegration(ctx, orgName, integrationID)
+}
+
+// Without githubAccount, Create only accepts an installation that appears while it waits, so a rerun in CI
+// would fail again.
+func gitHubAppNotInstalledInCIError(installURL string, account *string) error {
+	if account == nil {
+		return fmt.Errorf("`pulumi up` doesn't wait for the Pulumi GitHub App to be installed in CI; install it "+
+			"from %s, set githubAccount to the account you installed it on, and run `pulumi up` again", installURL)
+	}
+	return fmt.Errorf("`pulumi up` doesn't wait for the Pulumi GitHub App to be installed in CI; install it on "+
+		"%s from %s and run `pulumi up` again", *account, installURL)
 }
 
 func gitHubAppInstallationCreated(
