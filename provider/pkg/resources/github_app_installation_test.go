@@ -96,7 +96,6 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 	for name, account := range map[string]*string{"unset": nil, "empty": new("")} {
 		t.Run("waits for a new installation when githubAccount is "+name, func(t *testing.T) {
 			shortenGitHubAppInstallWait(t, time.Minute)
-			disableCIDetection(t)
 			mock := &gitHubAppClientMock{list: func(call int) []pulumiapi.GitHubIntegration {
 				if call < 3 {
 					return []pulumiapi.GitHubIntegration{testOtherIntegration}
@@ -115,7 +114,6 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 
 	t.Run("times out with the installation URL", func(t *testing.T) {
 		shortenGitHubAppInstallWait(t, 20*time.Millisecond)
-		disableCIDetection(t)
 		mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
 		_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
 			infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
@@ -123,21 +121,6 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 			}})
 		require.Error(t, err)
 		assert.Contains(t, err.Error(), testGitHubInstallURL)
-	})
-
-	t.Run("fails at once in CI with the installation URL", func(t *testing.T) {
-		t.Setenv("PULUMI_DISABLE_CI_DETECTION", "")
-		t.Setenv("PULUMI_CI_SYSTEM", "test")
-		for name, account := range map[string]*string{"unset": nil, "set": new("acme")} {
-			mock := &gitHubAppClientMock{list: func(int) []pulumiapi.GitHubIntegration { return nil }}
-			_, err := (&GitHubAppInstallation{}).Create(config.WithMockClient(t.Context(), mock),
-				infer.CreateRequest[GitHubAppInstallationInput]{Inputs: GitHubAppInstallationInput{
-					OrganizationName: gcMyOrg, GitHubAccount: account,
-				}})
-			require.Error(t, err, name)
-			assert.Contains(t, err.Error(), testGitHubInstallURL, name)
-			assert.Equal(t, 1, mock.calls, name)
-		}
 	})
 
 	t.Run("preview warns when the app must be installed", func(t *testing.T) {
@@ -167,11 +150,6 @@ func TestGitHubAppInstallationCreate(t *testing.T) {
 		assert.Empty(t, resp.ID)
 		assert.Empty(t, logs.String())
 	})
-}
-
-// GitHub Actions sets GITHUB_ACTIONS, which would make Create fail instead of waiting.
-func disableCIDetection(t *testing.T) {
-	t.Setenv("PULUMI_DISABLE_CI_DETECTION", "1")
 }
 
 // Without an engine, the provider logs to slog's default logger.
