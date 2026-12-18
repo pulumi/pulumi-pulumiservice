@@ -21,7 +21,7 @@ Never do any of these, even if asked during this skill. Tell the user to do them
    - On an up-to-date `main`, list `.changes/unreleased/*.yaml`. If there are none, there's nothing to release: say so and stop.
 1. Show the user what would ship:
    - The output of `mise exec -- changie batch auto --dry-run`, which is the release notes.
-   - The version from `mise exec -- changie next auto`. Improvements and breaking changes give a minor bump, bug fixes only a patch bump. Never propose a major version: it would need a new Go module path.
+   - The version from `mise exec -- changie next auto`. Improvements and breaking changes give a minor bump, bug fixes only a patch bump. Never propose a major version: it also needs a new Go module path, so it's planned separately (see Compatibility in `ARCHITECTURE.md`).
 1. Ask the user to confirm the version, or give another `vX.Y.Z`. Wait for their answer.
 1. Run `gh workflow run release-pr --repo pulumi/pulumi-pulumiservice -f version=<confirmed version>`. Pass the exact version, not `auto`, so it can't differ from what the user approved.
 1. Get the run's ID with `gh run list --repo pulumi/pulumi-pulumiservice --workflow release-pr --limit 1 --json databaseId -q '.[0].databaseId'`, and wait for it with `gh run watch <id> --repo pulumi/pulumi-pulumiservice --exit-status`. If it fails, show the error from `gh run view <id> --repo pulumi/pulumi-pulumiservice --log-failed` and stop.

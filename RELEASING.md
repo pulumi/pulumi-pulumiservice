@@ -35,7 +35,7 @@ A prerelease doesn't batch the changelog, so `release-pr` doesn't handle it. Ope
 
 Each of these tags the release through release-bot or a tag push, without batching the changelog first:
 
-- **`/release` on a PR.** Comment `/release patch`, `/release minor` or `/release vX.Y.Z` on a PR before it merges. The PR gets a `needs-release/*` label, and after it merges, the `main` build asks release-bot to tag the release. Don't use `/release major`: a major version would need a new Go module path.
+- **`/release` on a PR.** Comment `/release patch`, `/release minor` or `/release vX.Y.Z` on a PR before it merges. The PR gets a `needs-release/*` label, and after it merges, the `main` build asks release-bot to tag the release. Don't use `/release major`: a major version also needs a new Go module path, so it's planned separately (see [Compatibility](ARCHITECTURE.md#compatibility)).
 - **`@release-bot`** in #release-ops.
 - **A tag you push yourself.**
 
