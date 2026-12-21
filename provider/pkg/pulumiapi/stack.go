@@ -73,7 +73,7 @@ func (c *Client) DeleteStack(ctx context.Context, stackName StackIdentifier, for
 
 	var query url.Values
 	if forceDestroy {
-		query = url.Values{"forceDestroy": []string{trueValue}}
+		query = url.Values{"force": []string{trueValue}}
 	}
 	return c.deleteIgnoringNotFound(ctx, apiPath, query, "stack")
 }
