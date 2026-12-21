@@ -77,9 +77,8 @@ func TestStackTag(t *testing.T) {
 			},
 		}
 
-		resp, err := st.Read(ctx, req)
-		require.NoError(t, err)
-		assert.Equal(t, infer.ReadResponse[StackTagInput, StackTagState]{}, resp)
+		_, err := st.Read(ctx, req)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("Read when the resource is found", func(t *testing.T) {

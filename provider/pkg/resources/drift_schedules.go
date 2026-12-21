@@ -152,7 +152,7 @@ func (*DriftSchedule) Read(
 		)
 	}
 	if resp == nil {
-		return infer.ReadResponse[DriftScheduleInput, DriftScheduleState]{}, nil
+		return infer.ReadResponse[DriftScheduleInput, DriftScheduleState]{}, infer.ErrResourceMissing
 	}
 	if resp.ScheduleCron == nil {
 		return infer.ReadResponse[DriftScheduleInput, DriftScheduleState]{}, fmt.Errorf(

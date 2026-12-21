@@ -243,7 +243,7 @@ func (*GitHubAppInstallation) Read(
 		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, err
 	}
 	if integration == nil {
-		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, nil
+		return infer.ReadResponse[GitHubAppInstallationInput, GitHubAppInstallationState]{}, infer.ErrResourceMissing
 	}
 	inputs := GitHubAppInstallationInput{
 		OrganizationName: orgName,

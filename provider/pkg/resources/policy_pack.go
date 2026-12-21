@@ -304,7 +304,7 @@ func (*PolicyPack) Read(
 		}
 	}
 	if matched == nil {
-		return infer.ReadResponse[PolicyPackInput, PolicyPackState]{}, nil
+		return infer.ReadResponse[PolicyPackInput, PolicyPackState]{}, infer.ErrResourceMissing
 	}
 	found := false
 	for i, vt := range matched.VersionTags {
@@ -315,7 +315,7 @@ func (*PolicyPack) Read(
 		}
 	}
 	if !found {
-		return infer.ReadResponse[PolicyPackInput, PolicyPackState]{}, nil
+		return infer.ReadResponse[PolicyPackInput, PolicyPackState]{}, infer.ErrResourceMissing
 	}
 	inputs := req.Inputs
 	inputs.Organization = org

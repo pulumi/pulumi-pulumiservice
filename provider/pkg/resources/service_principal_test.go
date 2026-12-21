@@ -274,8 +274,12 @@ func TestServicePrincipalRead(t *testing.T) {
 	})
 
 	t.Run("deleted", func(t *testing.T) {
-		resp := read(t, nil, ServicePrincipalState{})
-		assert.Empty(t, resp.ID)
+		mock := &servicePrincipalClientMock{
+			get: func(string, string) (*pulumiapi.ServicePrincipal, error) { return nil, nil },
+		}
+		_, err := (&ServicePrincipal{}).Read(config.WithMockClient(t.Context(), mock),
+			infer.ReadRequest[ServicePrincipalInput, ServicePrincipalState]{ID: testServicePrincipalID})
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 }
 

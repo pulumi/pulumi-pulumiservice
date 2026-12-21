@@ -93,12 +93,9 @@ func TestTeam(t *testing.T) {
 			},
 		}
 
-		resp, err := team.Read(ctx, req)
+		_, err := team.Read(ctx, req)
 
-		assert.NoError(t, err)
-		assert.Equal(t, "", resp.ID)
-		assert.Equal(t, TeamInput{}, resp.Inputs)
-		assert.Equal(t, TeamState{}, resp.State)
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("Read when the resource is found", func(t *testing.T) {

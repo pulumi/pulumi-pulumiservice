@@ -176,7 +176,7 @@ func (*TeamStackPermission) Read(
 		)
 	}
 	if permission == nil {
-		return infer.ReadResponse[TeamStackPermissionInput, TeamStackPermissionState]{}, nil
+		return infer.ReadResponse[TeamStackPermissionInput, TeamStackPermissionState]{}, infer.ErrResourceMissing
 	}
 
 	inputs := TeamStackPermissionInput{

@@ -350,7 +350,7 @@ func (*OrganizationRole) Read(
 		)
 	}
 	if role == nil {
-		return infer.ReadResponse[OrganizationRoleInput, OrganizationRoleState]{}, nil
+		return infer.ReadResponse[OrganizationRoleInput, OrganizationRoleState]{}, infer.ErrResourceMissing
 	}
 
 	core, err := orgRoleCoreFromAPI(orgName, req.Inputs.OrganizationRoleCore, role)

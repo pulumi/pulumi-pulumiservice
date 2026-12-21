@@ -179,7 +179,7 @@ func (*Stack) Read(
 		)
 	}
 	if !exists {
-		return infer.ReadResponse[StackInput, StackState]{}, nil
+		return infer.ReadResponse[StackInput, StackState]{}, infer.ErrResourceMissing
 	}
 	inputs := StackInput{
 		OrganizationName: orgName,

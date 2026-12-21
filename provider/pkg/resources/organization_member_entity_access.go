@@ -302,14 +302,14 @@ func (*OrganizationMemberEntityAccess) Read(
 		return response{}, err
 	}
 	if entity == nil {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	listing, err := client.ListEntityAssignments(ctx, org, *entity)
 	if err != nil {
 		return response{}, err
 	}
 	if listing == nil {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	idx := slices.IndexFunc(listing.Assignments, func(a apitype.EntityAssignment) bool {
 		return a.Source == apitype.AssignmentSourceAssignment &&
@@ -317,7 +317,7 @@ func (*OrganizationMemberEntityAccess) Read(
 			strings.EqualFold(a.Principal.User.GitHubLogin, username)
 	})
 	if idx < 0 {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	set := listing.Assignments[idx].PermissionSet
 

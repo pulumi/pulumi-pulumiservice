@@ -358,7 +358,7 @@ func (*OidcIssuer) Read(
 		)
 	}
 	if readResponse == nil {
-		return infer.ReadResponse[OidcIssuerInput, OidcIssuerState]{}, nil
+		return infer.ReadResponse[OidcIssuerInput, OidcIssuerState]{}, infer.ErrResourceMissing
 	}
 
 	authPolicy, err := client.GetAuthPolicies(ctx, orgName, issuerID)

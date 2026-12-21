@@ -198,7 +198,8 @@ func (*EnvironmentRotationSchedule) Read(
 			fmt.Errorf("failed to read EnvironmentRotationSchedule (%q): %w", req.ID, err)
 	}
 	if resp == nil {
-		return infer.ReadResponse[EnvironmentRotationScheduleInput, EnvironmentRotationScheduleState]{}, nil
+		return infer.ReadResponse[EnvironmentRotationScheduleInput, EnvironmentRotationScheduleState]{},
+			infer.ErrResourceMissing
 	}
 
 	inputs := EnvironmentRotationScheduleInput{

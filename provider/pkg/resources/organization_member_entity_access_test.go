@@ -295,12 +295,10 @@ func TestOrganizationMemberEntityAccessRead(t *testing.T) {
 	})
 
 	t.Run("removed grant and missing entity report the resource gone", func(t *testing.T) {
-		resp, err := read(&entityAccessClientMock{stack: stack, listing: stackListing()}, entityAccessInput{})
-		require.NoError(t, err)
-		assert.Empty(t, resp.ID)
-		resp, err = read(&entityAccessClientMock{}, entityAccessInput{})
-		require.NoError(t, err)
-		assert.Empty(t, resp.ID)
+		_, err := read(&entityAccessClientMock{stack: stack, listing: stackListing()}, entityAccessInput{})
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
+		_, err = read(&entityAccessClientMock{}, entityAccessInput{})
+		require.ErrorIs(t, err, infer.ErrResourceMissing)
 	})
 
 	t.Run("malformed import ID", func(t *testing.T) {

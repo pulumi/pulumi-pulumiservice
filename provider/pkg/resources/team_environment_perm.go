@@ -231,7 +231,7 @@ func (*TeamEnvironmentPermission) Read(
 			fmt.Errorf("failed to get team environment permission: %w", err)
 	}
 	if permission == nil {
-		return infer.ReadResponse[TeamEnvironmentPermissionInput, TeamEnvironmentPermissionState]{}, nil
+		return infer.ReadResponse[TeamEnvironmentPermissionInput, TeamEnvironmentPermissionState]{}, infer.ErrResourceMissing
 	}
 	inputs := TeamEnvironmentPermissionInput{
 		Organization: permID.Organization,

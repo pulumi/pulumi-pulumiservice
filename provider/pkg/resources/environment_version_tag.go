@@ -159,7 +159,7 @@ func (*EnvironmentVersionTag) Read(
 			fmt.Errorf("failed to read EnvironmentVersionTag (%q): %w", req.ID, err)
 	}
 	if tag == nil {
-		return infer.ReadResponse[EnvironmentVersionTagInput, EnvironmentVersionTagState]{}, nil
+		return infer.ReadResponse[EnvironmentVersionTagInput, EnvironmentVersionTagState]{}, infer.ErrResourceMissing
 	}
 	inputs := EnvironmentVersionTagInput{
 		Organization: orgName,

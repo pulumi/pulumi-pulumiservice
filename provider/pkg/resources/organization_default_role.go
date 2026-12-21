@@ -208,7 +208,7 @@ func (*OrganizationDefaultRole) Read(
 	}
 	idx := slices.IndexFunc(roles, func(r apitype.PermissionDescriptorRecord) bool { return r.IsOrgDefault })
 	if idx < 0 {
-		return response{}, nil
+		return response{}, infer.ErrResourceMissing
 	}
 	current := roles[idx]
 
