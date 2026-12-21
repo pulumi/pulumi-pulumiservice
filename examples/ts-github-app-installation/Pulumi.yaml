@@ -1,0 +1,9 @@
+name: ts-github-app-installation-example
+runtime: nodejs
+description: Installs the Pulumi GitHub App on a GitHub account and links it to an organization
+config:
+  organizationName:
+    type: string
+    default: service-provider-test-org
+  githubAccount:
+    type: string

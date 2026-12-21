@@ -1,0 +1,22 @@
+name: yaml-github-app-installation-example
+runtime: yaml
+description: Installs the Pulumi GitHub App on a GitHub account and links it to an organization
+config:
+  organizationName:
+    type: string
+    default: service-provider-test-org
+  githubAccount:
+    type: string
+resources:
+  github:
+    type: pulumiservice:GitHubAppInstallation
+    properties:
+      organizationName: ${organizationName}
+      githubAccount: ${githubAccount}
+    options:
+      customTimeouts:
+        create: 15m
+outputs:
+  integrationId: ${github.integrationId}
+  installationId: ${github.installationId}
+  accountName: ${github.accountName}

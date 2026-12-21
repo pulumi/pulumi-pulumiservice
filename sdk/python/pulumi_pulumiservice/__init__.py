@@ -36,6 +36,7 @@ from .get_organization_roles import *
 from .get_policy_pack import *
 from .get_policy_packs import *
 from .get_stack import *
+from .git_hub_app_installation import *
 from .insights_account import *
 from .oidc_issuer import *
 from .org_access_token import *
@@ -222,6 +223,7 @@ _utilities.register(
    "pulumiservice:index:EnvironmentRotationSchedule": "EnvironmentRotationSchedule",
    "pulumiservice:index:EnvironmentRotationSettings": "EnvironmentRotationSettings",
    "pulumiservice:index:EnvironmentVersionTag": "EnvironmentVersionTag",
+   "pulumiservice:index:GitHubAppInstallation": "GitHubAppInstallation",
    "pulumiservice:index:InsightsAccount": "InsightsAccount",
    "pulumiservice:index:OidcIssuer": "OidcIssuer",
    "pulumiservice:index:OrgAccessToken": "OrgAccessToken",

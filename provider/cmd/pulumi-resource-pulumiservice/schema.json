@@ -7312,6 +7312,52 @@
         "revision"
       ]
     },
+    "pulumiservice:index:GitHubAppInstallation": {
+      "description": "Installs the Pulumi GitHub App on a GitHub account and links the installation to an organization.\n\nGitHub only lets a person install an app, in a browser. If the account doesn't have the app yet, `pulumi up` logs an installation URL and waits until someone installs the app from it. The wait uses the resource's `create` custom timeout, 10 minutes by default. If the organization already has an integration for `githubAccount`, the resource adopts it and doesn't wait. If nobody installs the app in time, the update ends with the resource awaiting (exit code 10) and no state; run `pulumi up` again after the install.\n\n`pulumi preview` warns when someone must install the app first.\n\nDeleting this resource uninstalls the app from GitHub.\n\n## Import\n\nThis resource can be imported using its `id`, which has the format `{organization}/{integrationId}`, e.g.,\n\n```sh\n $ pulumi import pulumiservice:index:GitHubAppInstallation my-git-hub-app-installation my-org/7f3a1c2e-9b4d-4e8f-a6c1-2d5e8b9f0a3c\n```\n\nThe Pulumi Cloud console doesn't show the integration ID. List it with the [Pulumi Cloud REST API](https://www.pulumi.com/docs/reference/cloud-rest-api/):\n\n```sh\ncurl -s -H \"Authorization: token $PULUMI_ACCESS_TOKEN\" \\\n  https://api.pulumi.com/api/console/orgs/my-org/integrations/github | jq '.integrations[] | {accountName, id}'\n```\n",
+      "properties": {
+        "accountName": {
+          "type": "string",
+          "description": "The GitHub user or organization the app is installed on."
+        },
+        "githubAccount": {
+          "type": "string",
+          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't."
+        },
+        "installationId": {
+          "type": "integer",
+          "description": "The GitHub App installation ID that GitHub assigned."
+        },
+        "integrationId": {
+          "type": "string",
+          "description": "The integration's ID in Pulumi Cloud."
+        },
+        "organizationName": {
+          "type": "string",
+          "description": "The organization's name.",
+          "replaceOnChanges": true
+        }
+      },
+      "required": [
+        "organizationName",
+        "integrationId",
+        "installationId",
+        "accountName"
+      ],
+      "inputProperties": {
+        "githubAccount": {
+          "type": "string",
+          "description": "The GitHub user or organization to install the app on. If the organization already has an integration for this account, the resource adopts it. Omit it, or set it to an empty string, to accept the first new installation. Setting it to another account replaces the resource; changing only its case, or removing it, doesn't."
+        },
+        "organizationName": {
+          "type": "string",
+          "description": "The organization's name.",
+          "replaceOnChanges": true
+        }
+      },
+      "requiredInputs": [
+        "organizationName"
+      ]
+    },
     "pulumiservice:index:InsightsAccount": {
       "description": "Insights Account for cloud resource scanning and analysis across AWS, Azure, and GCP.\n\n## Import\n\nThis resource can be imported using its `id`, which has the format `{organization}/{accountName}`, e.g.,\n\n```sh\n $ pulumi import pulumiservice:index:InsightsAccount my-insights-account my-org/my-account\n```\n\n`scanSchedule` isn't read back from Pulumi Cloud, so set it in your program after import.\n",
       "properties": {
