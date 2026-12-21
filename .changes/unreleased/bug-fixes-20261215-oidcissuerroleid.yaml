@@ -1,5 +1,0 @@
-kind: bug-fixes
-body: Fixed `OidcIssuer` losing each policy's `roleID` from its outputs after `pulumi up`, which made the next `pulumi refresh` report a change
-time: 2026-12-15T21:00:00.000000-03:00
-custom:
-    Issue: "1392"

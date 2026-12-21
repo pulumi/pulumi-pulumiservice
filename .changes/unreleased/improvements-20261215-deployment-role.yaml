@@ -1,3 +1,0 @@
-kind: improvements
-body: '`DeploymentSettings.operationContext.roleId` is deprecated, because Pulumi Cloud is removing deployment roles. Use `operationContext.servicePrincipal` to run every deployment as a service principal or a team'
-time: 2026-12-15T22:00:00.000000-05:00
