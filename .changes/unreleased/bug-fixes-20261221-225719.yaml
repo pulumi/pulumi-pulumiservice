@@ -1,0 +1,5 @@
+kind: bug-fixes
+body: 'Fixed Stack forceDestroy: provider now sends the correct ?force=true query parameter when deleting a stack, so the stack is deleted even when it still contains resources.'
+time: 2026-12-21T22:57:19.948424905Z
+custom:
+    Issue: "1619"

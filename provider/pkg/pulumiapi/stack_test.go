@@ -61,7 +61,7 @@ func TestDeleteStack(t *testing.T) {
 		c := startTestServer(t, testServerConfig{
 			ExpectedReqMethod:   http.MethodDelete,
 			ExpectedReqPath:     fmt.Sprintf("/api/stacks/%s/%s/%s", s.OrgName, s.ProjectName, s.StackName),
-			ExpectedQueryParams: url.Values{"forceDestroy": {trueValue}},
+			ExpectedQueryParams: url.Values{"force": {trueValue}},
 			ResponseCode:        http.StatusNoContent,
 		})
 		assert.NoError(t, c.DeleteStack(t.Context(), s, true))
