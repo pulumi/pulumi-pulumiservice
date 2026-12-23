@@ -63,7 +63,7 @@ def build_allow_permissions(permissions: Optional[Sequence[_builtins.str]] = Non
 
     return AwaitableBuildAllowPermissionsResult(
         permissions=pulumi.get(__ret__, 'permissions'))
-def build_allow_permissions_output(permissions: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+def build_allow_permissions_output(permissions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildAllowPermissionsResult]:
     """
     Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes globally — i.e. on every entity of the matching resource type. For grants scoped to a specific entity, see `buildEnvironmentScopedPermissions`, `buildStackScopedPermissions`, or `buildInsightsAccountScopedPermissions`. The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.

@@ -159,7 +159,7 @@ def get_policy_pack(organization_name: Optional[_builtins.str] = None,
         version_tag=pulumi.get(__ret__, 'version_tag'))
 def get_policy_pack_output(organization_name: pulumi.Input[Optional[_builtins.str]] = None,
                            policy_pack_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           version_tag: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           version_tag: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPolicyPackResult]:
     """
     Get details about a specific version of a policy pack.

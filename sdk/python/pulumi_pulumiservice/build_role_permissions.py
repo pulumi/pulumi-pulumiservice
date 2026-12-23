@@ -74,11 +74,11 @@ def build_role_permissions(account_rules: Optional[Sequence[Union['RoleAccountRu
 
     return AwaitableBuildRolePermissionsResult(
         permissions=pulumi.get(__ret__, 'permissions'))
-def build_role_permissions_output(account_rules: pulumi.Input[Optional[Optional[Sequence[Union['RoleAccountRule', 'RoleAccountRuleDict']]]]] = None,
-                                  additional_entries: pulumi.Input[Optional[Optional[Sequence[Mapping[str, Any]]]]] = None,
-                                  environment_rules: pulumi.Input[Optional[Optional[Sequence[Union['RoleEnvironmentRule', 'RoleEnvironmentRuleDict']]]]] = None,
-                                  organization_scopes: pulumi.Input[Optional[Optional[Sequence['RbacOrganizationScope']]]] = None,
-                                  stack_rules: pulumi.Input[Optional[Optional[Sequence[Union['RoleStackRule', 'RoleStackRuleDict']]]]] = None,
+def build_role_permissions_output(account_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RoleAccountRule', 'RoleAccountRuleDict']]]]] = None,
+                                  additional_entries: pulumi.Input[Optional[Sequence[pulumi.Input[Mapping[str, Any]]]]] = None,
+                                  environment_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RoleEnvironmentRule', 'RoleEnvironmentRuleDict']]]]] = None,
+                                  organization_scopes: pulumi.Input[Optional[Sequence[pulumi.Input['RbacOrganizationScope']]]] = None,
+                                  stack_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RoleStackRule', 'RoleStackRuleDict']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildRolePermissionsResult]:
     """
     Builds a complete `OrganizationRole.permissions` descriptor from organization-level access and rules for stacks, environments, and cloud accounts (Discovery; `InsightsAccount` in the API and this provider), the same model as the role editor in the Pulumi Cloud console. Each rule grants scopes on every entity of its type, on one specific entity, or on entities matching tag conditions. Each rule list accepts only scopes for its own entity type. The result is directly assignable to `OrganizationRole.permissions`.

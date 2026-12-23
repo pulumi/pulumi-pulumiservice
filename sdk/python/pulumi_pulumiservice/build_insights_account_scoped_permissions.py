@@ -67,7 +67,7 @@ def build_insights_account_scoped_permissions(insights_account_id: Optional[_bui
     return AwaitableBuildInsightsAccountScopedPermissionsResult(
         permissions=pulumi.get(__ret__, 'permissions'))
 def build_insights_account_scoped_permissions_output(insights_account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     permissions: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+                                                     permissions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildInsightsAccountScopedPermissionsResult]:
     """
     Builds an `OrganizationRole.permissions` descriptor that grants the supplied scopes only on the named insights account. Pair with `InsightsAccount.insightsAccountId` (or the `getInsightsAccount` data source). The result is directly assignable to `OrganizationRole.permissions`. To combine it with other grants in a single role, pass it to `buildRolePermissions` in `additionalEntries`.
