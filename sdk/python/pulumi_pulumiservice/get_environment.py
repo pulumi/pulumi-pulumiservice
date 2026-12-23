@@ -107,7 +107,7 @@ def get_environment(name: Optional[_builtins.str] = None,
         project_name=pulumi.get(__ret__, 'project_name'))
 def get_environment_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                            organization_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           project_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           project_name: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnvironmentResult]:
     """
     Looks up an existing ESC environment by name and returns its UUID. Use this to scope a custom RBAC role to a specific environment — pass the returned UUID as the `id` of an `environmentRules` entry in `buildRolePermissions`. Errors when the environment is not found.

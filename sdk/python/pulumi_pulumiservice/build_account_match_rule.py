@@ -62,7 +62,7 @@ def build_account_match_rule(rules: Optional[Sequence[Union['PolicyGroupMatchRul
 
     return AwaitableBuildAccountMatchRuleResult(
         match_rule=pulumi.get(__ret__, 'match_rule'))
-def build_account_match_rule_output(rules: pulumi.Input[Optional[Sequence[Union['PolicyGroupMatchRule', 'PolicyGroupMatchRuleDict']]]] = None,
+def build_account_match_rule_output(rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyGroupMatchRule', 'PolicyGroupMatchRuleDict']]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildAccountMatchRuleResult]:
     """
     Builds a policy group's Insights account match rule from tag rules, without writing Pulumi Cloud's expression format by hand. Use the result as a policy group's `accountMatchRule`. Pulumi Cloud adds the accounts the rule matches to the group, alongside the accounts added individually, and keeps membership up to date as account tags change. Only `audit` policy groups support account rules. Match rules are a preview feature of Pulumi Cloud.
