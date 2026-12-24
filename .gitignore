@@ -35,7 +35,8 @@ coverage.txt
 .env
 
 # Claude Code workspace artifacts
-.claude/
+.claude/*
+!.claude/skills/
 
 # Local plugin schema cache written by `pulumi plugin install -f` and
 # `pulumi convert` when loading a development build of the provider.
