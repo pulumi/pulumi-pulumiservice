@@ -1,0 +1,3 @@
+kind: improvements
+body: The RBAC scope enums now include `service_principal:create` and the `policy_exceptions:*` scopes in `RbacOrganizationScope`, and the Delivery `pipeline:*` scopes in `RbacStackScope`, so `buildRolePermissions` can grant them in custom roles
+time: 2026-12-24T12:00:00.000000+00:00
