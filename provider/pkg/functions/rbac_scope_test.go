@@ -18,8 +18,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype"
+
+	"github.com/pulumi/pulumi-pulumiservice/provider/pkg/rbacscopes"
 )
 
 func allScopeValues() map[string][]string {
@@ -54,20 +57,26 @@ func TestRbacScopesAreValidInCloudSDK(t *testing.T) {
 	}
 }
 
-// TestRbacScopesMissingFromEnums reports Cloud SDK scopes that no scope enum
-// offers yet. It never fails: adding scopes to the public enums is a
-// deliberate change made with scripts/gen-rbac-scopes.sh.
-func TestRbacScopesMissingFromEnums(t *testing.T) {
+func TestRbacScopeEnumsMatchScopesYAML(t *testing.T) {
 	t.Parallel()
-	known := map[string]bool{}
-	for _, values := range allScopeValues() {
-		for _, v := range values {
-			known[v] = true
+	categories, err := rbacscopes.Load()
+	require.NoError(t, err)
+	enumTypes := map[rbacscopes.EntityType]string{
+		rbacscopes.EntityTypeGlobal:          "RbacOrganizationScope",
+		rbacscopes.EntityTypeStack:           "RbacStackScope",
+		rbacscopes.EntityTypeEnvironment:     "RbacEnvironmentScope",
+		rbacscopes.EntityTypeInsightsAccount: "RbacAccountScope",
+	}
+	want := map[string][]string{}
+	for p, s := range categories.Scopes {
+		for _, et := range s.EntityTypes {
+			want[enumTypes[et]] = append(want[enumTypes[et]], string(p))
 		}
 	}
-	for _, p := range apitype.RbacPermission("").AllValues() {
-		if !known[string(p)] {
-			t.Logf("Cloud SDK scope %q is not in any scope enum", p)
-		}
+	got := allScopeValues()
+	for enum := range enumTypes {
+		assert.ElementsMatchf(t, want[enumTypes[enum]], got[enumTypes[enum]],
+			"%s doesn't match provider/pkg/rbacscopes/scopes.yaml; run scripts/gen-rbac-scopes.sh",
+			enumTypes[enum])
 	}
 }

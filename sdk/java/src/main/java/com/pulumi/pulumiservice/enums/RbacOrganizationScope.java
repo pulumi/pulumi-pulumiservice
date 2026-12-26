@@ -31,17 +31,17 @@ import java.util.StringJoiner;
          */
         AgentAutomationsUpdate("agent_automations:update"),
         /**
-         * Create Custom Agents
+         * Create custom agents
          * 
          */
         AgentDefinitionsCreate("agent_definitions:create"),
         /**
-         * Delete Custom Agents
+         * Delete custom agents
          * 
          */
         AgentDefinitionsDelete("agent_definitions:delete"),
         /**
-         * Update Custom Agents
+         * Update custom agents
          * 
          */
         AgentDefinitionsUpdate("agent_definitions:update"),
@@ -141,7 +141,7 @@ import java.util.StringJoiner;
          */
         EnvironmentRestoreDeleted("environment:restore_deleted"),
         /**
-         * List the tags across all environments
+         * List tags across all environments
          * 
          */
         EnvironmentTagsList("environment_tags:list"),
@@ -151,17 +151,17 @@ import java.util.StringJoiner;
          */
         GithubTeamCreate("github_team:create"),
         /**
-         * Create Insights account
+         * Create Discovery account
          * 
          */
         InsightsAccountCreate("insights_account:create"),
         /**
-         * Read integrations
+         * Read the organization&#39;s version control integrations and the repositories and branches they can access
          * 
          */
         IntegrationsRead("integrations:read"),
         /**
-         * Update integrations
+         * Install the Pulumi app on a self-hosted version control instance
          * 
          */
         IntegrationsUpdate("integrations:update"),
@@ -201,12 +201,12 @@ import java.util.StringJoiner;
          */
         OidcIssuersUpdate("oidc_issuers:update"),
         /**
-         * Read organization integrations
+         * Read organization-level integration settings, such as Neo model providers
          * 
          */
         OrgIntegrationsRead("org_integrations:read"),
         /**
-         * Update organization integrations
+         * Set up, change, and remove the organization&#39;s integrations, such as version control and Neo integrations
          * 
          */
         OrgIntegrationsUpdate("org_integrations:update"),
@@ -236,7 +236,7 @@ import java.util.StringJoiner;
          */
         OrgMemberUpdate("org_member:update"),
         /**
-         * Read organization member access
+         * Read which stacks, environments, and other entities a member can access
          * 
          */
         OrgMemberAccessRead("org_member_access:read"),
@@ -271,7 +271,7 @@ import java.util.StringJoiner;
          */
         OrganizationBilling("organization:billing"),
         /**
-         * Change organization backend
+         * Change the organization&#39;s identity provider, such as GitHub, GitLab, Bitbucket, or SAML
          * 
          */
         OrganizationChangeBackend("organization:change_backend"),
@@ -321,52 +321,67 @@ import java.util.StringJoiner;
          */
         OrganizationWebhookUpdate("organization_webhook:update"),
         /**
-         * Create Insights policy groups
+         * Create or request policy exceptions
+         * 
+         */
+        PolicyExceptionsCreate("policy_exceptions:create"),
+        /**
+         * Remove policy exceptions
+         * 
+         */
+        PolicyExceptionsDelete("policy_exceptions:delete"),
+        /**
+         * Read policy exceptions
+         * 
+         */
+        PolicyExceptionsRead("policy_exceptions:read"),
+        /**
+         * Create policy groups
          * 
          */
         PolicyGroupsCreate("policy_groups:create"),
         /**
-         * Delete Insights policy groups
+         * Delete policy groups
          * 
          */
         PolicyGroupsDelete("policy_groups:delete"),
         /**
-         * Read Insights policy groups
+         * Read policy groups
          * 
          */
         PolicyGroupsRead("policy_groups:read"),
         /**
-         * Update Insights policy groups
+         * Update policy groups
          * 
          */
         PolicyGroupsUpdate("policy_groups:update"),
         /**
-         * Create Insights policy pack
+         * Create policy packs
          * 
          */
         PolicyPackCreate("policy_pack:create"),
         /**
-         * Delete Insights policy pack
+         * Delete policy packs
          * 
          */
         PolicyPackDelete("policy_pack:delete"),
         /**
-         * Read Insights policy pack
+         * Read policy packs
          * 
          */
         PolicyPackRead("policy_pack:read"),
         /**
-         * Update Insights policy pack
+         * Update policy packs
          * 
          */
         PolicyPackUpdate("policy_pack:update"),
         /**
-         * Read Insights policy results
+         * Read policy results
          * 
          */
         PolicyResultsRead("policy_results:read"),
         /**
-         * Update Insights policy results
+         * Update policy results
          * 
          */
         PolicyResultsUpdate("policy_results:update"),
@@ -441,6 +456,11 @@ import java.util.StringJoiner;
          */
         ScimUpdate("scim:update"),
         /**
+         * Create service principal
+         * 
+         */
+        ServicePrincipalCreate("service_principal:create"),
+        /**
          * Create stack
          * 
          */
@@ -456,7 +476,7 @@ import java.util.StringJoiner;
          */
         StackRestoreDeleted("stack:restore_deleted"),
         /**
-         * Read project tags
+         * List the tags used across the organization&#39;s projects and stacks
          * 
          */
         TagsRead("tags:read"),

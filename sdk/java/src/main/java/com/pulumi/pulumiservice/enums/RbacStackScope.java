@@ -11,6 +11,46 @@ import java.util.StringJoiner;
     @EnumType
     public enum RbacStackScope {
         /**
+         * Continue a manual gate, and approve or reject approvals that name no approvers
+         * 
+         */
+        PipelineApprove("pipeline:approve"),
+        /**
+         * Cancel a pipeline run
+         * 
+         */
+        PipelineCancel("pipeline:cancel"),
+        /**
+         * Start a pipeline run
+         * 
+         */
+        PipelineDispatch("pipeline:dispatch"),
+        /**
+         * Deploy a ready release to a pipeline stage without waiting for its gate
+         * 
+         */
+        PipelineForcePromote("pipeline:force_promote"),
+        /**
+         * Pause and resume a pipeline stage
+         * 
+         */
+        PipelinePause("pipeline:pause"),
+        /**
+         * Deploy the current release of a pipeline stage again
+         * 
+         */
+        PipelineRedeploy("pipeline:redeploy"),
+        /**
+         * Retry a failed pipeline run
+         * 
+         */
+        PipelineRetry("pipeline:retry"),
+        /**
+         * Roll a pipeline stage back to an earlier release
+         * 
+         */
+        PipelineRollback("pipeline:rollback"),
+        /**
          * Cancel stack update
          * 
          */
@@ -41,7 +81,7 @@ import java.util.StringJoiner;
          */
         StackExport("stack:export"),
         /**
-         * Import stack
+         * Replace a stack&#39;s state with an imported deployment
          * 
          */
         StackImport("stack:import"),
@@ -61,17 +101,17 @@ import java.util.StringJoiner;
          */
         StackTransfer("stack:transfer"),
         /**
-         * Write stack
+         * Run updates, refreshes, and destroys on a stack, and change its configuration
          * 
          */
         StackWrite("stack:write"),
         /**
-         * Read stack teams
+         * Read which teams can access a stack
          * 
          */
         StackAccessRead("stack_access:read"),
         /**
-         * Update stack teams
+         * Change which teams and users can access a stack, and reassign its owner
          * 
          */
         StackAccessUpdate("stack_access:update"),

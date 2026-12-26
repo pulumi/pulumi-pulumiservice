@@ -20,17 +20,17 @@ const (
 )
 
 var rbacAccountScopeValues = []infer.EnumValue[RbacAccountScope]{
-	{Name: "InsightsAccountDelete", Value: RbacAccountScopeInsightsAccountDelete, Description: "Delete Insights account"},
-	{Name: "InsightsAccountRead", Value: RbacAccountScopeInsightsAccountRead, Description: "Read Insights account"},
-	{Name: "InsightsAccountScan", Value: RbacAccountScopeInsightsAccountScan, Description: "Scan Insights account"},
-	{Name: "InsightsAccountUpdate", Value: RbacAccountScopeInsightsAccountUpdate, Description: "Update Insights account"},
-	{Name: "InsightsAccountAccessRead", Value: RbacAccountScopeInsightsAccountAccessRead, Description: "Read Insights account access"},
-	{Name: "InsightsAccountAccessUpdate", Value: RbacAccountScopeInsightsAccountAccessUpdate, Description: "Update Insights account access"},
-	{Name: "InsightsAccountScanCancel", Value: RbacAccountScopeInsightsAccountScanCancel, Description: "Cancel Insights account scan"},
-	{Name: "InsightsAccountScanPause", Value: RbacAccountScopeInsightsAccountScanPause, Description: "Pause Insights account scan"},
-	{Name: "InsightsAccountScanRead", Value: RbacAccountScopeInsightsAccountScanRead, Description: "Read Insights account scan"},
-	{Name: "InsightsAccountScanResume", Value: RbacAccountScopeInsightsAccountScanResume, Description: "Resume Insights account scan"},
-	{Name: "InsightsAccountScanUpdate", Value: RbacAccountScopeInsightsAccountScanUpdate, Description: "Update Insights account scan"},
+	{Name: "InsightsAccountDelete", Value: RbacAccountScopeInsightsAccountDelete, Description: "Delete Discovery account"},
+	{Name: "InsightsAccountRead", Value: RbacAccountScopeInsightsAccountRead, Description: "Read Discovery account"},
+	{Name: "InsightsAccountScan", Value: RbacAccountScopeInsightsAccountScan, Description: "Scan Discovery account"},
+	{Name: "InsightsAccountUpdate", Value: RbacAccountScopeInsightsAccountUpdate, Description: "Update Discovery account"},
+	{Name: "InsightsAccountAccessRead", Value: RbacAccountScopeInsightsAccountAccessRead, Description: "Read Discovery account access"},
+	{Name: "InsightsAccountAccessUpdate", Value: RbacAccountScopeInsightsAccountAccessUpdate, Description: "Update Discovery account access"},
+	{Name: "InsightsAccountScanCancel", Value: RbacAccountScopeInsightsAccountScanCancel, Description: "Cancel Discovery account scan"},
+	{Name: "InsightsAccountScanPause", Value: RbacAccountScopeInsightsAccountScanPause, Description: "Pause Discovery account scan"},
+	{Name: "InsightsAccountScanRead", Value: RbacAccountScopeInsightsAccountScanRead, Description: "Read Discovery account scan"},
+	{Name: "InsightsAccountScanResume", Value: RbacAccountScopeInsightsAccountScanResume, Description: "Resume Discovery account scan"},
+	{Name: "InsightsAccountScanUpdate", Value: RbacAccountScopeInsightsAccountScanUpdate, Description: "Update Discovery account scan"},
 }
 
 const (
@@ -76,31 +76,31 @@ var rbacEnvironmentScopeValues = []infer.EnumValue[RbacEnvironmentScope]{
 	{Name: "ChangeGateUpdate", Value: RbacEnvironmentScopeChangeGateUpdate, Description: "Update approval rules"},
 	{Name: "EnvironmentClone", Value: RbacEnvironmentScopeEnvironmentClone, Description: "Clone environment"},
 	{Name: "EnvironmentDelete", Value: RbacEnvironmentScopeEnvironmentDelete, Description: "Delete environment"},
-	{Name: "EnvironmentOpen", Value: RbacEnvironmentScopeEnvironmentOpen, Description: "Open and decrypt environment"},
+	{Name: "EnvironmentOpen", Value: RbacEnvironmentScopeEnvironmentOpen, Description: "Open an environment, resolving its values and secrets"},
 	{Name: "EnvironmentRead", Value: RbacEnvironmentScopeEnvironmentRead, Description: "Read environment"},
-	{Name: "EnvironmentRotate", Value: RbacEnvironmentScopeEnvironmentRotate, Description: "Rotates secrets in an environment"},
-	{Name: "EnvironmentRotateHistory", Value: RbacEnvironmentScopeEnvironmentRotateHistory, Description: "List secret rotation history of an environment"},
+	{Name: "EnvironmentRotate", Value: RbacEnvironmentScopeEnvironmentRotate, Description: "Rotate secrets in an environment"},
+	{Name: "EnvironmentRotateHistory", Value: RbacEnvironmentScopeEnvironmentRotateHistory, Description: "List an environment's secret rotation history"},
 	{Name: "EnvironmentWrite", Value: RbacEnvironmentScopeEnvironmentWrite, Description: "Write environment"},
 	{Name: "EnvironmentAccessRead", Value: RbacEnvironmentScopeEnvironmentAccessRead, Description: "Read environment access"},
 	{Name: "EnvironmentAccessUpdate", Value: RbacEnvironmentScopeEnvironmentAccessUpdate, Description: "Update environment access"},
-	{Name: "EnvironmentScheduleCreate", Value: RbacEnvironmentScopeEnvironmentScheduleCreate, Description: "Creates a new environment schedule"},
-	{Name: "EnvironmentScheduleDelete", Value: RbacEnvironmentScopeEnvironmentScheduleDelete, Description: "Deletes an environment schedule"},
-	{Name: "EnvironmentSchedulePause", Value: RbacEnvironmentScopeEnvironmentSchedulePause, Description: "Pauses an environment schedule"},
-	{Name: "EnvironmentScheduleRead", Value: RbacEnvironmentScopeEnvironmentScheduleRead, Description: "Reads an environment schedule"},
-	{Name: "EnvironmentScheduleResume", Value: RbacEnvironmentScopeEnvironmentScheduleResume, Description: "Resumes an environment schedule"},
-	{Name: "EnvironmentScheduleUpdate", Value: RbacEnvironmentScopeEnvironmentScheduleUpdate, Description: "Updates an environment schedule"},
+	{Name: "EnvironmentScheduleCreate", Value: RbacEnvironmentScopeEnvironmentScheduleCreate, Description: "Create environment schedule"},
+	{Name: "EnvironmentScheduleDelete", Value: RbacEnvironmentScopeEnvironmentScheduleDelete, Description: "Delete environment schedule"},
+	{Name: "EnvironmentSchedulePause", Value: RbacEnvironmentScopeEnvironmentSchedulePause, Description: "Pause environment schedule"},
+	{Name: "EnvironmentScheduleRead", Value: RbacEnvironmentScopeEnvironmentScheduleRead, Description: "Read environment schedule"},
+	{Name: "EnvironmentScheduleResume", Value: RbacEnvironmentScopeEnvironmentScheduleResume, Description: "Resume environment schedule"},
+	{Name: "EnvironmentScheduleUpdate", Value: RbacEnvironmentScopeEnvironmentScheduleUpdate, Description: "Update environment schedule"},
 	{Name: "EnvironmentSettingsRead", Value: RbacEnvironmentScopeEnvironmentSettingsRead, Description: "Read environment settings"},
 	{Name: "EnvironmentSettingsUpdate", Value: RbacEnvironmentScopeEnvironmentSettingsUpdate, Description: "Update environment settings"},
-	{Name: "EnvironmentTagCreate", Value: RbacEnvironmentScopeEnvironmentTagCreate, Description: "Adds a new tag to an environment"},
-	{Name: "EnvironmentTagDelete", Value: RbacEnvironmentScopeEnvironmentTagDelete, Description: "Removes a tag from an environment"},
-	{Name: "EnvironmentTagRead", Value: RbacEnvironmentScopeEnvironmentTagRead, Description: "Reads the value of an environments tag"},
-	{Name: "EnvironmentTagUpdate", Value: RbacEnvironmentScopeEnvironmentTagUpdate, Description: "Modifies the value of an environments tag"},
-	{Name: "EnvironmentVersionCreate", Value: RbacEnvironmentScopeEnvironmentVersionCreate, Description: "Creates a new version tag"},
-	{Name: "EnvironmentVersionDelete", Value: RbacEnvironmentScopeEnvironmentVersionDelete, Description: "Deletes a version tag"},
-	{Name: "EnvironmentVersionOpen", Value: RbacEnvironmentScopeEnvironmentVersionOpen, Description: "Open and decrypt a version tag"},
-	{Name: "EnvironmentVersionRead", Value: RbacEnvironmentScopeEnvironmentVersionRead, Description: "Reads a version tag"},
+	{Name: "EnvironmentTagCreate", Value: RbacEnvironmentScopeEnvironmentTagCreate, Description: "Add a tag to an environment"},
+	{Name: "EnvironmentTagDelete", Value: RbacEnvironmentScopeEnvironmentTagDelete, Description: "Remove a tag from an environment"},
+	{Name: "EnvironmentTagRead", Value: RbacEnvironmentScopeEnvironmentTagRead, Description: "Read an environment's tags"},
+	{Name: "EnvironmentTagUpdate", Value: RbacEnvironmentScopeEnvironmentTagUpdate, Description: "Change the value of an environment tag"},
+	{Name: "EnvironmentVersionCreate", Value: RbacEnvironmentScopeEnvironmentVersionCreate, Description: "Create version tag"},
+	{Name: "EnvironmentVersionDelete", Value: RbacEnvironmentScopeEnvironmentVersionDelete, Description: "Delete version tag"},
+	{Name: "EnvironmentVersionOpen", Value: RbacEnvironmentScopeEnvironmentVersionOpen, Description: "Open a version tag, resolving its values and secrets"},
+	{Name: "EnvironmentVersionRead", Value: RbacEnvironmentScopeEnvironmentVersionRead, Description: "Read version tag"},
 	{Name: "EnvironmentVersionRetract", Value: RbacEnvironmentScopeEnvironmentVersionRetract, Description: "Retracts a specific version of the given environment"},
-	{Name: "EnvironmentVersionUpdate", Value: RbacEnvironmentScopeEnvironmentVersionUpdate, Description: "Updates a version tag"},
+	{Name: "EnvironmentVersionUpdate", Value: RbacEnvironmentScopeEnvironmentVersionUpdate, Description: "Update version tag"},
 	{Name: "EnvironmentWebhookCreate", Value: RbacEnvironmentScopeEnvironmentWebhookCreate, Description: "Create environment webhook"},
 	{Name: "EnvironmentWebhookDelete", Value: RbacEnvironmentScopeEnvironmentWebhookDelete, Description: "Delete environment webhook"},
 	{Name: "EnvironmentWebhookRead", Value: RbacEnvironmentScopeEnvironmentWebhookRead, Description: "Read environment webhook"},
@@ -170,6 +170,9 @@ const (
 	RbacOrganizationScopeOrganizationWebhookDelete        RbacOrganizationScope = "organization_webhook:delete"
 	RbacOrganizationScopeOrganizationWebhookRead          RbacOrganizationScope = "organization_webhook:read"
 	RbacOrganizationScopeOrganizationWebhookUpdate        RbacOrganizationScope = "organization_webhook:update"
+	RbacOrganizationScopePolicyExceptionsCreate           RbacOrganizationScope = "policy_exceptions:create"
+	RbacOrganizationScopePolicyExceptionsDelete           RbacOrganizationScope = "policy_exceptions:delete"
+	RbacOrganizationScopePolicyExceptionsRead             RbacOrganizationScope = "policy_exceptions:read"
 	RbacOrganizationScopePolicyGroupsCreate               RbacOrganizationScope = "policy_groups:create"
 	RbacOrganizationScopePolicyGroupsDelete               RbacOrganizationScope = "policy_groups:delete"
 	RbacOrganizationScopePolicyGroupsRead                 RbacOrganizationScope = "policy_groups:read"
@@ -194,6 +197,7 @@ const (
 	RbacOrganizationScopeScimDelete                       RbacOrganizationScope = "scim:delete"
 	RbacOrganizationScopeScimRead                         RbacOrganizationScope = "scim:read"
 	RbacOrganizationScopeScimUpdate                       RbacOrganizationScope = "scim:update"
+	RbacOrganizationScopeServicePrincipalCreate           RbacOrganizationScope = "service_principal:create"
 	RbacOrganizationScopeStackCreate                      RbacOrganizationScope = "stack:create"
 	RbacOrganizationScopeStackListDeleted                 RbacOrganizationScope = "stack:list_deleted"
 	RbacOrganizationScopeStackRestoreDeleted              RbacOrganizationScope = "stack:restore_deleted"
@@ -218,9 +222,9 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "AgentAutomationsDelete", Value: RbacOrganizationScopeAgentAutomationsDelete, Description: "Delete org-owned Neo automations"},
 	{Name: "AgentAutomationsRead", Value: RbacOrganizationScopeAgentAutomationsRead, Description: "Read org-owned Neo automations"},
 	{Name: "AgentAutomationsUpdate", Value: RbacOrganizationScopeAgentAutomationsUpdate, Description: "Update org-owned Neo automations"},
-	{Name: "AgentDefinitionsCreate", Value: RbacOrganizationScopeAgentDefinitionsCreate, Description: "Create Custom Agents"},
-	{Name: "AgentDefinitionsDelete", Value: RbacOrganizationScopeAgentDefinitionsDelete, Description: "Delete Custom Agents"},
-	{Name: "AgentDefinitionsUpdate", Value: RbacOrganizationScopeAgentDefinitionsUpdate, Description: "Update Custom Agents"},
+	{Name: "AgentDefinitionsCreate", Value: RbacOrganizationScopeAgentDefinitionsCreate, Description: "Create custom agents"},
+	{Name: "AgentDefinitionsDelete", Value: RbacOrganizationScopeAgentDefinitionsDelete, Description: "Delete custom agents"},
+	{Name: "AgentDefinitionsUpdate", Value: RbacOrganizationScopeAgentDefinitionsUpdate, Description: "Update custom agents"},
 	{Name: "AgentPoolCreate", Value: RbacOrganizationScopeAgentPoolCreate, Description: "Create agent pool"},
 	{Name: "AgentPoolDelete", Value: RbacOrganizationScopeAgentPoolDelete, Description: "Delete agent pool"},
 	{Name: "AgentPoolRead", Value: RbacOrganizationScopeAgentPoolRead, Description: "Read agent pool"},
@@ -240,11 +244,11 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "EnvironmentCreate", Value: RbacOrganizationScopeEnvironmentCreate, Description: "Create environment"},
 	{Name: "EnvironmentListDeleted", Value: RbacOrganizationScopeEnvironmentListDeleted, Description: "List deleted environments"},
 	{Name: "EnvironmentRestoreDeleted", Value: RbacOrganizationScopeEnvironmentRestoreDeleted, Description: "Restore deleted environment"},
-	{Name: "EnvironmentTagsList", Value: RbacOrganizationScopeEnvironmentTagsList, Description: "List the tags across all environments"},
+	{Name: "EnvironmentTagsList", Value: RbacOrganizationScopeEnvironmentTagsList, Description: "List tags across all environments"},
 	{Name: "GithubTeamCreate", Value: RbacOrganizationScopeGithubTeamCreate, Description: "Create GitHub team"},
-	{Name: "InsightsAccountCreate", Value: RbacOrganizationScopeInsightsAccountCreate, Description: "Create Insights account"},
-	{Name: "IntegrationsRead", Value: RbacOrganizationScopeIntegrationsRead, Description: "Read integrations"},
-	{Name: "IntegrationsUpdate", Value: RbacOrganizationScopeIntegrationsUpdate, Description: "Update integrations"},
+	{Name: "InsightsAccountCreate", Value: RbacOrganizationScopeInsightsAccountCreate, Description: "Create Discovery account"},
+	{Name: "IntegrationsRead", Value: RbacOrganizationScopeIntegrationsRead, Description: "Read the organization's version control integrations and the repositories and branches they can access"},
+	{Name: "IntegrationsUpdate", Value: RbacOrganizationScopeIntegrationsUpdate, Description: "Install the Pulumi app on a self-hosted version control instance"},
 	{Name: "InvitesCreate", Value: RbacOrganizationScopeInvitesCreate, Description: "Create invites"},
 	{Name: "InvitesRead", Value: RbacOrganizationScopeInvitesRead, Description: "Read invites"},
 	{Name: "OidcIssuersCreate", Value: RbacOrganizationScopeOidcIssuersCreate, Description: "Create OIDC issuer"},
@@ -252,21 +256,21 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "OidcIssuersRead", Value: RbacOrganizationScopeOidcIssuersRead, Description: "Read OIDC issuers"},
 	{Name: "OidcIssuersRegenerateThumbprints", Value: RbacOrganizationScopeOidcIssuersRegenerateThumbprints, Description: "Regenerate OIDC issuer thumbprints"},
 	{Name: "OidcIssuersUpdate", Value: RbacOrganizationScopeOidcIssuersUpdate, Description: "Update OIDC issuers"},
-	{Name: "OrgIntegrationsRead", Value: RbacOrganizationScopeOrgIntegrationsRead, Description: "Read organization integrations"},
-	{Name: "OrgIntegrationsUpdate", Value: RbacOrganizationScopeOrgIntegrationsUpdate, Description: "Update organization integrations"},
+	{Name: "OrgIntegrationsRead", Value: RbacOrganizationScopeOrgIntegrationsRead, Description: "Read organization-level integration settings, such as Neo model providers"},
+	{Name: "OrgIntegrationsUpdate", Value: RbacOrganizationScopeOrgIntegrationsUpdate, Description: "Set up, change, and remove the organization's integrations, such as version control and Neo integrations"},
 	{Name: "OrgMemberAdd", Value: RbacOrganizationScopeOrgMemberAdd, Description: "Add organization member"},
 	{Name: "OrgMemberDelete", Value: RbacOrganizationScopeOrgMemberDelete, Description: "Delete organization member"},
 	{Name: "OrgMemberRead", Value: RbacOrganizationScopeOrgMemberRead, Description: "Read organization member"},
 	{Name: "OrgMemberSetAdmin", Value: RbacOrganizationScopeOrgMemberSetAdmin, Description: "Set organization member admin"},
 	{Name: "OrgMemberUpdate", Value: RbacOrganizationScopeOrgMemberUpdate, Description: "Update organization member"},
-	{Name: "OrgMemberAccessRead", Value: RbacOrganizationScopeOrgMemberAccessRead, Description: "Read organization member access"},
+	{Name: "OrgMemberAccessRead", Value: RbacOrganizationScopeOrgMemberAccessRead, Description: "Read which stacks, environments, and other entities a member can access"},
 	{Name: "OrgRequestsRead", Value: RbacOrganizationScopeOrgRequestsRead, Description: "Read organization requests"},
 	{Name: "OrgRequestsUpdate", Value: RbacOrganizationScopeOrgRequestsUpdate, Description: "Update organization requests"},
 	{Name: "OrgTokenCreate", Value: RbacOrganizationScopeOrgTokenCreate, Description: "Create organization access token"},
 	{Name: "OrgTokenDelete", Value: RbacOrganizationScopeOrgTokenDelete, Description: "Delete organization access token"},
 	{Name: "OrgTokenRead", Value: RbacOrganizationScopeOrgTokenRead, Description: "Read organization access token"},
 	{Name: "OrganizationBilling", Value: RbacOrganizationScopeOrganizationBilling, Description: "Manage organization billing"},
-	{Name: "OrganizationChangeBackend", Value: RbacOrganizationScopeOrganizationChangeBackend, Description: "Change organization backend"},
+	{Name: "OrganizationChangeBackend", Value: RbacOrganizationScopeOrganizationChangeBackend, Description: "Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML"},
 	{Name: "OrganizationDelete", Value: RbacOrganizationScopeOrganizationDelete, Description: "Delete organization"},
 	{Name: "OrganizationReadUsage", Value: RbacOrganizationScopeOrganizationReadUsage, Description: "Read organization usage"},
 	{Name: "OrganizationRename", Value: RbacOrganizationScopeOrganizationRename, Description: "Rename organization"},
@@ -276,16 +280,19 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "OrganizationWebhookDelete", Value: RbacOrganizationScopeOrganizationWebhookDelete, Description: "Delete organization webhook"},
 	{Name: "OrganizationWebhookRead", Value: RbacOrganizationScopeOrganizationWebhookRead, Description: "Read organization webhook"},
 	{Name: "OrganizationWebhookUpdate", Value: RbacOrganizationScopeOrganizationWebhookUpdate, Description: "Update organization webhook"},
-	{Name: "PolicyGroupsCreate", Value: RbacOrganizationScopePolicyGroupsCreate, Description: "Create Insights policy groups"},
-	{Name: "PolicyGroupsDelete", Value: RbacOrganizationScopePolicyGroupsDelete, Description: "Delete Insights policy groups"},
-	{Name: "PolicyGroupsRead", Value: RbacOrganizationScopePolicyGroupsRead, Description: "Read Insights policy groups"},
-	{Name: "PolicyGroupsUpdate", Value: RbacOrganizationScopePolicyGroupsUpdate, Description: "Update Insights policy groups"},
-	{Name: "PolicyPackCreate", Value: RbacOrganizationScopePolicyPackCreate, Description: "Create Insights policy pack"},
-	{Name: "PolicyPackDelete", Value: RbacOrganizationScopePolicyPackDelete, Description: "Delete Insights policy pack"},
-	{Name: "PolicyPackRead", Value: RbacOrganizationScopePolicyPackRead, Description: "Read Insights policy pack"},
-	{Name: "PolicyPackUpdate", Value: RbacOrganizationScopePolicyPackUpdate, Description: "Update Insights policy pack"},
-	{Name: "PolicyResultsRead", Value: RbacOrganizationScopePolicyResultsRead, Description: "Read Insights policy results"},
-	{Name: "PolicyResultsUpdate", Value: RbacOrganizationScopePolicyResultsUpdate, Description: "Update Insights policy results"},
+	{Name: "PolicyExceptionsCreate", Value: RbacOrganizationScopePolicyExceptionsCreate, Description: "Create or request policy exceptions"},
+	{Name: "PolicyExceptionsDelete", Value: RbacOrganizationScopePolicyExceptionsDelete, Description: "Remove policy exceptions"},
+	{Name: "PolicyExceptionsRead", Value: RbacOrganizationScopePolicyExceptionsRead, Description: "Read policy exceptions"},
+	{Name: "PolicyGroupsCreate", Value: RbacOrganizationScopePolicyGroupsCreate, Description: "Create policy groups"},
+	{Name: "PolicyGroupsDelete", Value: RbacOrganizationScopePolicyGroupsDelete, Description: "Delete policy groups"},
+	{Name: "PolicyGroupsRead", Value: RbacOrganizationScopePolicyGroupsRead, Description: "Read policy groups"},
+	{Name: "PolicyGroupsUpdate", Value: RbacOrganizationScopePolicyGroupsUpdate, Description: "Update policy groups"},
+	{Name: "PolicyPackCreate", Value: RbacOrganizationScopePolicyPackCreate, Description: "Create policy packs"},
+	{Name: "PolicyPackDelete", Value: RbacOrganizationScopePolicyPackDelete, Description: "Delete policy packs"},
+	{Name: "PolicyPackRead", Value: RbacOrganizationScopePolicyPackRead, Description: "Read policy packs"},
+	{Name: "PolicyPackUpdate", Value: RbacOrganizationScopePolicyPackUpdate, Description: "Update policy packs"},
+	{Name: "PolicyResultsRead", Value: RbacOrganizationScopePolicyResultsRead, Description: "Read policy results"},
+	{Name: "PolicyResultsUpdate", Value: RbacOrganizationScopePolicyResultsUpdate, Description: "Update policy results"},
 	{Name: "ProjectDecrypt", Value: RbacOrganizationScopeProjectDecrypt, Description: "Decrypt project"},
 	{Name: "ProjectEncrypt", Value: RbacOrganizationScopeProjectEncrypt, Description: "Encrypt project"},
 	{Name: "ResourcesDashboard", Value: RbacOrganizationScopeResourcesDashboard, Description: "View resources dashboard"},
@@ -300,10 +307,11 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 	{Name: "ScimDelete", Value: RbacOrganizationScopeScimDelete, Description: "Delete SCIM"},
 	{Name: "ScimRead", Value: RbacOrganizationScopeScimRead, Description: "Read SCIM"},
 	{Name: "ScimUpdate", Value: RbacOrganizationScopeScimUpdate, Description: "Update SCIM"},
+	{Name: "ServicePrincipalCreate", Value: RbacOrganizationScopeServicePrincipalCreate, Description: "Create service principal"},
 	{Name: "StackCreate", Value: RbacOrganizationScopeStackCreate, Description: "Create stack"},
 	{Name: "StackListDeleted", Value: RbacOrganizationScopeStackListDeleted, Description: "List deleted stacks"},
 	{Name: "StackRestoreDeleted", Value: RbacOrganizationScopeStackRestoreDeleted, Description: "Restore deleted stack"},
-	{Name: "TagsRead", Value: RbacOrganizationScopeTagsRead, Description: "Read project tags"},
+	{Name: "TagsRead", Value: RbacOrganizationScopeTagsRead, Description: "List the tags used across the organization's projects and stacks"},
 	{Name: "TeamCreate", Value: RbacOrganizationScopeTeamCreate, Description: "Create team"},
 	{Name: "TeamCreateToken", Value: RbacOrganizationScopeTeamCreateToken, Description: "Create team access token"},
 	{Name: "TeamDelete", Value: RbacOrganizationScopeTeamDelete, Description: "Delete team"},
@@ -320,6 +328,14 @@ var rbacOrganizationScopeValues = []infer.EnumValue[RbacOrganizationScope]{
 }
 
 const (
+	RbacStackScopePipelineApprove                RbacStackScope = "pipeline:approve"
+	RbacStackScopePipelineCancel                 RbacStackScope = "pipeline:cancel"
+	RbacStackScopePipelineDispatch               RbacStackScope = "pipeline:dispatch"
+	RbacStackScopePipelineForcePromote           RbacStackScope = "pipeline:force_promote"
+	RbacStackScopePipelinePause                  RbacStackScope = "pipeline:pause"
+	RbacStackScopePipelineRedeploy               RbacStackScope = "pipeline:redeploy"
+	RbacStackScopePipelineRetry                  RbacStackScope = "pipeline:retry"
+	RbacStackScopePipelineRollback               RbacStackScope = "pipeline:rollback"
 	RbacStackScopeStackCancelUpdate              RbacStackScope = "stack:cancel_update"
 	RbacStackScopeStackCreate                    RbacStackScope = "stack:create"
 	RbacStackScopeStackDecrypt                   RbacStackScope = "stack:decrypt"
@@ -352,19 +368,27 @@ const (
 )
 
 var rbacStackScopeValues = []infer.EnumValue[RbacStackScope]{
+	{Name: "PipelineApprove", Value: RbacStackScopePipelineApprove, Description: "Continue a manual gate, and approve or reject approvals that name no approvers"},
+	{Name: "PipelineCancel", Value: RbacStackScopePipelineCancel, Description: "Cancel a pipeline run"},
+	{Name: "PipelineDispatch", Value: RbacStackScopePipelineDispatch, Description: "Start a pipeline run"},
+	{Name: "PipelineForcePromote", Value: RbacStackScopePipelineForcePromote, Description: "Deploy a ready release to a pipeline stage without waiting for its gate"},
+	{Name: "PipelinePause", Value: RbacStackScopePipelinePause, Description: "Pause and resume a pipeline stage"},
+	{Name: "PipelineRedeploy", Value: RbacStackScopePipelineRedeploy, Description: "Deploy the current release of a pipeline stage again"},
+	{Name: "PipelineRetry", Value: RbacStackScopePipelineRetry, Description: "Retry a failed pipeline run"},
+	{Name: "PipelineRollback", Value: RbacStackScopePipelineRollback, Description: "Roll a pipeline stage back to an earlier release"},
 	{Name: "StackCancelUpdate", Value: RbacStackScopeStackCancelUpdate, Description: "Cancel stack update"},
 	{Name: "StackCreate", Value: RbacStackScopeStackCreate, Description: "Create stack"},
 	{Name: "StackDecrypt", Value: RbacStackScopeStackDecrypt, Description: "Decrypt stack"},
 	{Name: "StackDelete", Value: RbacStackScopeStackDelete, Description: "Delete stack"},
 	{Name: "StackEncrypt", Value: RbacStackScopeStackEncrypt, Description: "Encrypt stack"},
 	{Name: "StackExport", Value: RbacStackScopeStackExport, Description: "Export stack"},
-	{Name: "StackImport", Value: RbacStackScopeStackImport, Description: "Import stack"},
+	{Name: "StackImport", Value: RbacStackScopeStackImport, Description: "Replace a stack's state with an imported deployment"},
 	{Name: "StackRead", Value: RbacStackScopeStackRead, Description: "Read stack"},
 	{Name: "StackRename", Value: RbacStackScopeStackRename, Description: "Rename stack"},
 	{Name: "StackTransfer", Value: RbacStackScopeStackTransfer, Description: "Transfer stack"},
-	{Name: "StackWrite", Value: RbacStackScopeStackWrite, Description: "Write stack"},
-	{Name: "StackAccessRead", Value: RbacStackScopeStackAccessRead, Description: "Read stack teams"},
-	{Name: "StackAccessUpdate", Value: RbacStackScopeStackAccessUpdate, Description: "Update stack teams"},
+	{Name: "StackWrite", Value: RbacStackScopeStackWrite, Description: "Run updates, refreshes, and destroys on a stack, and change its configuration"},
+	{Name: "StackAccessRead", Value: RbacStackScopeStackAccessRead, Description: "Read which teams can access a stack"},
+	{Name: "StackAccessUpdate", Value: RbacStackScopeStackAccessUpdate, Description: "Change which teams and users can access a stack, and reassign its owner"},
 	{Name: "StackDeploymentCreate", Value: RbacStackScopeStackDeploymentCreate, Description: "Create deployment"},
 	{Name: "StackDeploymentRead", Value: RbacStackScopeStackDeploymentRead, Description: "Read deployment"},
 	{Name: "StackDeploymentSettingsEncrypt", Value: RbacStackScopeStackDeploymentSettingsEncrypt, Description: "Encrypt deployment settings"},

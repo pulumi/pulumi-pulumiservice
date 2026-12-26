@@ -1,0 +1,5 @@
+kind: improvements
+body: 'The RBAC scope enums now include the policy exception scopes (`policy_exceptions:read`, `policy_exceptions:create`, `policy_exceptions:delete`) and `service_principal:create` in `RbacOrganizationScope`, and the Delivery pipeline scopes (`pipeline:*`) in `RbacStackScope`.'
+time: 2026-12-05T16:04:00.254947-05:00
+custom:
+    Issue: "1376"

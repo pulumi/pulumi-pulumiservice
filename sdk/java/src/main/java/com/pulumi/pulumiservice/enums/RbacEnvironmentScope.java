@@ -36,7 +36,7 @@ import java.util.StringJoiner;
          */
         EnvironmentDelete("environment:delete"),
         /**
-         * Open and decrypt environment
+         * Open an environment, resolving its values and secrets
          * 
          */
         EnvironmentOpen("environment:open"),
@@ -46,12 +46,12 @@ import java.util.StringJoiner;
          */
         EnvironmentRead("environment:read"),
         /**
-         * Rotates secrets in an environment
+         * Rotate secrets in an environment
          * 
          */
         EnvironmentRotate("environment:rotate"),
         /**
-         * List secret rotation history of an environment
+         * List an environment&#39;s secret rotation history
          * 
          */
         EnvironmentRotateHistory("environment:rotate_history"),
@@ -71,32 +71,32 @@ import java.util.StringJoiner;
          */
         EnvironmentAccessUpdate("environment_access:update"),
         /**
-         * Creates a new environment schedule
+         * Create environment schedule
          * 
          */
         EnvironmentScheduleCreate("environment_schedule:create"),
         /**
-         * Deletes an environment schedule
+         * Delete environment schedule
          * 
          */
         EnvironmentScheduleDelete("environment_schedule:delete"),
         /**
-         * Pauses an environment schedule
+         * Pause environment schedule
          * 
          */
         EnvironmentSchedulePause("environment_schedule:pause"),
         /**
-         * Reads an environment schedule
+         * Read environment schedule
          * 
          */
         EnvironmentScheduleRead("environment_schedule:read"),
         /**
-         * Resumes an environment schedule
+         * Resume environment schedule
          * 
          */
         EnvironmentScheduleResume("environment_schedule:resume"),
         /**
-         * Updates an environment schedule
+         * Update environment schedule
          * 
          */
         EnvironmentScheduleUpdate("environment_schedule:update"),
@@ -111,42 +111,42 @@ import java.util.StringJoiner;
          */
         EnvironmentSettingsUpdate("environment_settings:update"),
         /**
-         * Adds a new tag to an environment
+         * Add a tag to an environment
          * 
          */
         EnvironmentTagCreate("environment_tag:create"),
         /**
-         * Removes a tag from an environment
+         * Remove a tag from an environment
          * 
          */
         EnvironmentTagDelete("environment_tag:delete"),
         /**
-         * Reads the value of an environments tag
+         * Read an environment&#39;s tags
          * 
          */
         EnvironmentTagRead("environment_tag:read"),
         /**
-         * Modifies the value of an environments tag
+         * Change the value of an environment tag
          * 
          */
         EnvironmentTagUpdate("environment_tag:update"),
         /**
-         * Creates a new version tag
+         * Create version tag
          * 
          */
         EnvironmentVersionCreate("environment_version:create"),
         /**
-         * Deletes a version tag
+         * Delete version tag
          * 
          */
         EnvironmentVersionDelete("environment_version:delete"),
         /**
-         * Open and decrypt a version tag
+         * Open a version tag, resolving its values and secrets
          * 
          */
         EnvironmentVersionOpen("environment_version:open"),
         /**
-         * Reads a version tag
+         * Read version tag
          * 
          */
         EnvironmentVersionRead("environment_version:read"),
@@ -156,7 +156,7 @@ import java.util.StringJoiner;
          */
         EnvironmentVersionRetract("environment_version:retract"),
         /**
-         * Updates a version tag
+         * Update version tag
          * 
          */
         EnvironmentVersionUpdate("environment_version:update"),
