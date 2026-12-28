@@ -2033,7 +2033,7 @@ class OperationContextServicePrincipalArgs:
 
 
 class PolicyGroupMatchRuleDict(TypedDict):
-    conditions: Sequence['PolicyGroupTagConditionDict']
+    conditions: pulumi.Input[Sequence[pulumi.Input['PolicyGroupTagConditionDict']]]
     """
     Tag conditions that must all hold for the rule to match. At least one is required.
     """
@@ -2041,22 +2041,22 @@ class PolicyGroupMatchRuleDict(TypedDict):
 @pulumi.input_type
 class PolicyGroupMatchRule:
     def __init__(__self__, *,
-                 conditions: Sequence['PolicyGroupTagCondition']):
+                 conditions: pulumi.Input[Sequence[pulumi.Input['PolicyGroupTagCondition']]]):
         """
-        :param Sequence['PolicyGroupTagCondition'] conditions: Tag conditions that must all hold for the rule to match. At least one is required.
+        :param pulumi.Input[Sequence[pulumi.Input['PolicyGroupTagCondition']]] conditions: Tag conditions that must all hold for the rule to match. At least one is required.
         """
         pulumi.set(__self__, "conditions", conditions)
 
     @_builtins.property
     @pulumi.getter
-    def conditions(self) -> Sequence['PolicyGroupTagCondition']:
+    def conditions(self) -> pulumi.Input[Sequence[pulumi.Input['PolicyGroupTagCondition']]]:
         """
         Tag conditions that must all hold for the rule to match. At least one is required.
         """
         return pulumi.get(self, "conditions")
 
     @conditions.setter
-    def conditions(self, value: Sequence['PolicyGroupTagCondition']):
+    def conditions(self, value: pulumi.Input[Sequence[pulumi.Input['PolicyGroupTagCondition']]]):
         pulumi.set(self, "conditions", value)
 
 
@@ -2206,15 +2206,15 @@ class PolicyGroupStackReferenceArgs:
 
 
 class PolicyGroupTagConditionDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The tag key.
     """
-    operator: NotRequired['PolicyGroupTagOperator']
+    operator: NotRequired[pulumi.Input[Optional['PolicyGroupTagOperator']]]
     """
     How the tag is compared. Defaults to `equals`.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
     """
@@ -2222,13 +2222,13 @@ class PolicyGroupTagConditionDict(TypedDict):
 @pulumi.input_type
 class PolicyGroupTagCondition:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 operator: Optional['PolicyGroupTagOperator'] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[Optional['PolicyGroupTagOperator']] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: The tag key.
-        :param 'PolicyGroupTagOperator' operator: How the tag is compared. Defaults to `equals`.
-        :param _builtins.str value: The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
+        :param pulumi.Input[_builtins.str] key: The tag key.
+        :param pulumi.Input['PolicyGroupTagOperator'] operator: How the tag is compared. Defaults to `equals`.
+        :param pulumi.Input[_builtins.str] value: The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
         """
         pulumi.set(__self__, "key", key)
         if operator is not None:
@@ -2238,38 +2238,38 @@ class PolicyGroupTagCondition:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional['PolicyGroupTagOperator']:
+    def operator(self) -> pulumi.Input[Optional['PolicyGroupTagOperator']]:
         """
         How the tag is compared. Defaults to `equals`.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional['PolicyGroupTagOperator']):
+    def operator(self, value: pulumi.Input[Optional['PolicyGroupTagOperator']]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 
@@ -2569,19 +2569,19 @@ class PolicyPackPolicyInputArgs:
 
 
 class RoleAccountRuleDict(TypedDict):
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
     """
-    scopes: NotRequired[Sequence['RbacAccountScope']]
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RbacAccountScope']]]]]
     """
     Cloud account scopes to grant on the selected accounts.
     """
-    tags: NotRequired[Sequence['TagConditionDict']]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TagConditionDict']]]]]
     """
     Apply to entities whose tags match every condition.
     """
@@ -2589,15 +2589,15 @@ class RoleAccountRuleDict(TypedDict):
 @pulumi.input_type
 class RoleAccountRule:
     def __init__(__self__, *,
-                 all: Optional[_builtins.bool] = None,
-                 id: Optional[_builtins.str] = None,
-                 scopes: Optional[Sequence['RbacAccountScope']] = None,
-                 tags: Optional[Sequence['TagCondition']] = None):
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input['RbacAccountScope']]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]] = None):
         """
-        :param _builtins.bool all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
-        :param _builtins.str id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
-        :param Sequence['RbacAccountScope'] scopes: Cloud account scopes to grant on the selected accounts.
-        :param Sequence['TagCondition'] tags: Apply to entities whose tags match every condition.
+        :param pulumi.Input[_builtins.bool] all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
+        :param pulumi.Input[_builtins.str] id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
+        :param pulumi.Input[Sequence[pulumi.Input['RbacAccountScope']]] scopes: Cloud account scopes to grant on the selected accounts.
+        :param pulumi.Input[Sequence[pulumi.Input['TagCondition']]] tags: Apply to entities whose tags match every condition.
         """
         if all is not None:
             pulumi.set(__self__, "all", all)
@@ -2610,67 +2610,67 @@ class RoleAccountRule:
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def scopes(self) -> Optional[Sequence['RbacAccountScope']]:
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RbacAccountScope']]]]:
         """
         Cloud account scopes to grant on the selected accounts.
         """
         return pulumi.get(self, "scopes")
 
     @scopes.setter
-    def scopes(self, value: Optional[Sequence['RbacAccountScope']]):
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RbacAccountScope']]]]):
         pulumi.set(self, "scopes", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence['TagCondition']]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]:
         """
         Apply to entities whose tags match every condition.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence['TagCondition']]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]):
         pulumi.set(self, "tags", value)
 
 
 class RoleEnvironmentRuleDict(TypedDict):
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
     """
-    scopes: NotRequired[Sequence['RbacEnvironmentScope']]
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RbacEnvironmentScope']]]]]
     """
     Environment scopes to grant on the selected environments.
     """
-    tags: NotRequired[Sequence['TagConditionDict']]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TagConditionDict']]]]]
     """
     Apply to entities whose tags match every condition.
     """
@@ -2678,15 +2678,15 @@ class RoleEnvironmentRuleDict(TypedDict):
 @pulumi.input_type
 class RoleEnvironmentRule:
     def __init__(__self__, *,
-                 all: Optional[_builtins.bool] = None,
-                 id: Optional[_builtins.str] = None,
-                 scopes: Optional[Sequence['RbacEnvironmentScope']] = None,
-                 tags: Optional[Sequence['TagCondition']] = None):
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input['RbacEnvironmentScope']]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]] = None):
         """
-        :param _builtins.bool all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
-        :param _builtins.str id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
-        :param Sequence['RbacEnvironmentScope'] scopes: Environment scopes to grant on the selected environments.
-        :param Sequence['TagCondition'] tags: Apply to entities whose tags match every condition.
+        :param pulumi.Input[_builtins.bool] all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
+        :param pulumi.Input[_builtins.str] id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
+        :param pulumi.Input[Sequence[pulumi.Input['RbacEnvironmentScope']]] scopes: Environment scopes to grant on the selected environments.
+        :param pulumi.Input[Sequence[pulumi.Input['TagCondition']]] tags: Apply to entities whose tags match every condition.
         """
         if all is not None:
             pulumi.set(__self__, "all", all)
@@ -2699,67 +2699,67 @@ class RoleEnvironmentRule:
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def scopes(self) -> Optional[Sequence['RbacEnvironmentScope']]:
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RbacEnvironmentScope']]]]:
         """
         Environment scopes to grant on the selected environments.
         """
         return pulumi.get(self, "scopes")
 
     @scopes.setter
-    def scopes(self, value: Optional[Sequence['RbacEnvironmentScope']]):
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RbacEnvironmentScope']]]]):
         pulumi.set(self, "scopes", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence['TagCondition']]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]:
         """
         Apply to entities whose tags match every condition.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence['TagCondition']]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]):
         pulumi.set(self, "tags", value)
 
 
 class RoleStackRuleDict(TypedDict):
-    all: NotRequired[_builtins.bool]
+    all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
     """
-    id: NotRequired[_builtins.str]
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
     """
-    scopes: NotRequired[Sequence['RbacStackScope']]
+    scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RbacStackScope']]]]]
     """
     Stack scopes to grant on the selected stacks.
     """
-    tags: NotRequired[Sequence['TagConditionDict']]
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TagConditionDict']]]]]
     """
     Apply to entities whose tags match every condition.
     """
@@ -2767,15 +2767,15 @@ class RoleStackRuleDict(TypedDict):
 @pulumi.input_type
 class RoleStackRule:
     def __init__(__self__, *,
-                 all: Optional[_builtins.bool] = None,
-                 id: Optional[_builtins.str] = None,
-                 scopes: Optional[Sequence['RbacStackScope']] = None,
-                 tags: Optional[Sequence['TagCondition']] = None):
+                 all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input['RbacStackScope']]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]] = None):
         """
-        :param _builtins.bool all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
-        :param _builtins.str id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
-        :param Sequence['RbacStackScope'] scopes: Stack scopes to grant on the selected stacks.
-        :param Sequence['TagCondition'] tags: Apply to entities whose tags match every condition.
+        :param pulumi.Input[_builtins.bool] all: Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
+        :param pulumi.Input[_builtins.str] id: Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
+        :param pulumi.Input[Sequence[pulumi.Input['RbacStackScope']]] scopes: Stack scopes to grant on the selected stacks.
+        :param pulumi.Input[Sequence[pulumi.Input['TagCondition']]] tags: Apply to entities whose tags match every condition.
         """
         if all is not None:
             pulumi.set(__self__, "all", all)
@@ -2788,63 +2788,63 @@ class RoleStackRule:
 
     @_builtins.property
     @pulumi.getter
-    def all(self) -> Optional[_builtins.bool]:
+    def all(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Apply to every entity of this type in the organization. Exactly one of `all`, `id`, or `tags` must be set.
         """
         return pulumi.get(self, "all")
 
     @all.setter
-    def all(self, value: Optional[_builtins.bool]):
+    def all(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "all", value)
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> Optional[_builtins.str]:
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Apply to a single entity: a stack's `stackId` (from `getStack`), an environment's `environmentId`, or a cloud account's `insightsAccountId`.
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: Optional[_builtins.str]):
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def scopes(self) -> Optional[Sequence['RbacStackScope']]:
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RbacStackScope']]]]:
         """
         Stack scopes to grant on the selected stacks.
         """
         return pulumi.get(self, "scopes")
 
     @scopes.setter
-    def scopes(self, value: Optional[Sequence['RbacStackScope']]):
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RbacStackScope']]]]):
         pulumi.set(self, "scopes", value)
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> Optional[Sequence['TagCondition']]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]:
         """
         Apply to entities whose tags match every condition.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: Optional[Sequence['TagCondition']]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TagCondition']]]]):
         pulumi.set(self, "tags", value)
 
 
 class TagConditionDict(TypedDict):
-    key: _builtins.str
+    key: pulumi.Input[_builtins.str]
     """
     The tag key.
     """
-    operator: NotRequired['TagOperator']
+    operator: NotRequired[pulumi.Input[Optional['TagOperator']]]
     """
     How the tag is compared. Defaults to `equals`.
     """
-    value: NotRequired[_builtins.str]
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
     """
@@ -2852,13 +2852,13 @@ class TagConditionDict(TypedDict):
 @pulumi.input_type
 class TagCondition:
     def __init__(__self__, *,
-                 key: _builtins.str,
-                 operator: Optional['TagOperator'] = None,
-                 value: Optional[_builtins.str] = None):
+                 key: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[Optional['TagOperator']] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str key: The tag key.
-        :param 'TagOperator' operator: How the tag is compared. Defaults to `equals`.
-        :param _builtins.str value: The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
+        :param pulumi.Input[_builtins.str] key: The tag key.
+        :param pulumi.Input['TagOperator'] operator: How the tag is compared. Defaults to `equals`.
+        :param pulumi.Input[_builtins.str] value: The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
         """
         pulumi.set(__self__, "key", key)
         if operator is not None:
@@ -2868,38 +2868,38 @@ class TagCondition:
 
     @_builtins.property
     @pulumi.getter
-    def key(self) -> _builtins.str:
+    def key(self) -> pulumi.Input[_builtins.str]:
         """
         The tag key.
         """
         return pulumi.get(self, "key")
 
     @key.setter
-    def key(self, value: _builtins.str):
+    def key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "key", value)
 
     @_builtins.property
     @pulumi.getter
-    def operator(self) -> Optional['TagOperator']:
+    def operator(self) -> pulumi.Input[Optional['TagOperator']]:
         """
         How the tag is compared. Defaults to `equals`.
         """
         return pulumi.get(self, "operator")
 
     @operator.setter
-    def operator(self, value: Optional['TagOperator']):
+    def operator(self, value: pulumi.Input[Optional['TagOperator']]):
         pulumi.set(self, "operator", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The tag value. Required with `equals` and `notEquals`, and not allowed with `exists` and `notExists`.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: Optional[_builtins.str]):
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
 
 

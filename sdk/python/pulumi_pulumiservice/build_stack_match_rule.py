@@ -62,7 +62,7 @@ def build_stack_match_rule(rules: Optional[Sequence[Union['PolicyGroupMatchRule'
 
     return AwaitableBuildStackMatchRuleResult(
         match_rule=pulumi.get(__ret__, 'match_rule'))
-def build_stack_match_rule_output(rules: pulumi.Input[Optional[Sequence[Union['PolicyGroupMatchRule', 'PolicyGroupMatchRuleDict']]]] = None,
+def build_stack_match_rule_output(rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PolicyGroupMatchRule', 'PolicyGroupMatchRuleDict']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildStackMatchRuleResult]:
     """
     Builds a policy group's stack match rule from tag rules, without writing Pulumi Cloud's expression format by hand. Use the result as a policy group's `stackMatchRule`. Pulumi Cloud adds the stacks the rule matches to the group, alongside the stacks added individually, and keeps membership up to date as stack tags change. Match rules are a preview feature of Pulumi Cloud.

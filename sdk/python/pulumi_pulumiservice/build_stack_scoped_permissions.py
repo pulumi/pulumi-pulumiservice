@@ -66,7 +66,7 @@ def build_stack_scoped_permissions(permissions: Optional[Sequence[_builtins.str]
 
     return AwaitableBuildStackScopedPermissionsResult(
         permissions=pulumi.get(__ret__, 'permissions'))
-def build_stack_scoped_permissions_output(permissions: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
+def build_stack_scoped_permissions_output(permissions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                           stack_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[BuildStackScopedPermissionsResult]:
     """
