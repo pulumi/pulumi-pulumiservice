@@ -102,6 +102,17 @@ func TestBuildRolePermissions(t *testing.T) {
 			expected: group(allow("team:read")),
 		},
 		{
+			name: "service principal creation and Delivery pipeline scopes",
+			in: BuildRolePermissionsInput{
+				OrganizationScopes: []RbacOrganizationScope{RbacOrganizationScopeServicePrincipalCreate},
+				StackRules: []RoleStackRule{{
+					RoleRuleSelector: RoleRuleSelector{All: new(true)},
+					Scopes:           []RbacStackScope{RbacStackScopePipelineApprove},
+				}},
+			},
+			expected: group(allow("service_principal:create", "pipeline:approve")),
+		},
+		{
 			name: "all-entity rules fold into the unconditional entries, deduplicated",
 			in: BuildRolePermissionsInput{
 				OrganizationScopes: []RbacOrganizationScope{RbacOrganizationScopeTeamRead},

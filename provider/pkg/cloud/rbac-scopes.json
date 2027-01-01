@@ -28,37 +28,37 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Creates a new environment schedule"
+            "description": "Create environment schedule"
           },
           "name": "environment_schedule:create"
         },
         {
           "metadata": {
-            "description": "Deletes an environment schedule"
+            "description": "Delete environment schedule"
           },
           "name": "environment_schedule:delete"
         },
         {
           "metadata": {
-            "description": "Pauses an environment schedule"
+            "description": "Pause environment schedule"
           },
           "name": "environment_schedule:pause"
         },
         {
           "metadata": {
-            "description": "Reads an environment schedule"
+            "description": "Read environment schedule"
           },
           "name": "environment_schedule:read"
         },
         {
           "metadata": {
-            "description": "Resumes an environment schedule"
+            "description": "Resume environment schedule"
           },
           "name": "environment_schedule:resume"
         },
         {
           "metadata": {
-            "description": "Updates an environment schedule"
+            "description": "Update environment schedule"
           },
           "name": "environment_schedule:update"
         }
@@ -69,13 +69,13 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Rotates secrets in an environment"
+            "description": "Rotate secrets in an environment"
           },
           "name": "environment:rotate"
         },
         {
           "metadata": {
-            "description": "List secret rotation history of an environment"
+            "description": "List an environment's secret rotation history"
           },
           "name": "environment:rotate_history"
         }
@@ -86,25 +86,25 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Adds a new tag to an environment"
+            "description": "Add a tag to an environment"
           },
           "name": "environment_tag:create"
         },
         {
           "metadata": {
-            "description": "Removes a tag from an environment"
+            "description": "Remove a tag from an environment"
           },
           "name": "environment_tag:delete"
         },
         {
           "metadata": {
-            "description": "Reads the value of an environments tag"
+            "description": "Read an environment's tags"
           },
           "name": "environment_tag:read"
         },
         {
           "metadata": {
-            "description": "Modifies the value of an environments tag"
+            "description": "Change the value of an environment tag"
           },
           "name": "environment_tag:update"
         }
@@ -115,37 +115,37 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Creates a new version tag"
+            "description": "Create version tag"
           },
           "name": "environment_version:create"
         },
         {
           "metadata": {
-            "description": "Deletes a version tag"
+            "description": "Delete version tag"
           },
           "name": "environment_version:delete"
         },
         {
           "metadata": {
-            "description": "Open and decrypt a version tag"
+            "description": "Open a version tag, resolving its values and secrets"
           },
           "name": "environment_version:open"
         },
         {
           "metadata": {
-            "description": "Reads a version tag"
+            "description": "Read version tag"
           },
           "name": "environment_version:read"
         },
         {
           "metadata": {
-            "description": "Retracts a specific version of the given environment"
+            "description": "Retract a specific version of an environment"
           },
           "name": "environment_version:retract"
         },
         {
           "metadata": {
-            "description": "Updates a version tag"
+            "description": "Update version tag"
           },
           "name": "environment_version:update"
         }
@@ -197,7 +197,7 @@
         },
         {
           "metadata": {
-            "description": "Open and decrypt environment"
+            "description": "Open an environment, resolving its values and secrets"
           },
           "name": "environment:open"
         },
@@ -362,7 +362,7 @@
         },
         {
           "metadata": {
-            "description": "List the tags across all environments"
+            "description": "List tags across all environments"
           },
           "name": "environment_tags:list"
         }
@@ -373,7 +373,7 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Create Insights account"
+            "description": "Create Discovery account"
           },
           "name": "insights_account:create"
         }
@@ -384,61 +384,79 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Create Insights policy groups"
+            "description": "Create or request policy exceptions"
+          },
+          "name": "policy_exceptions:create"
+        },
+        {
+          "metadata": {
+            "description": "Remove policy exceptions"
+          },
+          "name": "policy_exceptions:delete"
+        },
+        {
+          "metadata": {
+            "description": "Read policy exceptions"
+          },
+          "name": "policy_exceptions:read"
+        },
+        {
+          "metadata": {
+            "description": "Create policy groups"
           },
           "name": "policy_groups:create"
         },
         {
           "metadata": {
-            "description": "Delete Insights policy groups"
+            "description": "Delete policy groups"
           },
           "name": "policy_groups:delete"
         },
         {
           "metadata": {
-            "description": "Read Insights policy groups"
+            "description": "Read policy groups"
           },
           "name": "policy_groups:read"
         },
         {
           "metadata": {
-            "description": "Update Insights policy groups"
+            "description": "Update policy groups"
           },
           "name": "policy_groups:update"
         },
         {
           "metadata": {
-            "description": "Create Insights policy pack"
+            "description": "Create policy packs"
           },
           "name": "policy_pack:create"
         },
         {
           "metadata": {
-            "description": "Delete Insights policy pack"
+            "description": "Delete policy packs"
           },
           "name": "policy_pack:delete"
         },
         {
           "metadata": {
-            "description": "Read Insights policy pack"
+            "description": "Read policy packs"
           },
           "name": "policy_pack:read"
         },
         {
           "metadata": {
-            "description": "Update Insights policy pack"
+            "description": "Update policy packs"
           },
           "name": "policy_pack:update"
         },
         {
           "metadata": {
-            "description": "Read Insights policy results"
+            "description": "Read policy results"
           },
           "name": "policy_results:read"
         },
         {
           "metadata": {
-            "description": "Update Insights policy results"
+            "description": "Update policy results"
           },
           "name": "policy_results:update"
         }
@@ -491,7 +509,7 @@
         },
         {
           "metadata": {
-            "description": "Read organization member access"
+            "description": "Read which stacks, environments, and other entities a member can access"
           },
           "name": "org_member_access:read"
         },
@@ -506,6 +524,12 @@
             "description": "Update organization requests"
           },
           "name": "org_requests:update"
+        },
+        {
+          "metadata": {
+            "description": "Create service principal"
+          },
+          "name": "service_principal:create"
         }
       ]
     },
@@ -538,19 +562,19 @@
         },
         {
           "metadata": {
-            "description": "Create Custom Agents"
+            "description": "Create custom agents"
           },
           "name": "agent_definitions:create"
         },
         {
           "metadata": {
-            "description": "Delete Custom Agents"
+            "description": "Delete custom agents"
           },
           "name": "agent_definitions:delete"
         },
         {
           "metadata": {
-            "description": "Update Custom Agents"
+            "description": "Update custom agents"
           },
           "name": "agent_definitions:update"
         },
@@ -614,25 +638,25 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Read integrations"
+            "description": "Read the organization's version control integrations and the repositories and branches they can access"
           },
           "name": "integrations:read"
         },
         {
           "metadata": {
-            "description": "Update integrations"
+            "description": "Install the Pulumi app on a self-hosted version control instance"
           },
           "name": "integrations:update"
         },
         {
           "metadata": {
-            "description": "Read organization integrations"
+            "description": "Read organization-level integration settings, such as Neo model providers"
           },
           "name": "org_integrations:read"
         },
         {
           "metadata": {
-            "description": "Update organization integrations"
+            "description": "Set up, change, and remove the organization's integrations, such as version control and Neo integrations"
           },
           "name": "org_integrations:update"
         },
@@ -644,7 +668,7 @@
         },
         {
           "metadata": {
-            "description": "Change organization backend"
+            "description": "Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML"
           },
           "name": "organization:change_backend"
         },
@@ -818,7 +842,7 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Transfer organization stacks"
+            "description": "Transfer any of the organization's stacks to another organization. `stack:transfer` grants this for individual stacks."
           },
           "name": "organization:transfer_stacks"
         },
@@ -854,7 +878,7 @@
         },
         {
           "metadata": {
-            "description": "Read project tags"
+            "description": "List the tags used across the organization's projects and stacks"
           },
           "name": "tags:read"
         }
@@ -961,31 +985,31 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Delete Insights account"
+            "description": "Delete Discovery account"
           },
           "name": "insights_account:delete"
         },
         {
           "metadata": {
-            "description": "Read Insights account"
+            "description": "Read Discovery account"
           },
           "name": "insights_account:read"
         },
         {
           "metadata": {
-            "description": "Update Insights account"
+            "description": "Update Discovery account"
           },
           "name": "insights_account:update"
         },
         {
           "metadata": {
-            "description": "Read Insights account access"
+            "description": "Read Discovery account access"
           },
           "name": "insights_account_access:read"
         },
         {
           "metadata": {
-            "description": "Update Insights account access"
+            "description": "Update Discovery account access"
           },
           "name": "insights_account_access:update"
         }
@@ -996,37 +1020,37 @@
       "scopes": [
         {
           "metadata": {
-            "description": "Scan Insights account"
+            "description": "Scan Discovery account"
           },
           "name": "insights_account:scan"
         },
         {
           "metadata": {
-            "description": "Cancel Insights account scan"
+            "description": "Cancel Discovery account scan"
           },
           "name": "insights_account_scan:cancel"
         },
         {
           "metadata": {
-            "description": "Pause Insights account scan"
+            "description": "Pause Discovery account scan"
           },
           "name": "insights_account_scan:pause"
         },
         {
           "metadata": {
-            "description": "Read Insights account scan"
+            "description": "Read Discovery account scan"
           },
           "name": "insights_account_scan:read"
         },
         {
           "metadata": {
-            "description": "Resume Insights account scan"
+            "description": "Resume Discovery account scan"
           },
           "name": "insights_account_scan:resume"
         },
         {
           "metadata": {
-            "description": "Update Insights account scan"
+            "description": "Update Discovery account scan"
           },
           "name": "insights_account_scan:update"
         }
@@ -1034,6 +1058,59 @@
     }
   ],
   "stack": [
+    {
+      "name": "Delivery pipelines",
+      "scopes": [
+        {
+          "metadata": {
+            "description": "Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers"
+          },
+          "name": "pipeline:approve"
+        },
+        {
+          "metadata": {
+            "description": "Cancel a run of a Delivery pipeline"
+          },
+          "name": "pipeline:cancel"
+        },
+        {
+          "metadata": {
+            "description": "Start a run of a Delivery pipeline"
+          },
+          "name": "pipeline:dispatch"
+        },
+        {
+          "metadata": {
+            "description": "Deploy a ready release to a Delivery pipeline stage without waiting for its gate"
+          },
+          "name": "pipeline:force_promote"
+        },
+        {
+          "metadata": {
+            "description": "Pause and resume a Delivery pipeline stage"
+          },
+          "name": "pipeline:pause"
+        },
+        {
+          "metadata": {
+            "description": "Deploy the current release of a Delivery pipeline stage again"
+          },
+          "name": "pipeline:redeploy"
+        },
+        {
+          "metadata": {
+            "description": "Retry a failed run of a Delivery pipeline"
+          },
+          "name": "pipeline:retry"
+        },
+        {
+          "metadata": {
+            "description": "Roll a Delivery pipeline stage back to an earlier release"
+          },
+          "name": "pipeline:rollback"
+        }
+      ]
+    },
     {
       "name": "Stack deployment schedules",
       "scopes": [
@@ -1191,7 +1268,7 @@
         },
         {
           "metadata": {
-            "description": "Import stack"
+            "description": "Replace a stack's state with an imported deployment"
           },
           "name": "stack:import"
         },
@@ -1215,19 +1292,19 @@
         },
         {
           "metadata": {
-            "description": "Write stack"
+            "description": "Run updates, refreshes, and destroys on a stack, and change its configuration"
           },
           "name": "stack:write"
         },
         {
           "metadata": {
-            "description": "Read stack teams"
+            "description": "Read which teams can access a stack"
           },
           "name": "stack_access:read"
         },
         {
           "metadata": {
-            "description": "Update stack teams"
+            "description": "Change which teams and users can access a stack, and reassign its owner"
           },
           "name": "stack_access:update"
         }
